@@ -15,6 +15,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
 using System.Text.Json.Nodes;
+using System.Xml.Linq;
 
 namespace App.BLL.Services
 {
@@ -32,9 +33,14 @@ namespace App.BLL.Services
             _httpClientFactory = httpClientFactory;
         }
 
-        public Task<bool> DoesEhakUnitTypeExistByEhakCodeAsync(string ehakCode, bool noTracking = true)
+        public async Task<bool> DoesEhakUnitTypeExistByEhakCodeAsync(char ehakCode, bool noTracking = true)
         {
-            throw new NotImplementedException();
+            return await Repository.DoesEhakUnitTypeExistByEhakCodeAsync(ehakCode: ehakCode);
+        }
+
+        public async Task<bool> DoesEhakUnitTypeExistByNameAndEhakCodeAsync(string name, char ehakCode, bool noTracking = true)
+        {
+            return await Repository.DoesEhakUnitTypeExistByNameAndEhakCodeAsync(name: name, ehakCode: ehakCode);
         }
 
         public async Task<bool> DoesEhakUnitTypeExistByNameAsync(string name, bool noTracking = true)
@@ -83,6 +89,7 @@ namespace App.BLL.Services
                     }
 
                     var type = props["tyyp"]?.Value<string>();
+                    type.Replace(type[0], Char.ToUpper));
                     addressUrl = "https://teenus.maaamet.ee/ows/ajakohane-haldusjaotus?service=WFS&version=2.0.0&typeNames=ms:omavalitsus_pind,ms:asustus_pind&count=10000&propertyName=(TYYP)(TYYP)&request=GetFeature";
                     res = await client.GetAsync(addressUrl);
                     if (!res.IsSuccessStatusCode) 
@@ -91,63 +98,53 @@ namespace App.BLL.Services
                         _logger.LogError($"EHAK unavailable. Status: {res.StatusCode}");
                         return importResult;
                     }
-                    var jsonEhakCode = await res.Content.ReadAsStringAsync();
-                    var rootJsonEhakCodeValue = JObject.Parse(jsonEhakCode);
-                    var jsonEhakCodeFeatures = rootJsonEhakCodeValue["rootJsonEhakCode"];
-                    if (jsonEhakCodeFeatures != null)
+                    var ehakCode = await res.Content.ReadAsStringAsync();
+                    var result = XDocument.Parse(ehakCode);
+                    if (result.Root == null)
                     {
-                        foreach (var item in jsonEhakCodeFeatures)
-                        {
-                            props = item["properties"] as JObject;
-                            if (props == null)
-                            {
-                                _logger.LogError("Invalid EHAK API response. Feature without properties encountered.");
-                                importResult.ApiError = true;
-                                importResult.Success = false;
-                                return importResult;
-                            }
-                            var unitTypeEhakCode = props["Code"]?.Value<char>();
-                            _logger.LogInformation($"{unitTypeEhakCode}");
-                        }
-                    }
-                    const string TRANSLATIONADDRESS = "https://klassifikaatorid.stat.ee/item/stat.ee/079ed389-81f0-4171-8442-d8cf7412cdb7/5/report/se.classification-version-data/json";
-                    res = await client.GetAsync(TRANSLATIONADDRESS);
-                    if (!res.IsSuccessStatusCode)
-                    {
+                        _logger.LogError("Invalid EHAK API response: root element is missing.");
                         importResult.Success = false;
-                        _logger.LogError($"EHAK unavailable. Status: {res.StatusCode}");
+                        importResult.ApiError = true;
                         return importResult;
                     }
-
-
-                    var jsonTranslationResult = await res.Content.ReadAsStringAsync();
-                    var rootTranslation = JObject.Parse(jsonTranslationResult);
-                    var translationFeatures = rootTranslation["Items"];
-                    if (translationFeatures != null)
+                    var resultNamespace = result.Root.GetNamespaceOfPrefix("ms");
+                    if (resultNamespace == null)
                     {
-                        /*var item = translationFeatures.FirstOrDefault(i => i["Code"]?.Value<string>() == typeEhakCode);
-                        if (item == null)
-                        {
-                            _logger.LogWarning("Municipality with EHAK code {EhakCode} was not found in the translation source", typeEhakCode);
-                        }
-                        else
-                        {
-                            municipalityNameEn = item["Label"]?["en-GB"]?.Value<string>();
-                            municipalityNameEst = item["Label"]?["et-EE"]?.Value<string>();
-
-                            _logger.LogInformation("Importing municipality english name {municipalityNameEn}, estonian name {municipalityNameEst}", municipalityNameEn, municipalityNameEst);
-                        }
-                        var typeExists = await _appBLL.EhakUnitTypes.DoesEhakUnitTypeExistByNameAsync(name: type);
-*/
-                        //if (typeExists)
-                        //{
-
-                        //}
+                        _logger.LogError("Invalid EHAK API response: namespace prefix 'ms' was not found.");
+                        importResult.Success = false;
+                        importResult.ApiError = true;
+                        return importResult;
                     }
+                    var typeCodes = result.Descendants(resultNamespace + "TYYP")
+                        .Select(e => e.Value.Trim()).Distinct().ToList();
+                    var exists = await DoesEhakUnitTypeExistByNameAndEhakCodeAsync(name: type, ehakCode: Char.Parse(ehakCode)); 
+                    v
+                    /*if (exists)
+                    {
+                        
+                    }*/
+
+                    const string TRANSLATIONADDRESS = "https://klassifikaatorid.stat.ee/item/stat.ee/079ed389-81f0-4171-8442-d8cf7412cdb7/5/report/se.classification-version-data/json";
+                        res = await client.GetAsync(TRANSLATIONADDRESS);
+                        if (!res.IsSuccessStatusCode)
+                        {
+                            importResult.Success = false;
+                            _logger.LogError($"EHAK unavailable. Status: {res.StatusCode}");
+                            return importResult;
+                        }
+
+
+                        var jsonTranslationResult = await res.Content.ReadAsStringAsync();
+                        var rootTranslation = JObject.Parse(jsonTranslationResult);
+                        var translationFeatures = rootTranslation["Items"];
+                    }
+                    
+                    
                 }
-                
-            }
-            throw new NotImplementedException();
+                throw new NotImplementedException();
+
+        }
+           
         }
     }
-}
+
