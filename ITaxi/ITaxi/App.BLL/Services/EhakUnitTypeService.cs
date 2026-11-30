@@ -208,7 +208,7 @@ namespace App.BLL.Services
                     }
                     var exists = await DoesEhakUnitTypeExistByNameAndEhakCodeAsync(name: type, ehakCode: ehakUnitTypeCode);
 
-                    if (!exists)
+                    if (exists == false)
                     {
                         typeDto.Id = Guid.NewGuid();
                         typeDto.EhakUnitTypeName = new LangStr();
