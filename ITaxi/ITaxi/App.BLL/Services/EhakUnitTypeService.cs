@@ -14,6 +14,7 @@ using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Reflection;
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Xml.Linq;
@@ -59,13 +60,15 @@ namespace App.BLL.Services
         {
             var client = _httpClientFactory.CreateClient();
             var importResult = new EhakImportResult();
+            var dict = new Dictionary<string, char>();
+            var processedTypeCodes = new HashSet<char>();
             string? municipalityNameEn = null;
             string? municipalityNameEst = null;
             string addressUrl = "https://gsavalik.envir.ee/geoserver/ehak/wfs" +
              "?service=WFS&version=1.1.0" +
              "&request=GetFeature" +
-             "&typeName=ehak:omavalitsuste_piirid" +
-             "&outputFormat=application/json";
+             "&typeName=ehak:omavalitsuste_piirid,ehak:asustusyksuste_piirid" +
+             "&outputFormat=application/json&propertyName=ehak_kood,tyyp";
             var res = await client.GetAsync(addressUrl);
             if (!res.IsSuccessStatusCode)
             {
@@ -76,6 +79,85 @@ namespace App.BLL.Services
             var jsonResult = await res.Content.ReadAsStringAsync();
             var root = JObject.Parse(jsonResult);
             var features = root["features"];
+            if (features is not JArray|| features.HasValues == false)
+            {
+                _logger.LogError("Invalid EHAK API response: features array is missing, invalid or empty.");
+                importResult.Success = false;
+                importResult.ApiError = true;
+                return importResult;
+            }
+            addressUrl = "https://teenus.maaamet.ee/ows/ajakohane-haldusjaotus?service=WFS&version=2.0.0&typeNames=ms:omavalitsus_pind,ms:asustus_pind&count=10000&propertyName=(TYYP,OKOOD)(TYYP,AKOOD)&request=GetFeature";
+            res = await client.GetAsync(addressUrl);
+            if (!res.IsSuccessStatusCode)
+            {
+                importResult.Success = false;
+                _logger.LogError($"EHAK unavailable. Status: {res.StatusCode}");
+                return importResult;
+            }
+            var ehakCodeResult = await res.Content.ReadAsStringAsync();
+            var result = XDocument.Parse(ehakCodeResult);
+            if (result.Root == null)
+            {
+                _logger.LogError("Invalid EHAK API response: root element is missing.");
+                importResult.Success = false;
+                importResult.ApiError = true;
+                return importResult;
+            }
+            var resultNamespace = result.Root.GetNamespaceOfPrefix("ms");
+            if (resultNamespace == null)
+            {
+                _logger.LogError("Invalid EHAK API response: namespace prefix 'ms' was not found.");
+                importResult.Success = false;
+                importResult.ApiError = true;
+                return importResult;
+            }
+
+            var typeCodes = result.Descendants(resultNamespace + "TYYP");
+            if (typeCodes != null)
+            {
+                foreach (var typeElement in typeCodes)
+                {
+                    string typeElementValue = typeElement.Value.Trim();
+                    if (char.TryParse(typeElementValue, out char parsedTypeCode) == false)
+                    {
+                        _logger.LogError($"Invalid EHAK API response: invalid TYYP value: {typeElementValue}.");
+                        importResult.Success = false;
+                        importResult.ApiError = true;
+                        return importResult;
+
+                    }
+                    var unitElement = typeElement!.Parent!;
+                    var ehakCodeElement = unitElement?.Element(resultNamespace + "AKOOD");
+                    if (ehakCodeElement == null)
+                    {
+                        ehakCodeElement = unitElement?.Element(resultNamespace + "OKOOD");
+                    }
+                    string? unitEhakCode = ehakCodeElement?.Value.Trim();
+                    if (string.IsNullOrWhiteSpace(unitEhakCode))
+                    {
+                        _logger.LogError("Invalid EHAK API response: missing or empty unit EHAK code.");
+                        importResult.Success = false;
+                        importResult.ApiError= true;
+                        return importResult;
+                    }
+                    var exists = dict.Any(kvp => kvp.Key.Equals(unitEhakCode) && kvp.Value.Equals(parsedTypeCode));
+                    if (exists)
+                    {
+                        continue;
+                    }
+                    else
+                    {
+                       bool wasAdded = dict.TryAdd(unitEhakCode, parsedTypeCode);
+                        if (wasAdded == false)
+                        {
+                            _logger.LogError("Invalid EHAK API response: conflicting type codes for the same unit EHAK code.");
+                            importResult.Success = false;
+                            importResult.ApiError = true;
+                            return importResult;
+                        }
+                    }
+                }
+            }
             if (features != null)
             {
                 foreach (var feature in features)
@@ -88,95 +170,61 @@ namespace App.BLL.Services
                         importResult.Success = false;
                         return importResult;
                     }
+                    var featureEhakCode = props?["ehak_kood"]?.Value<string>();
 
+                    if (string.IsNullOrWhiteSpace(featureEhakCode))
+                    {
+                        _logger.LogError("Invalid EHAK API response: missing or empty ehak_kood");
+                        importResult.ApiError = true;
+                        importResult.Success= false;
+                        return importResult;
+                    }
+                    bool typeCodeFound = dict.TryGetValue(featureEhakCode.Trim(), out char ehakUnitTypeCode);
+                    if (typeCodeFound == false)
+                    {
+                        _logger.LogError($"No EHAK type code found for unit {featureEhakCode}.");
+                        importResult.Success = false;
+                        importResult.ApiError= true;
+                        return importResult;
+                    }
                     var type = props["tyyp"]?.Value<string>();
-                    type!.Replace(type[0], Char.ToUpper(type[0])).Trim().ToUpperInvariant();
-
-                    addressUrl = "https://teenus.maaamet.ee/ows/ajakohane-haldusjaotus?service=WFS&version=2.0.0&typeNames=ms:omavalitsus_pind,ms:asustus_pind&count=10000&propertyName=(TYYP)(TYYP)&request=GetFeature";
-                    res = await client.GetAsync(addressUrl);
-                    if (!res.IsSuccessStatusCode)
+                    if (string.IsNullOrWhiteSpace(type))
                     {
-                        importResult.Success = false;
-                        _logger.LogError($"EHAK unavailable. Status: {res.StatusCode}");
-                        return importResult;
-                    }
-                    var ehakCodeResult = await res.Content.ReadAsStringAsync();
-                    var result = XDocument.Parse(ehakCodeResult);
-                    if (result.Root == null)
-                    {
-                        _logger.LogError("Invalid EHAK API response: root element is missing.");
+                        _logger.LogError("Invalid EHAK API response: missing or empty tyyp.");
                         importResult.Success = false;
                         importResult.ApiError = true;
                         return importResult;
                     }
-                    var resultNamespace = result.Root.GetNamespaceOfPrefix("ms");
-                    if (resultNamespace == null)
-                    {
-                        _logger.LogError("Invalid EHAK API response: namespace prefix 'ms' was not found.");
-                        importResult.Success = false;
-                        importResult.ApiError = true;
-                        return importResult;
-                    }
-                    var typeCodes = result.Descendants(resultNamespace + "TYYP")
-                        .Select(e => e.Value.Trim()).Distinct().ToList();
-                    char ehakUnitTypeCode;
-                    switch (type.ToUpperInvariant().Trim())
-                    {
-                        case "VALD":
-                            ehakUnitTypeCode = '1';
-                            break;
-                        case "LINN":
-                            ehakUnitTypeCode = '4';
-                            break;
 
-                        default:
-                            _logger.LogError("Unsupported EHAK unit type: {Type}", type);
-                            importResult.Success = false;
-                            importResult.ApiError = false;
-                            return importResult;
-                    }
+                    type = type.Trim();
+                   
+
                     
-                    var typeDto = new App.BLL.DTO.AdminArea.EhakUnitTypeDTO();
+                  var typeDto = new App.BLL.DTO.AdminArea.EhakUnitTypeDTO();
+                  var isNewType = processedTypeCodes.Add(ehakUnitTypeCode);
+                    if (!isNewType)
+                    {
+                        continue;
+                    }
                     var exists = await DoesEhakUnitTypeExistByNameAndEhakCodeAsync(name: type, ehakCode: ehakUnitTypeCode);
 
                     if (!exists)
                     {
                         typeDto.Id = Guid.NewGuid();
                         typeDto.EhakUnitTypeName = new LangStr();
+                        typeDto.EhakUnitTypeName.SetTranslation(type, "et-EE");
                         typeDto.EhakUnitTypeCode = ehakUnitTypeCode;
                         typeDto.DataOrigin = Enum.Enum.DataOrigin.Api;
                         typeDto.CreatedBy = "System";
                         typeDto.CreatedAt = DateTime.UtcNow;
                         typeDto.UpdatedBy = "System";
                         typeDto.UpdatedAt = DateTime.UtcNow;
-                    }
-
-                    const string TRANSLATIONADDRESS = "https://klassifikaatorid.stat.ee/item/stat.ee/079ed389-81f0-4171-8442-d8cf7412cdb7/5/report/se.classification-version-data/json";
-                    res = await client.GetAsync(TRANSLATIONADDRESS);
-                    if (!res.IsSuccessStatusCode)
-                    {
-                        importResult.Success = false;
-                        _logger.LogError($"EHAK unavailable. Status: {res.StatusCode}");
-                        return importResult;
-                    }
-
-
-                    var jsonTranslationResult = await res.Content.ReadAsStringAsync();
-                    var rootTranslation = JObject.Parse(jsonTranslationResult);
-                    var translationFeatures = rootTranslation["Items"];
-                    if (translationFeatures == null)
-                    {
-                        importResult.Success = false;
-                        importResult.ApiError = true;
-                        _logger.LogError("Translation features is null");
-                        return importResult;
-                    }
-                        municipalityNameEst = translationFeatures?[0]?["Label"]?["et-EE"]?.Value<string>();
-                        municipalityNameEn = translationFeatures?[0]?["Label"]?["en-GB"]?.Value<string>(); 
-                        typeDto.EhakUnitTypeName.SetTranslation(municipalityNameEst!, "et-EE");
-                        typeDto.EhakUnitTypeName.SetTranslation(municipalityNameEn!, "en-GB");
                         _appBLL.EhakUnitTypes.Add(typeDto);
                         await _appBLL.SaveChangesAsync();
+                    }
+
+
+                   
                    
                     }
                     
