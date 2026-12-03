@@ -24,9 +24,10 @@ public class EhakUnitTypeRepository: BaseEntityRepository<App.DAL.DTO.AdminArea.
     public async Task<bool> DoesEhakUnitTypeExistByNameAndEhakCodeAsync(string name, char ehakCode, bool noTracking = true)
     {
         var translations = await RepoDbContext.Translations.ToListAsync();
-        var translation = translations.FirstOrDefault(t => t.Value.Equals(name));
-        var result = await RepoDbSet.AnyAsync(e => e.EhakUnitTypeCode.Equals(ehakCode));
-        return translation != null && result == true ? true : false;
+        var exists = translations.Any(t => t.Value.Equals(name));
+        var result = await RepoDbSet.AnyAsync(e => e.EhakUnitTypeCode.Equals(ehakCode) &&
+        e.EhakUnitTypeName.Translations!.Any(e => e.Value.Equals(name)));
+        return exists && result ? true : false;
     }
 
     public async Task<bool> DoesEhakUnitTypeExistByNameAsync(string name, bool noTracking = true)

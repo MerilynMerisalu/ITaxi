@@ -175,6 +175,7 @@ public static class DataHelper
                 await appBLL.Counties.ImportCountiesFromEHAKAsync();
                 await appBLL.SaveChangesAsync();
                 await appBLL.EhakUnitTypes.ImportingUnitTypeAsync();
+                await appBLL.SaveChangesAsync();
                 await appBLL.Municipalities.ImportingMuncipalitiesFromEHAK();
                 await appBLL.SaveChangesAsync();
                 //var country = new Country()

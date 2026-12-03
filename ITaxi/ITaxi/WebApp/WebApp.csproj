@@ -63,6 +63,7 @@
     <ItemGroup>
         <ProjectReference Include="..\App.BLL\App.BLL.csproj" />
         <ProjectReference Include="..\App.DAL.EF\App.DAL.EF.csproj" />
+        <ProjectReference Include="..\App.Domain\App.Domain.csproj" />
         <ProjectReference Include="..\App.Enum\App.Enum.csproj" />
         <ProjectReference Include="..\App.Public.DTO\App.Public.DTO.csproj" />
         <ProjectReference Include="..\App.Resources\App.Resources.csproj" />
