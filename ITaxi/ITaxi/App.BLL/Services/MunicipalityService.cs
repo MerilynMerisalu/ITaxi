@@ -136,11 +136,11 @@ public class MunicipalityService : BaseEntityService<App.BLL.DTO.AdminArea.Munic
 
                 var ehakCode = props["ehak_kood"]?.Value<string>();
                 var countyEhakCode = props["maakond_kood"]?.Value<string>();
-                var type = props["tyyp"]?.Value<string>();
+                
 
                 var municipalityName = props["omavalitsus"]?.Value<string>();
 
-                _logger.LogInformation("Importing municipality {Name}, ehak code {MunicipalityEhakCode}, County Ehak code {CountyEhakCode}, municipality type {type} ", municipalityName, ehakCode, countyEhakCode, type);
+                _logger.LogInformation("Importing municipality {Name}, ehak code {MunicipalityEhakCode}, County Ehak code {CountyEhakCode} ", municipalityName, ehakCode, countyEhakCode);
                 if (string.IsNullOrWhiteSpace(municipalityName))
                 {
                     _logger.LogWarning($"Skipping municipality due to missing required data. Name: {municipalityName}");
@@ -157,12 +157,8 @@ public class MunicipalityService : BaseEntityService<App.BLL.DTO.AdminArea.Munic
                     _logger.LogWarning($"Skipping municipality due to missing required data. County code: {countyEhakCode}");
                     continue;
                 }
-                else if (string.IsNullOrWhiteSpace(type))
-                {
-                    _logger.LogWarning($"Skipping municipality due to missing required data. Type: {type}");
-                    continue;
-                }
-                type = type.Replace(type[0], Char.ToUpperInvariant(type[0]));
+              
+                
                 var county = _appBLL.Counties.GetCountyByEHAKCode(ehakCode: countyEhakCode);
 
                 if (county == null)
@@ -170,43 +166,6 @@ public class MunicipalityService : BaseEntityService<App.BLL.DTO.AdminArea.Munic
                     _logger.LogWarning($"Skipping municipality due to missing required data. county id");
                     continue;
                 }
-
-                if (!string.IsNullOrWhiteSpace(type))
-                {
-
-                    var exists = await _appBLL.EhakUnitTypes.DoesEhakUnitTypeExistByNameAsync(name: type);
-                    if (!exists)
-                    {
-                        var typeDTO = new EhakUnitTypeDTO();
-                        typeDTO.EhakUnitTypeName = new LangStr();
-                        typeDTO.Id = Guid.NewGuid();
-                        typeDTO.EhakUnitTypeName.SetTranslation(type, "et-EE");
-                        typeDTO.DataOrigin = Enum.Enum.DataOrigin.Api;
-                        typeDTO.CreatedBy = "System";
-                        typeDTO.CreatedAt = DateTime.UtcNow;
-                        typeDTO.UpdatedBy = "System";
-                        typeDTO.UpdatedAt = DateTime.UtcNow;
-                        _appBLL.EhakUnitTypes.Add(typeDTO);
-                        if (type.Equals("Linn"))
-                        {
-                            typeDTO.EhakUnitTypeName.SetTranslation("City", "en-GB");
-                        }
-                        else if (type.Equals("Vald"))
-                        {
-                            typeDTO.EhakUnitTypeName.SetTranslation("Rural Municipality", "en-GB");
-                        }
-                        await _appBLL.SaveChangesAsync();
-                    }
-                }
-
-
-                var typeId = await _appBLL.EhakUnitTypes.GetEhakUnitTypeIdAsync(name: type);
-                if (!string.IsNullOrWhiteSpace(municipalityName))
-                {
-                    bool exists =
-                       await _appBLL.Municipalities.DoesMunicipalityExistAsync(ehakCode);
-                    if (exists) continue;
-
                     AADRESSURL = "https://klassifikaatorid.stat.ee/item/stat.ee/079ed389-81f0-4171-8442-d8cf7412cdb7/5/report/se.classification-version-data/json";
                     response = await client.GetAsync(AADRESSURL);
                     if (!response.IsSuccessStatusCode)
@@ -251,7 +210,6 @@ public class MunicipalityService : BaseEntityService<App.BLL.DTO.AdminArea.Munic
                                 CountyId = county.Id,
                                 MunicipalityEHAKCode = ehakCode,
                                 DataOrigin = Enum.Enum.DataOrigin.Api,
-                                EhakUnitTypeId = typeId.Value,
                                 CreatedAt = DateTime.UtcNow,
                                 CreatedBy = "System",
                                 UpdatedBy = "System",
@@ -279,11 +237,12 @@ public class MunicipalityService : BaseEntityService<App.BLL.DTO.AdminArea.Munic
 
                 await _appBLL.SaveChangesAsync();
             }
-
+            importResult.Success = true;
+            return importResult;
         }
-        importResult.Success = true;
-        return importResult;
-    }
+        
+        
+    
 
 
 

@@ -14,5 +14,5 @@ public interface IEhakUnitTypeCustomRepository<TEntity>
    Task<Guid?>GetEhakUnitTypeIdAsync(string name, bool noTracking = true);
    Task<bool>DoesEhakUnitTypeExistByEhakCodeAsync(char ehakCode, bool noTracking = true);
    Task<bool> DoesEhakUnitTypeExistByNameAndEhakCodeAsync(string name, char ehakCode, bool noTracking = true);
-
+   Task<IEnumerable<TEntity?>>GetAllEhakUnitTypesAsync(bool noIncludes = true, bool noTracking = true);
 }

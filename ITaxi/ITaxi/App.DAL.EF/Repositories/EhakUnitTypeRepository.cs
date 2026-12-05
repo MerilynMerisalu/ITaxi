@@ -37,6 +37,12 @@ public class EhakUnitTypeRepository: BaseEntityRepository<App.DAL.DTO.AdminArea.
         return translation!= null ? true : false;
     }
 
+    public async Task<IEnumerable<EhakUnitTypeDTO?>> GetAllEhakUnitTypesAsync(bool noIncludes = true, bool noTracking = true)
+    {
+        var result = await CreateQuery(noIncludes: noIncludes, noTracking: noTracking).ToListAsync();
+        return result.Select(e => Mapper.Map(e)).ToList();
+    }
+
     public async Task<Guid?> GetEhakUnitTypeIdAsync(string name, bool noTracking = true)
     {
         var translations = await RepoDbContext.Translations.ToListAsync();
