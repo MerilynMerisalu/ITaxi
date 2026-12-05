@@ -46,12 +46,8 @@
         <th>
            @Html.DisplayNameFor(model => model.AppUser!.County)
         </th>
-        <th>
-           @Html.DisplayNameFor(model => model.AppUser!.Municipality)
-        </th>
-         <th>
-           @Html.DisplayNameFor(model => model.AppUser!.Locality)
-         </th>
+        
+         
           <th>
             @Html.DisplayNameFor(model => model.AppUser!.Address)
         </th>
@@ -113,13 +109,6 @@
             <td>
                @Html.DisplayFor(modelItem => item.AppUser!.County!.CountyName)
             </td>
-            <td>
-              @Html.DisplayFor(modelItem => item.AppUser!.Municipality!.Name)
-            </td>
-            <td>
-               @Html.DisplayFor(modelItem => item.AppUser!.Locality!.LocalityName) 
-            </td>
-
             <td>
                 @Html.DisplayFor(modelItem => item.AppUser!.Address)
             </td>

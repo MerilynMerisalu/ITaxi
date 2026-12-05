@@ -145,7 +145,6 @@ public class RegisterDriverModel : PageModel
                 CountryId = Input.CountryId,
                 CountyId = Input.CountyId,
                 MunicipalityId = Input.MunicipalityId,
-                LocalityId = Input.LocalityId,
                 Address = Input.Address,
                 PhoneNumber = Input.PhoneNumber,
                 Email = Input.Email,

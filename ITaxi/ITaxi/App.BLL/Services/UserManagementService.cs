@@ -47,7 +47,6 @@ namespace App.BLL.Services
                     Country = user.Country?.CountryName,
                     County = user.County?.CountyName!,
                     Municipality = user.Municipality.Name,
-                    Locality = user.Locality?.LocalityName!,
                     AddressOfResidence = user.Address,
                     EmailAddress = user.Email!,
                     PhoneNumber = user.PhoneNumber!,
@@ -119,7 +118,7 @@ namespace App.BLL.Services
         {
             var query = _userManager.Users.Include(a => a.Country)
                     .ThenInclude(a => a.CountryName).ThenInclude(a => a.Translations)
-                .Include(a => a.County).Include(a => a.Locality).AsQueryable();
+                .Include(a => a.County).AsQueryable();
             if (noTracking)
             {
                 query = query.AsNoTracking();

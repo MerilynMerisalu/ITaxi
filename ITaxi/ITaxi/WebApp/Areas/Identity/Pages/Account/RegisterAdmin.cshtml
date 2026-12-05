@@ -106,8 +106,8 @@
             </div>
             <div class="form-group">
                 <label asp-for="Input.PhoneNumber"></label>
-                <input type="tel" asp-for="Input.PhoneNumber" class="form-control" alt="@AdminRegister.EnterYourPhoneNumberHere"
-                       placeholder="@AdminRegister.EnterYourPhoneNumberHere" />
+                <input id="phone" type="tel" asp-for="Input.PhoneNumber" class="form-control" alt="@AdminRegister.EnterYourPhoneNumberHere"
+                       placeholder="@AdminRegister.EnterYourPhoneNumberHere"   />
                 <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
             </div>
             <div class="form-group">

@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261125155358_Initial";
+    public override string LastMigrationId => "20261205190438_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -871,9 +871,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(50)
                     .HasColumnType("nvarchar(50)");
 
-                b.Property<Guid>("LocalityId")
-                    .HasColumnType("uniqueidentifier");
-
                 b.Property<bool>("LockoutEnabled")
                     .HasColumnType("bit");
 
@@ -927,8 +924,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("CountryId");
 
                 b.HasIndex("CountyId");
-
-                b.HasIndex("LocalityId");
 
                 b.HasIndex("MunicipalityId");
 
@@ -1958,12 +1953,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
-                b.HasOne("App.Domain.Locality", "Locality")
-                    .WithMany()
-                    .HasForeignKey("LocalityId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
-
                 b.HasOne("App.Domain.Municipality", "Municipality")
                     .WithMany()
                     .HasForeignKey("MunicipalityId")
@@ -1973,8 +1962,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Country");
 
                 b.Navigation("County");
-
-                b.Navigation("Locality");
 
                 b.Navigation("Municipality");
             });

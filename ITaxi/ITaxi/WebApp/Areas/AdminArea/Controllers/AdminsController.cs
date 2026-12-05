@@ -64,7 +64,7 @@ public class AdminsController : Controller
         vm.Gender = admin.AppUser!.Gender;
         vm.DateOfBirth = admin.AppUser!.DateOfBirth;
         vm.Address = admin.AppUser.Address;
-        vm.MunicipalityName = admin.AppUser!.Municipality!.Name;
+        //vm.MunicipalityName = admin.AppUser!.Municipality!.Name;
         vm.PhoneNumber = admin.AppUser!.PhoneNumber;
         vm.Email = admin.AppUser!.Email;
         vm.IsActive = admin.AppUser!.IsActive;
@@ -219,8 +219,8 @@ public class AdminsController : Controller
         if (admin.AppUser!.PersonalIdentifierCode != null) vm.PersonalIdentifier = admin.AppUser!.PersonalIdentifierCode;
         vm.CountryName = admin.AppUser!.Country!.CountryName;
         vm.CountyName = admin.AppUser!.County!.CountyName;
-        vm.MunicipalityName = admin.AppUser!.Municipality!.Name;
-        vm.LocalityName = admin.AppUser!.Locality!.LocalityName;
+       /* vm.MunicipalityName = admin.AppUser!.Municipality!.Name;
+        vm.LocalityName = admin.AppUser!.Locality!.LocalityName;*/
         vm.Address = admin.AppUser!.Address;
         vm.PhoneNumber = admin.AppUser!.PhoneNumber;
         vm.Email = admin.AppUser.Email;

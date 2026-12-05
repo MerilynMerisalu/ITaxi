@@ -134,7 +134,6 @@ public class IndexModel : PageModel
         var countryId = user.CountryId;
         var countyId = user.CountyId;
         var municipalityId = user.MunicipalityId;
-        var localityId = user.LocalityId;
         var addressOfResidence = user.Address;
         Countries = new SelectList(_context.Countries.
             Include(c => c.CountryName)
@@ -172,7 +171,7 @@ public class IndexModel : PageModel
                     CountryId = countryId,
                     CountyId = countyId,
                     MunicipalityId = municipalityId,
-                    LocalityId = localityId,
+                    
                     AddressOfResidence = addressOfResidence,
                     ImageFile = user.ProfileImage,
 
@@ -209,7 +208,6 @@ public class IndexModel : PageModel
                     CountryId = countryId,
                     CountyId = countyId,
                     MunicipalityId = municipalityId,
-                    LocalityId = localityId,
                     AddressOfResidence = addressOfResidence,
                     DriverLicenseNumber = driver.DriverLicenseNumber,
                     DriverLicenseExpiryDate = driver.DriverLicenseExpiryDate?.Date,
@@ -235,7 +233,6 @@ public class IndexModel : PageModel
                         CountryId = countryId,
                         CountyId = countyId,
                         MunicipalityId = municipalityId,
-                        LocalityId = localityId,
                         AddressOfResidence = addressOfResidence,
                         ImageFile = user.ProfileImage
                     };
@@ -251,7 +248,6 @@ public class IndexModel : PageModel
                         CountryId = countryId,
                         CountyId = countyId,
                         MunicipalityId = municipalityId,
-                        LocalityId = localityId,
                         AddressOfResidence = addressOfResidence,
                         DateOfBirth = dateOfBirth,
                         DisabilityId = customer.DisabilityTypeId.Value,
@@ -470,10 +466,7 @@ public class IndexModel : PageModel
             if (Input.MunicipalityId != null) user.MunicipalityId = Input.MunicipalityId.Value;
         }
 
-        if (Input.LocalityId != user.LocalityId)
-        {
-            if (Input.LocalityId != null) user.LocalityId = Input.LocalityId!.Value;
-        }
+        
 
        
         if (Input.AddressOfResidence != user.Address)

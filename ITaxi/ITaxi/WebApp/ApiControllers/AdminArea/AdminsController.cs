@@ -114,8 +114,6 @@ public class AdminsController : ControllerBase
             appUser.Email = adminDTO.AppUser!.Email;
             appUser.Gender = adminDTO.AppUser.Gender;
             admin.AppUser!.CountryId = adminDTO.AppUser.CountryId;
-            admin.AppUser!.MunicipalityId = adminDTO.AppUser.MunicipalityId;
-            admin.AppUser!.LocalityId = adminDTO.AppUser!.LocalityId;
             admin.AppUser.Address = adminDTO.Address;
             admin.AppUser.PersonalIdentifierCode = adminDTO.PersonalIdentifier;
             admin.CreatedBy = User.GetUserEmail();

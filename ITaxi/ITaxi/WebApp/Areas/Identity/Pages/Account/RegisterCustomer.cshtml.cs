@@ -173,7 +173,6 @@ public class RegisterCustomerModel : PageModel
                 CountryId = Input.CountryId.Value,
                 CountyId = Input.CountyId.Value,
                 MunicipalityId = Input.MunicipalityId.Value,
-                LocalityId = Input.LocalityId.Value,
                 Address = Input.Address!,
                 Email = Input.Email,
                 IsActive = true,

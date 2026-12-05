@@ -49,13 +49,13 @@ public class AppUser: DomainEntityId
     [NotMapped]
     [Display(ResourceType = typeof(Common), Name = "ProfilePhoto")]
     public IFormFile? ProfileImage { get; set; }
-    [Display(ResourceType = typeof(Resources.Areas.App.Domain.AdminArea.AppUser), Name = "Locality")]
-    public Guid LocalityId { get; set; }
-    public LocalityDTO? Locality { get; set; }
+    //[Display(ResourceType = typeof(Resources.Areas.App.Domain.AdminArea.AppUser), Name = "Locality")]
+    //public Guid LocalityId { get; set; }
+    //public LocalityDTO? Locality { get; set; }
 
-    [Display(ResourceType = typeof(Resources.Areas.App.Domain.AdminArea.AppUser), Name = "Municipality")]
-    public Guid MunicipalityId { get; set; }
-    public MunicipalityDTO? Municipality { get; set; }
+    //[Display(ResourceType = typeof(Resources.Areas.App.Domain.AdminArea.AppUser), Name = "Municipality")]
+    //public Guid MunicipalityId { get; set; }
+    //public MunicipalityDTO? Municipality { get; set; }
 
     [Display(ResourceType = typeof(Resources.Areas.App.Domain.AdminArea.AppUser), Name = "Country")]
     public Guid CountryId { get; set; }

@@ -1,4 +1,5 @@
-﻿
+﻿import intlTelInput from "intl-tel-input";
+import "intl-tel-input/styles";
 async function CountryIdChanged(value) {
     PopulateDropDownList("countyId", [], false);
     PopulateDropDownList("municipalityId", [], false);
@@ -339,5 +340,22 @@ function ValidateControlDigit(personalIdentificationCode, computed_control_numbe
     const PERSONAL_IDENTIFICATIONCODE_CONTROL_DIGIT = personalIdentificationCode.at(-1);
     return Number.parseInt(PERSONAL_IDENTIFICATIONCODE_CONTROL_DIGIT) === computed_control_number;
 }
-   
+
+function GetPhoneNumber() {    
+    const initialCountryLookup = async () => {
+        const res = await fetch("https://ipapi.co/json");
+        const data = await res.json();
+        return data.country_code;
+    };
+
+    const input = document.querySelector("#phone");
+    const iti = intlTelInput(input, {
+        initialCountryLookup,
+        
+    });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    GetPhoneNumber();
+});
     

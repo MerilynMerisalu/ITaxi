@@ -78,6 +78,7 @@
     <ItemGroup>
         <Folder Include="wwwroot\Images\Icons\" />
         <Folder Include="wwwroot\Images\ProfileImages\" />
+        <Folder Include="wwwroot\lib\intl-tel-input-29.5.12\" />
     </ItemGroup>
 
     <ItemGroup>

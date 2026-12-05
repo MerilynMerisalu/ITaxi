@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace App.DAL.EF.Migrations;
 
 /// <inheritdoc />
-public partial class _20261125155358_Initial : Migration
+public partial class _20261205190438_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -387,42 +387,6 @@ public partial class _20261125155358_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "Localities",
-            columns: table => new
-            {
-                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                LocalityName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                MunicipalityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                EhakUnitTypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                LocalityEHAKCode = table.Column<string>(type: "nvarchar(4)", maxLength: 4, nullable: false),
-                IsDeleted = table.Column<bool>(type: "bit", nullable: false),
-                IsIgnored = table.Column<bool>(type: "bit", nullable: false),
-                CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                DeletedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                DataOrigin = table.Column<int>(type: "int", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_Localities", x => x.Id);
-                table.ForeignKey(
-                    name: "FK_Localities_EhakUnitTypes_EhakUnitTypeId",
-                    column: x => x.EhakUnitTypeId,
-                    principalTable: "EhakUnitTypes",
-                    principalColumn: "Id",
-                    onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
-                    name: "FK_Localities_Municipalities_MunicipalityId",
-                    column: x => x.MunicipalityId,
-                    principalTable: "Municipalities",
-                    principalColumn: "Id",
-                    onDelete: ReferentialAction.Restrict);
-            });
-
-        migrationBuilder.CreateTable(
             name: "AspNetUsers",
             columns: table => new
             {
@@ -435,7 +399,6 @@ public partial class _20261125155358_Initial : Migration
                 CountryId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 CountyId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 MunicipalityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                LocalityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 PhoneNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                 Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
@@ -473,13 +436,43 @@ public partial class _20261125155358_Initial : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Restrict);
                 table.ForeignKey(
-                    name: "FK_AspNetUsers_Localities_LocalityId",
-                    column: x => x.LocalityId,
-                    principalTable: "Localities",
+                    name: "FK_AspNetUsers_Municipalities_MunicipalityId",
+                    column: x => x.MunicipalityId,
+                    principalTable: "Municipalities",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Restrict);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "Localities",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                LocalityName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                MunicipalityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                EhakUnitTypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                LocalityEHAKCode = table.Column<string>(type: "nvarchar(4)", maxLength: 4, nullable: false),
+                IsDeleted = table.Column<bool>(type: "bit", nullable: false),
+                IsIgnored = table.Column<bool>(type: "bit", nullable: false),
+                CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                DeletedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                DataOrigin = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Localities", x => x.Id);
+                table.ForeignKey(
+                    name: "FK_Localities_EhakUnitTypes_EhakUnitTypeId",
+                    column: x => x.EhakUnitTypeId,
+                    principalTable: "EhakUnitTypes",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Restrict);
                 table.ForeignKey(
-                    name: "FK_AspNetUsers_Municipalities_MunicipalityId",
+                    name: "FK_Localities_Municipalities_MunicipalityId",
                     column: x => x.MunicipalityId,
                     principalTable: "Municipalities",
                     principalColumn: "Id",
@@ -1142,11 +1135,6 @@ public partial class _20261125155358_Initial : Migration
             column: "CountyId");
 
         migrationBuilder.CreateIndex(
-            name: "IX_AspNetUsers_LocalityId",
-            table: "AspNetUsers",
-            column: "LocalityId");
-
-        migrationBuilder.CreateIndex(
             name: "IX_AspNetUsers_MunicipalityId",
             table: "AspNetUsers",
             column: "MunicipalityId");
@@ -1459,6 +1447,9 @@ public partial class _20261125155358_Initial : Migration
             name: "Drives");
 
         migrationBuilder.DropTable(
+            name: "Localities");
+
+        migrationBuilder.DropTable(
             name: "Schedules");
 
         migrationBuilder.DropTable(
@@ -1481,9 +1472,6 @@ public partial class _20261125155358_Initial : Migration
 
         migrationBuilder.DropTable(
             name: "VehicleMarks");
-
-        migrationBuilder.DropTable(
-            name: "Localities");
 
         migrationBuilder.DropTable(
             name: "Municipalities");

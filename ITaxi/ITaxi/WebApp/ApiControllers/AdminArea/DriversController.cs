@@ -107,8 +107,7 @@ public class DriversController : ControllerBase
             appUser.LastName = driver.AppUser!.LastName;
             appUser.CountryId = driver.AppUser!.CountryId;
             appUser.CountyId = driver.AppUser!.CountyId;
-            appUser.MunicipalityId = driver.AppUser!.MunicipalityId;
-            appUser.LocalityId = driver.AppUser!.LocalityId;
+            
             appUser.Address = driver.AppUser!.Address;
             appUser.DateOfBirth = driver.AppUser!.DateOfBirth;
             appUser.Email = driver.AppUser!.Email;

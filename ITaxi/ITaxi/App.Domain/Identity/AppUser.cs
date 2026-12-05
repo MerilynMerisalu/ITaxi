@@ -50,8 +50,8 @@ public class AppUser : BaseUser
     public Guid MunicipalityId { get; set; }
     public Municipality? Municipality { get; set; }
 
-    public Guid LocalityId { get; set; }
-    public Locality? Locality { get; set; }
+    //public Guid LocalityId { get; set; }
+    //public Locality? Locality { get; set; }
     public string Address { get; set; } = default!;
 
     [NotMapped]

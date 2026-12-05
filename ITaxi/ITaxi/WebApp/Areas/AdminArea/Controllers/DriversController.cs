@@ -68,8 +68,6 @@ public class DriversController : Controller
             vm.PersonalIdentifier = driver.AppUser.PersonalIdentifierCode;
             vm.CountryName = driver.AppUser.Country!.CountryName;
             vm.CountyName = driver.AppUser!.County!.CountyName;
-            vm.MunicipalityName = driver.AppUser!.Municipality!.Name;
-            vm.LocalityName = driver.AppUser!.Locality!.LocalityName;
             vm.DriverLicenseNumber = driver.DriverLicenseNumber;
             vm.DriverLicenseExpiryDate = driver.DriverLicenseExpiryDate.ToLocalTime();
             vm.Address = driver.AppUser.Address;
@@ -122,8 +120,7 @@ public class DriversController : Controller
             driver.AppUser.PersonalIdentifierCode = vm.PersonalIdentifier;
             driver.AppUser!.Country!.Id = vm.CountryId;
             driver.AppUser!.CountyId = vm.CountyId;
-            driver.AppUser.MunicipalityId = vm.MunicipalityId;
-            driver.AppUser.LocalityId = vm.LocalityId;
+           
             driver.AppUser.Address = vm.Address;
             driver.DriverLicenseNumber = vm.DriverLicenseNumber;
             driver.DriverLicenseExpiryDate = DateTime.Parse(vm.DriverLicenseExpiryDate).ToUniversalTime();
@@ -228,8 +225,6 @@ public class DriversController : Controller
                     }
                     appuser.CountryId = vm.CountryId;
                     appuser.CountyId = vm.CountyId;
-                    appuser.MunicipalityId = vm.MunicipalityId;
-                    appuser.LocalityId = vm.LocalityId;
                     appuser.PhoneNumber = vm.PhoneNumber;
                     appuser.Email = vm.Email;
                     appuser.IsActive = vm.IsActive;
@@ -281,8 +276,6 @@ public class DriversController : Controller
         vm.PersonalIdentifier = driver.AppUser.PersonalIdentifierCode;
         vm.CountryName = driver.AppUser.Country!.CountryName;
         vm.CountyName = driver.AppUser!.County!.CountyName;
-        vm.MunicipalityName = driver.AppUser!.Municipality!.Name;
-        vm.LocalityName = driver.AppUser!.Locality!.LocalityName;
         vm.Address = driver.AppUser!.Address;
         vm.DriverLicenseNumber = driver.DriverLicenseNumber;
         vm.DriverLicenseExpiryDate = driver.DriverLicenseExpiryDate.ToLocalTime();

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace App.DAL.EF.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261125155358_Initial")]
-partial class _20261125155358_Initial
+[Migration("20261205190438_Initial")]
+partial class _20261205190438_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -869,9 +869,6 @@ partial class _20261125155358_Initial
                     .HasMaxLength(50)
                     .HasColumnType("nvarchar(50)");
 
-                b.Property<Guid>("LocalityId")
-                    .HasColumnType("uniqueidentifier");
-
                 b.Property<bool>("LockoutEnabled")
                     .HasColumnType("bit");
 
@@ -925,8 +922,6 @@ partial class _20261125155358_Initial
                 b.HasIndex("CountryId");
 
                 b.HasIndex("CountyId");
-
-                b.HasIndex("LocalityId");
 
                 b.HasIndex("MunicipalityId");
 
@@ -1956,12 +1951,6 @@ partial class _20261125155358_Initial
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
-                b.HasOne("App.Domain.Locality", "Locality")
-                    .WithMany()
-                    .HasForeignKey("LocalityId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
-
                 b.HasOne("App.Domain.Municipality", "Municipality")
                     .WithMany()
                     .HasForeignKey("MunicipalityId")
@@ -1971,8 +1960,6 @@ partial class _20261125155358_Initial
                 b.Navigation("Country");
 
                 b.Navigation("County");
-
-                b.Navigation("Locality");
 
                 b.Navigation("Municipality");
             });
