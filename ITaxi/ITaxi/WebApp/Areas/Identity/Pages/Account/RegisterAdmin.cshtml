@@ -1,4 +1,4 @@
-﻿ @page
+﻿@page
 @using App.Enum.Enum
 @using App.Resources.Areas.Identity.Pages.Account
 @using Base.Resources
@@ -60,18 +60,18 @@
             <div class="form-group">
                 <label asp-for="Input.PersonalIdentifier"></label>
                 <input inputmode="numeric" type="text" asp-for="Input.PersonalIdentifier" data-error-message="@Common.RequiredAttributeErrorMessage"
-                data-length-error-message="@Common.ErrorMessageStringLengthMinMax" 
-                data-first-digit-error-message="@Register.FirstDigitError"
-                data-gender-mismatch-error-message="@Register.GenderError"
-                data-only-digits-error-message="@Common.ErrorMessageOnlyDigits"
-                data-choose-gender-first-error-message="@Register.ChooseGenderFirst"
-                data-enter-dob-first-error-message="@Register.EnterDateOfBirth"
-                data-invalid-dob-personal-identification-error-message="@Register.PersonalIdentifierCodeInvalidDateOfBirthError"
-                data-selected-date-mismatch-personal-identifier-code-error-message="@Register.PersonalIdentifierDateOfBirthAndSelectedDateMismatch"
-                data-age-error-message="@Register.MinimumRegistrationAgeError"
-                data-invalid-personal-identication-code-error-message=@Register.PersonalIdentificationCodeControlDigitError"
-                 class="form-control alt=@Register.EnterYourPersonalIdentifierCodeHere
-                       minlength="11" maxlength="11" 
+                       data-length-error-message="@Common.ErrorMessageStringLengthMinMax"
+                       data-first-digit-error-message="@Register.FirstDigitError"
+                       data-gender-mismatch-error-message="@Register.GenderError"
+                       data-only-digits-error-message="@Common.ErrorMessageOnlyDigits"
+                       data-choose-gender-first-error-message="@Register.ChooseGenderFirst"
+                       data-enter-dob-first-error-message="@Register.EnterDateOfBirth"
+                       data-invalid-dob-personal-identification-error-message="@Register.PersonalIdentifierCodeInvalidDateOfBirthError"
+                       data-selected-date-mismatch-personal-identifier-code-error-message="@Register.PersonalIdentifierDateOfBirthAndSelectedDateMismatch"
+                       data-age-error-message="@Register.MinimumRegistrationAgeError"
+                       data-invalid-personal-identication-code-error-message=@Register.PersonalIdentificationCodeControlDigitError"
+                       class="form-control alt=@Register.EnterYourPersonalIdentifierCodeHere
+                minlength="11" maxlength="11"
                        onchange="ValidatePersonalIdentifierNumber(this)" />
                 
                 <span class="text-danger" id="personal-identifier-error"></span>
@@ -89,25 +89,25 @@
                 </select>
                 <span asp-validation-for="Input.CountryId" class="text-danger"></span>
             </div>
-             <div class="form-group">
+            <div class="form-group">
                 <input type="hidden" asp-for="Input.CountyEhakCode" hidden="hidden" />
                 <span asp-validation-for="Input.CountyEhakCode" class="text-danger"></span>
-            </div> 
-             <div class="form-group">
-                <input type="hidden" asp-for="Input.MunicipalityEhakCode" hidden="hidden"/>
+            </div>
+            <div class="form-group">
+                <input type="hidden" asp-for="Input.MunicipalityEhakCode" hidden="hidden" />
                 <span asp-validation-for="Input.MunicipalityId" class="text-danger"></span>
-            </div> 
+            </div>
             <div class="form-group">
                 <label asp-for="Input.Address"></label>
                 <div id="InAadressDiv"></div>
-                <input asp-for="Input.Address" class="form-control"  alt="@AdminRegister.EnterYourAddressOfResidenceHere"
+                <input asp-for="Input.Address" class="form-control" alt="@AdminRegister.EnterYourAddressOfResidenceHere"
                        placeholder="@AdminRegister.EnterYourAddressOfResidenceHere" hidden="hidden" />
                 <span asp-validation-for="Input.Address" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Input.PhoneNumber"></label>
                 <input id="phone" type="tel" asp-for="Input.PhoneNumber" class="form-control" alt="@AdminRegister.EnterYourPhoneNumberHere"
-                       placeholder="@AdminRegister.EnterYourPhoneNumberHere"   />
+                       placeholder="@AdminRegister.EnterYourPhoneNumberHere" />
                 <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -134,24 +134,24 @@
             @{
                 if ((Model.ExternalLogins?.Count ?? 0) == 0)
                 {
-                                                        <div>
-                                                            <p>
-                                                                @Register.NoThirdParty
-                                                            </p>
-                                                        </div>
+                    <div>
+                        <p>
+                            @Register.NoThirdParty
+                        </p>
+                    </div>
                 }
                 else
                 {
-                                                        <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
-                                                            <div>
-                                                                <p>
-                                                                    @foreach (var provider in Model.ExternalLogins!)
+                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                        <div>
+                            <p>
+                                @foreach (var provider in Model.ExternalLogins!)
                                 {
-                                                                        <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
                                 }
-                                                                </p>
-                                                            </div>
-                                                        </form>
+                            </p>
+                        </div>
+                    </form>
                 }
             }
         </section>
@@ -162,12 +162,13 @@
    
     
     <partial name="_ValidationScriptsPartial" />
-    <script src="~/js/date-of-birth-validator.js" asp-append-version="true"></script> 
+    <script src="~/lib/intl-tel-input-29.5.12/js/intlTelInputWithUtils.min.js" asp-append-version="true"></script>
+    <script src="~/js/date-of-birth-validator.js" asp-append-version="true"></script>
     <script src="~/js/register-common.js" asp-append-version="true"></script>
     <script type="text/javascript" src="https://aks.geoportaal.ee/inaks/inaadress/js/v1.8.5/inaadress.min.js">
     </script>
     <script>
-     var inAadress = new InAadress({
+        var inAadress = new InAadress({
             container: "InAadressDiv",
             mode: 3,
             ihist: "1993",
@@ -187,7 +188,7 @@
             address_value.value = info[0].aadress;
             let address_ehakmk = info[0].ehakmk;
             
-      //      console.log(typeof address_ehakov)
+            //      console.log(typeof address_ehakov)
             if (address_ehakov.length < 4 || address_ehakov[0] !== 0) {
                 address_ehakov = "0" + address_ehakov;
             }
@@ -206,4 +207,4 @@
     </script>
     <script type="text/javascript">
     </script>
-} 
+}
