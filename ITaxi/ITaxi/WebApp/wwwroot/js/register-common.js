@@ -346,12 +346,27 @@ function GetPhoneNumber() {
     {
         return;
     }
+    const lang = document.documentElement.lang;
+    console.log(lang);
+    const initialCountryLookup = async() => {
+        // const res = await fetch("https://ipapi.co/json");
+        // if (!res.ok) {
+        //     throw new Error("Country lookup failed.");
+        // }
 
+        // const data = await res.json();
+        // return data.country_code.toLowerCase();
+
+        
+    }
     const iti = window.intlTelInput(input, {
         separateDialCode: true,
         initialCountry: "ee",
+        countryNameLocale: lang,
         showFlags: true
     })
+
+    
 }
 
 document.addEventListener("DOMContentLoaded", function () {
