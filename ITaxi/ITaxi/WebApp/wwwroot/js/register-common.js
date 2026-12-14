@@ -340,15 +340,15 @@ function ValidateControlDigit(personalIdentificationCode, computed_control_numbe
     return Number.parseInt(PERSONAL_IDENTIFICATIONCODE_CONTROL_DIGIT) === computed_control_number;
 }
 
-function GetPhoneNumber() {    
+function GetPhoneNumber() {
     const input = document.querySelector("#phone");
-    if (!input)
-    {
+    if (!input) {
         return;
     }
-    const lang = document.documentElement.lang;
-    console.log(lang);
-    const initialCountryLookup = async() => {
+    const lang = document.documentIElement.lang;
+
+
+    const initialCountryLookup = async () => {
         // const res = await fetch("https://ipapi.co/json");
         // if (!res.ok) {
         //     throw new Error("Country lookup failed.");
@@ -357,7 +357,7 @@ function GetPhoneNumber() {
         // const data = await res.json();
         // return data.country_code.toLowerCase();
 
-        
+
     }
     const iti = window.intlTelInput(input, {
         separateDialCode: true,
@@ -366,10 +366,22 @@ function GetPhoneNumber() {
         showFlags: true
     })
 
-    
+    input.form.addEventListener("submit", function (event) {
+        const PHONE_NUMBER_ERROR_DIV = document.getElementById("error-span");
+        if (iti.isValidNumber() === false) {
+          
+            PHONE_NUMBER_ERROR_DIV.textContent = "Invalid phone number";
+            event.preventDefault();
+        }
+        else {
+            PHONE_NUMBER_ERROR_DIV.textContent = "";
+        }
+        
+    })
+   
 }
-
 document.addEventListener("DOMContentLoaded", function () {
     GetPhoneNumber();
 });
+
     
