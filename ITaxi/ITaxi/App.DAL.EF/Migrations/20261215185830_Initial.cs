@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace App.DAL.EF.Migrations;
 
 /// <inheritdoc />
-public partial class _20261205190438_Initial : Migration
+public partial class _20261215185830_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -345,6 +345,56 @@ public partial class _20261205190438_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "AspNetUsers",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                FirstName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                LastName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                Gender = table.Column<int>(type: "int", nullable: true),
+                DateOfBirth = table.Column<DateTime>(type: "datetime2", nullable: false),
+                PersonalIdentifierCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                CountryId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                CountyId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                PhoneNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
+                IsActive = table.Column<bool>(type: "bit", nullable: false),
+                UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                NormalizedEmail = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                EmailConfirmed = table.Column<bool>(type: "bit", nullable: false),
+                PasswordHash = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                SecurityStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                ConcurrencyStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                PhoneNumberConfirmed = table.Column<bool>(type: "bit", nullable: false),
+                TwoFactorEnabled = table.Column<bool>(type: "bit", nullable: false),
+                LockoutEnd = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                LockoutEnabled = table.Column<bool>(type: "bit", nullable: false),
+                AccessFailedCount = table.Column<int>(type: "int", nullable: false),
+                ProfilePhotoName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                ProfilePhoto = table.Column<byte[]>(type: "varbinary(max)", nullable: true),
+                IsDeleted = table.Column<bool>(type: "bit", nullable: false),
+                IsIgnored = table.Column<bool>(type: "bit", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                table.ForeignKey(
+                    name: "FK_AspNetUsers_Counties_CountyId",
+                    column: x => x.CountyId,
+                    principalTable: "Counties",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(
+                    name: "FK_AspNetUsers_Countries_CountryId",
+                    column: x => x.CountryId,
+                    principalTable: "Countries",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Restrict);
+            });
+
+        migrationBuilder.CreateTable(
             name: "Municipalities",
             columns: table => new
             {
@@ -382,99 +432,6 @@ public partial class _20261205190438_Initial : Migration
                     name: "FK_Municipalities_LangStrings_NameId",
                     column: x => x.NameId,
                     principalTable: "LangStrings",
-                    principalColumn: "Id",
-                    onDelete: ReferentialAction.Restrict);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "AspNetUsers",
-            columns: table => new
-            {
-                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                FirstName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                LastName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                Gender = table.Column<int>(type: "int", nullable: true),
-                DateOfBirth = table.Column<DateTime>(type: "datetime2", nullable: false),
-                PersonalIdentifierCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                CountryId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                CountyId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                MunicipalityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                PhoneNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
-                IsActive = table.Column<bool>(type: "bit", nullable: false),
-                UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                NormalizedEmail = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                EmailConfirmed = table.Column<bool>(type: "bit", nullable: false),
-                PasswordHash = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                SecurityStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                ConcurrencyStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                PhoneNumberConfirmed = table.Column<bool>(type: "bit", nullable: false),
-                TwoFactorEnabled = table.Column<bool>(type: "bit", nullable: false),
-                LockoutEnd = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
-                LockoutEnabled = table.Column<bool>(type: "bit", nullable: false),
-                AccessFailedCount = table.Column<int>(type: "int", nullable: false),
-                ProfilePhotoName = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                ProfilePhoto = table.Column<byte[]>(type: "varbinary(max)", nullable: true),
-                IsDeleted = table.Column<bool>(type: "bit", nullable: false),
-                IsIgnored = table.Column<bool>(type: "bit", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_AspNetUsers", x => x.Id);
-                table.ForeignKey(
-                    name: "FK_AspNetUsers_Counties_CountyId",
-                    column: x => x.CountyId,
-                    principalTable: "Counties",
-                    principalColumn: "Id",
-                    onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
-                    name: "FK_AspNetUsers_Countries_CountryId",
-                    column: x => x.CountryId,
-                    principalTable: "Countries",
-                    principalColumn: "Id",
-                    onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
-                    name: "FK_AspNetUsers_Municipalities_MunicipalityId",
-                    column: x => x.MunicipalityId,
-                    principalTable: "Municipalities",
-                    principalColumn: "Id",
-                    onDelete: ReferentialAction.Restrict);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "Localities",
-            columns: table => new
-            {
-                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                LocalityName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                MunicipalityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                EhakUnitTypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                LocalityEHAKCode = table.Column<string>(type: "nvarchar(4)", maxLength: 4, nullable: false),
-                IsDeleted = table.Column<bool>(type: "bit", nullable: false),
-                IsIgnored = table.Column<bool>(type: "bit", nullable: false),
-                CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                DeletedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                DataOrigin = table.Column<int>(type: "int", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_Localities", x => x.Id);
-                table.ForeignKey(
-                    name: "FK_Localities_EhakUnitTypes_EhakUnitTypeId",
-                    column: x => x.EhakUnitTypeId,
-                    principalTable: "EhakUnitTypes",
-                    principalColumn: "Id",
-                    onDelete: ReferentialAction.Restrict);
-                table.ForeignKey(
-                    name: "FK_Localities_Municipalities_MunicipalityId",
-                    column: x => x.MunicipalityId,
-                    principalTable: "Municipalities",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Restrict);
             });
@@ -677,6 +634,42 @@ public partial class _20261205190438_Initial : Migration
                     name: "FK_RefreshTokens_AspNetUsers_AppUserId",
                     column: x => x.AppUserId,
                     principalTable: "AspNetUsers",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Restrict);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "Localities",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                LocalityName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                MunicipalityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                EhakUnitTypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                LocalityEHAKCode = table.Column<string>(type: "nvarchar(4)", maxLength: 4, nullable: false),
+                IsDeleted = table.Column<bool>(type: "bit", nullable: false),
+                IsIgnored = table.Column<bool>(type: "bit", nullable: false),
+                CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                DeletedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                DataOrigin = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Localities", x => x.Id);
+                table.ForeignKey(
+                    name: "FK_Localities_EhakUnitTypes_EhakUnitTypeId",
+                    column: x => x.EhakUnitTypeId,
+                    principalTable: "EhakUnitTypes",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Restrict);
+                table.ForeignKey(
+                    name: "FK_Localities_Municipalities_MunicipalityId",
+                    column: x => x.MunicipalityId,
+                    principalTable: "Municipalities",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Restrict);
             });
@@ -1135,11 +1128,6 @@ public partial class _20261205190438_Initial : Migration
             column: "CountyId");
 
         migrationBuilder.CreateIndex(
-            name: "IX_AspNetUsers_MunicipalityId",
-            table: "AspNetUsers",
-            column: "MunicipalityId");
-
-        migrationBuilder.CreateIndex(
             name: "UserNameIndex",
             table: "AspNetUsers",
             column: "NormalizedUserName",
@@ -1456,7 +1444,13 @@ public partial class _20261205190438_Initial : Migration
             name: "DisabilityTypes");
 
         migrationBuilder.DropTable(
+            name: "Municipalities");
+
+        migrationBuilder.DropTable(
             name: "Vehicles");
+
+        migrationBuilder.DropTable(
+            name: "EhakUnitTypes");
 
         migrationBuilder.DropTable(
             name: "Drivers");
@@ -1474,13 +1468,7 @@ public partial class _20261205190438_Initial : Migration
             name: "VehicleMarks");
 
         migrationBuilder.DropTable(
-            name: "Municipalities");
-
-        migrationBuilder.DropTable(
             name: "Counties");
-
-        migrationBuilder.DropTable(
-            name: "EhakUnitTypes");
 
         migrationBuilder.DropTable(
             name: "Countries");

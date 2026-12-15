@@ -172,7 +172,7 @@ public class RegisterCustomerModel : PageModel
                 PhoneNumber = Input.PhoneNumber,
                 CountryId = Input.CountryId.Value,
                 CountyId = Input.CountyId.Value,
-                MunicipalityId = Input.MunicipalityId.Value,
+                //MunicipalityId = Input.MunicipalityId.Value,
                 Address = Input.Address!,
                 Email = Input.Email,
                 IsActive = true,

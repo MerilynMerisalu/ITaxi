@@ -105,9 +105,9 @@
                 <span asp-validation-for="Input.Address" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Input.PhoneNumber"></label>
+                <label for="phone" asp-for="Input.PhoneNumber"></label>
                 <input id="phone" type="tel" asp-for="Input.PhoneNumber" class="form-control" alt="@AdminRegister.EnterYourPhoneNumberHere"
-                       placeholder="@AdminRegister.EnterYourPhoneNumberHere" />
+                       placeholder="@AdminRegister.EnterYourPhoneNumberHere" data-phone-error-message="@Common.ErrorMessageNotValidPhone"/>
                 <span id="error-span" asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
             </div>
             <div class="form-group">

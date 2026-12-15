@@ -258,20 +258,20 @@ public class RegisterAdminModel : PageModel
             ModelState.AddModelError(key: nameof(Input.MunicipalityEhakCode), errorMessage: nameof(Register.ChooseAddressFromDropdownListError));
         }
         
-        var municipalityId = await _appBLL.Municipalities.GetMunicipalityIdByEhakCodeAsync(Input.MunicipalityEhakCode!);
-        if (Input.CountyEhakCode == null)
-        {
-            ModelState.AddModelError(key: nameof(Input.CountyEhakCode), errorMessage: nameof(Register.ChooseAddressFromDropdownListError));
-        }
+        //var municipalityId = await _appBLL.Municipalities.GetMunicipalityIdByEhakCodeAsync(Input.MunicipalityEhakCode!);
+        //if (Input.CountyEhakCode == null)
+        //{
+        //    ModelState.AddModelError(key: nameof(Input.CountyEhakCode), errorMessage: nameof(Register.ChooseAddressFromDropdownListError));
+        //}
         var county = await _appBLL.Counties.GetCountyByEHAKCodeAsync(Input.CountyEhakCode!);
         if (county == null)
         {
             ModelState.AddModelError(key: nameof(Input.MunicipalityEhakCode), errorMessage: nameof(Register.ChooseAddressFromDropdownListError));
         }
-        if (!municipalityId.HasValue)
+       /* if (!municipalityId.HasValue)
         {
             ModelState.AddModelError(key: nameof(Input.MunicipalityEhakCode), errorMessage: nameof(Register.ChooseAddressFromDropdownListError));
-        }
+        }*/
         
          if (ModelState.IsValid)
             {
@@ -285,7 +285,7 @@ public class RegisterAdminModel : PageModel
                     PersonalIdentifierCode = Input.PersonalIdentifier!,
                     CountryId = Input.CountryId,
                     CountyId = county!.Id,
-                    MunicipalityId = municipalityId!.Value,
+                //    MunicipalityId = municipalityId!.Value,
                     Address = Input.Address,
                     PhoneNumber = Input.PhoneNumber,
                     IsActive = true,

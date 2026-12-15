@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace App.DAL.EF.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261205190438_Initial")]
-partial class _20261205190438_Initial
+[Migration("20261215185830_Initial")]
+partial class _20261215185830_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -875,9 +875,6 @@ partial class _20261205190438_Initial
                 b.Property<DateTimeOffset?>("LockoutEnd")
                     .HasColumnType("datetimeoffset");
 
-                b.Property<Guid>("MunicipalityId")
-                    .HasColumnType("uniqueidentifier");
-
                 b.Property<string>("NormalizedEmail")
                     .HasMaxLength(256)
                     .HasColumnType("nvarchar(256)");
@@ -922,8 +919,6 @@ partial class _20261205190438_Initial
                 b.HasIndex("CountryId");
 
                 b.HasIndex("CountyId");
-
-                b.HasIndex("MunicipalityId");
 
                 b.HasIndex("NormalizedEmail")
                     .HasDatabaseName("EmailIndex");
@@ -1951,17 +1946,9 @@ partial class _20261205190438_Initial
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
-                b.HasOne("App.Domain.Municipality", "Municipality")
-                    .WithMany()
-                    .HasForeignKey("MunicipalityId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
-
                 b.Navigation("Country");
 
                 b.Navigation("County");
-
-                b.Navigation("Municipality");
             });
 
         modelBuilder.Entity("App.Domain.Identity.RefreshToken", b =>

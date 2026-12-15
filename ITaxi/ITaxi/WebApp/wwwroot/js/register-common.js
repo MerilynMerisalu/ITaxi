@@ -42,7 +42,7 @@ function GenderValidation(select) {
         PERSONALIDENTIFIERCODEERRORSPAN.textContent = "";
         return true;
     }
-        
+
 }
 function BirthDateValidation(input) {
     const VALUE = input.value;
@@ -65,7 +65,7 @@ function BirthDateValidation(input) {
         return DATEOFBIRTHERRORSPAN.textContent = DATEOFBIRTHISGREATERTHANTODAYERRORMESSAGE;
     }
     else {
-         DATEOFBIRTHERRORSPAN.textContent = '';
+        DATEOFBIRTHERRORSPAN.textContent = '';
     }
 
     result = ComputeAge(dateOfBirth);
@@ -98,7 +98,6 @@ function ValidatePersonalIdentifierNumber(input) {
     const SELECTED_DOB_MISMATCH_PERSONAL_IDENTIFIER_CODE_ERROR_MESSAGE = input.dataset.selectedDateMismatchPersonalIdentifierCodeErrorMessage;
     const CONTROL_DIGIT_ERROR_MESSAGE = input.dataset.invalidPersonalIdenticationCodeErrorMessage;
     const FIRST_DIGIT_INVALID_ERROR_MESSAGE = input.dataset.firstDigitErrorMessage;
-   
 
     let result = IsNotEmpty(VALUE);
     if (result !== true) {
@@ -171,8 +170,8 @@ function ValidatePersonalIdentifierNumber(input) {
     else {
         PERSONALIDENTIFIERNUMBERERRORSPAN.textContent = "";
     }
-    
-    
+
+
     const BIRTHYEARBASE = GetBirthYearBase(PERSONALIDENTIFIERFIRSTDIGIT);
     const PERSONALIDETIFICATIONDATEOFBIRTH = GetDateOfBirthFromPersonalIdentifierNumber(BIRTHYEARBASE, VALUE);
     result = IsDateOfBirthFromPersonalIdentifierNumberValid(PERSONALIDETIFICATIONDATEOFBIRTH);
@@ -228,7 +227,7 @@ function IsFirstDigitValid(personalIdentifierFirstDigit) {
     const MAXIMUM_FIRST_DIGIT_VALUE = 8;
 
     return personalIdentifierFirstDigit <= MAXIMUM_FIRST_DIGIT_VALUE &&
-        personalIdentifierFirstDigit >= MINIMUM_FIRST_DIGIT_VALUE; 
+        personalIdentifierFirstDigit >= MINIMUM_FIRST_DIGIT_VALUE;
 }
 function GetBirthYearBase(personalIdentifierFirstDigit) {
     switch (personalIdentifierFirstDigit) {
@@ -250,7 +249,7 @@ function GetBirthYearBase(personalIdentifierFirstDigit) {
 }
 
 function ValidatePersonalIdentifierLength(personalIdentifier) {
-    if (personalIdentifier.length !== 11 )
+    if (personalIdentifier.length !== 11)
         return false;
     return true;
 }
@@ -261,13 +260,13 @@ function ValidatePersonalIdentifierLength(personalIdentifier) {
 
 function IsNotEmpty(value) {
     if (!value || value === "") {
-        return false; 
+        return false;
     }
     return true;
 }
 
 function ContainsOnlyDigits(value) {
-    return /^\d+$/.test(value); 
+    return /^\d+$/.test(value);
 }
 
 
@@ -286,40 +285,40 @@ function GetDateOfBirthFromPersonalIdentifierNumber(BASE_OF_DATE_OF_BIRTH, DATE_
 
 function IsDateOfBirthFromPersonalIdentifierNumberValid(personal_identifier_date_of_birth) {
     const YEAR = Number.parseInt(personal_identifier_date_of_birth.substring(0, 4));
-    const MONTH = Number.parseInt(personal_identifier_date_of_birth.substring(5, 7)) -1;
+    const MONTH = Number.parseInt(personal_identifier_date_of_birth.substring(5, 7)) - 1;
     const DAY = Number.parseInt(personal_identifier_date_of_birth.substring(8, 10));
 
     const DATE_OF_BIRTH = new Date(YEAR, MONTH, DAY);
-    if ((DATE_OF_BIRTH.getFullYear() !== YEAR) || (DATE_OF_BIRTH.getMonth() !== MONTH) || (DATE_OF_BIRTH.getDate() !== DAY))  {
+    if ((DATE_OF_BIRTH.getFullYear() !== YEAR) || (DATE_OF_BIRTH.getMonth() !== MONTH) || (DATE_OF_BIRTH.getDate() !== DAY)) {
         return false;
-}
+    }
     const result = IsDateOfBirthValid(DATE_OF_BIRTH);
     if (result)
         return true;
     else
         return false;
 
-    
-    }
+
+}
 
 function CompareDateOfBirths(PERSONALIDETIFICATIONDATEOFBIRTH, DATE_OF_BIRTH_VALUE) {
     const DATE_OF_BIRTH_VALUE_TEXT = DATE_OF_BIRTH_VALUE.toString();
     return DATE_OF_BIRTH_VALUE_TEXT === PERSONALIDETIFICATIONDATEOFBIRTH;
-    }
+}
 
 function ComputeControlDigit(personalIdentificationCode) {
     let sum = 0;
     const FIRST_CHECKSUM_WEIGHTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 1];
     const SECOND_CHECKSUM_WEIGHTS = [3, 4, 5, 6, 7, 8, 9, 1, 2, 3];
-    
-    
+
+
     for (let i = 0; i < personalIdentificationCode.length - 1; i++) {
         sum += Number.parseInt(personalIdentificationCode.at(i)) * FIRST_CHECKSUM_WEIGHTS[i];
     }
     let computed_control_digit = sum % 11;
     if (computed_control_digit === 10) {
         sum = 0;
-        for (let i = 0; i < personalIdentificationCode.length -1; i++) {
+        for (let i = 0; i < personalIdentificationCode.length - 1; i++) {
             sum += Number.parseInt(personalIdentificationCode.at(i)) * SECOND_CHECKSUM_WEIGHTS[i];
         }
         computed_control_digit = sum % 11;
@@ -341,11 +340,12 @@ function ValidateControlDigit(personalIdentificationCode, computed_control_numbe
 }
 
 function GetPhoneNumber() {
+
     const input = document.querySelector("#phone");
     if (!input) {
         return;
     }
-    const lang = document.documentIElement.lang;
+    const lang = document.documentElement.lang;
 
 
     const initialCountryLookup = async () => {
@@ -359,6 +359,7 @@ function GetPhoneNumber() {
 
 
     }
+
     const iti = window.intlTelInput(input, {
         separateDialCode: true,
         initialCountry: "ee",
@@ -366,22 +367,53 @@ function GetPhoneNumber() {
         showFlags: true
     })
 
+  
+
+    input.addEventListener("blur", function () {
+        ValidatePhoneNumber(input, iti);
+    });
+
     input.form.addEventListener("submit", function (event) {
-        const PHONE_NUMBER_ERROR_DIV = document.getElementById("error-span");
-        if (iti.isValidNumber() === false) {
-          
-            PHONE_NUMBER_ERROR_DIV.textContent = "Invalid phone number";
+        const result = ValidatePhoneNumber(input, iti);
+
+        if (result === false) {
             event.preventDefault();
         }
         else {
-            PHONE_NUMBER_ERROR_DIV.textContent = "";
+            let phoneNumber = iti.getNumber();
+            input.value = phoneNumber;
+            return input.value;
         }
-        
-    })
-   
+    });
+
+    input.addEventListener("countrychange", function () {
+        if (IsNotEmpty(input.value.trim())) {
+            ValidatePhoneNumber(input, iti);
+        }
+    });
 }
+
+
+function ValidatePhoneNumber(input, iti) {
+    const PHONE_NUMBER_ERROR_MESSAGE = input.dataset.phoneErrorMessage;
+    const FIELD_NAME = input.labels[0].textContent.trim();
+    const PHONE_NUMBER_ERROR_DIV = document.getElementById("error-span");
+
+    if (iti.isValidNumber() === false) {
+        PHONE_NUMBER_ERROR_DIV.textContent =
+            PHONE_NUMBER_ERROR_MESSAGE.replace("{0}", FIELD_NAME);
+
+        return false;
+    }
+    else {
+        PHONE_NUMBER_ERROR_DIV.textContent = "";
+        return true;
+    }
+}
+
+
 document.addEventListener("DOMContentLoaded", function () {
     GetPhoneNumber();
 });
 
-    
+

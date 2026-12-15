@@ -133,7 +133,7 @@ public class IndexModel : PageModel
         var personalIdentifierCode = user.PersonalIdentifierCode;                                                                                                                                                                                                                                               
         var countryId = user.CountryId;
         var countyId = user.CountyId;
-        var municipalityId = user.MunicipalityId;
+        //var municipalityId = user.MunicipalityId;
         var addressOfResidence = user.Address;
         Countries = new SelectList(_context.Countries.
             Include(c => c.CountryName)
@@ -170,7 +170,7 @@ public class IndexModel : PageModel
                     PersonalIdentifier = personalIdentifierCode,
                     CountryId = countryId,
                     CountyId = countyId,
-                    MunicipalityId = municipalityId,
+                   // MunicipalityId = municipalityId,
                     
                     AddressOfResidence = addressOfResidence,
                     ImageFile = user.ProfileImage,
@@ -207,7 +207,7 @@ public class IndexModel : PageModel
                     PersonalIdentifier = personalIdentifierCode,
                     CountryId = countryId,
                     CountyId = countyId,
-                    MunicipalityId = municipalityId,
+                    //MunicipalityId = municipalityId,
                     AddressOfResidence = addressOfResidence,
                     DriverLicenseNumber = driver.DriverLicenseNumber,
                     DriverLicenseExpiryDate = driver.DriverLicenseExpiryDate?.Date,
@@ -232,7 +232,7 @@ public class IndexModel : PageModel
                         PersonalIdentifier = personalIdentifierCode,
                         CountryId = countryId,
                         CountyId = countyId,
-                        MunicipalityId = municipalityId,
+                       // MunicipalityId = municipalityId,
                         AddressOfResidence = addressOfResidence,
                         ImageFile = user.ProfileImage
                     };
@@ -247,7 +247,7 @@ public class IndexModel : PageModel
                         Gender = Enum.Parse<Gender>(gender.Value.ToString()),
                         CountryId = countryId,
                         CountyId = countyId,
-                        MunicipalityId = municipalityId,
+                        //MunicipalityId = municipalityId,
                         AddressOfResidence = addressOfResidence,
                         DateOfBirth = dateOfBirth,
                         DisabilityId = customer.DisabilityTypeId.Value,
@@ -461,11 +461,11 @@ public class IndexModel : PageModel
 
         }
 
-        if (Input.MunicipalityId != user.MunicipalityId)
+        /*if (Input.MunicipalityId != user.MunicipalityId)
         {
             if (Input.MunicipalityId != null) user.MunicipalityId = Input.MunicipalityId.Value;
         }
-
+*/
         
 
        

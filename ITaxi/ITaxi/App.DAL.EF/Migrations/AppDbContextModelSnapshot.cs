@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205190438_Initial";
+    public override string LastMigrationId => "20261215185830_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -877,9 +877,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTimeOffset?>("LockoutEnd")
                     .HasColumnType("datetimeoffset");
 
-                b.Property<Guid>("MunicipalityId")
-                    .HasColumnType("uniqueidentifier");
-
                 b.Property<string>("NormalizedEmail")
                     .HasMaxLength(256)
                     .HasColumnType("nvarchar(256)");
@@ -924,8 +921,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("CountryId");
 
                 b.HasIndex("CountyId");
-
-                b.HasIndex("MunicipalityId");
 
                 b.HasIndex("NormalizedEmail")
                     .HasDatabaseName("EmailIndex");
@@ -1953,17 +1948,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
-                b.HasOne("App.Domain.Municipality", "Municipality")
-                    .WithMany()
-                    .HasForeignKey("MunicipalityId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
-
                 b.Navigation("Country");
 
                 b.Navigation("County");
-
-                b.Navigation("Municipality");
             });
 
         modelBuilder.Entity("App.Domain.Identity.RefreshToken", b =>

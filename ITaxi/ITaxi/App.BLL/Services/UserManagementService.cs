@@ -46,7 +46,7 @@ namespace App.BLL.Services
                     Role = roles.Any() ? string.Join(", ", displayNames) : "-",
                     Country = user.Country?.CountryName,
                     County = user.County?.CountyName!,
-                    Municipality = user.Municipality.Name,
+              //      Municipality = user.Municipality.Name,
                     AddressOfResidence = user.Address,
                     EmailAddress = user.Email!,
                     PhoneNumber = user.PhoneNumber!,

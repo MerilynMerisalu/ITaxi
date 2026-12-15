@@ -46,9 +46,9 @@ public class AppUser : BaseUser
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
     public Guid CountyId { get; set; }
     public County? County { get; set; }
-    [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
-    public Guid MunicipalityId { get; set; }
-    public Municipality? Municipality { get; set; }
+    //[Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
+    //public Guid MunicipalityId { get; set; }
+    //public Municipality? Municipality { get; set; }
 
     //public Guid LocalityId { get; set; }
     //public Locality? Locality { get; set; }
