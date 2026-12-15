@@ -24,39 +24,39 @@
         <PackageReference Include="jQuery" Version="3.7.1" />
         <PackageReference Include="jQuery.Validation" Version="1.21.0" />
         <PackageReference Include="jQuery.Validation.Globalize" Version="1.1.0" />
-        <PackageReference Include="MailKit" Version="5.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="11.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="11.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="11.0.0" />
+        <PackageReference Include="MailKit" Version="5.1.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="11.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="11.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="11.0.1" />
         <PackageReference Include="Microsoft.AspNetCore.Mvc.Versioning" Version="5.1.0" />
         <PackageReference Include="Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer" Version="5.1.0" />
-        <PackageReference Include="Microsoft.Build" Version="18.12.2" />
-        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
+        <PackageReference Include="Microsoft.Build" Version="18.13.1" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
         <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Features" Version="5.12.0" />
-        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" />
-        <PackageReference Include="Microsoft.CodeAnalysis.Scripting.Common" Version="5.12.0" />
-        <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.Common" Version="5.12.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0">
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.13.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis.Scripting.Common" Version="5.13.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.Common" Version="5.13.0" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0">
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="11.0.1" />
+        <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="11.1.0" />
         <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.3" />
-        <PackageReference Include="MimeKit" Version="5.0.0" />
+        <PackageReference Include="MimeKit" Version="5.1.0" />
         <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
         <PackageReference Include="RESTCountries.NET" Version="3.6.1" />
         <PackageReference Include="Rotativa.AspNetCore" Version="1.5.0" />
         <PackageReference Include="SixLabors.ImageSharp" Version="4.1.4" />
         <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
-        <PackageReference Include="Syncfusion.EJ2.AspNet.Core" Version="35.2.13" />
-        <PackageReference Include="Syncfusion.Licensing" Version="35.2.13" />
+        <PackageReference Include="Syncfusion.EJ2.AspNet.Core" Version="35.2.17" />
+        <PackageReference Include="Syncfusion.Licensing" Version="35.2.17" />
         <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
     </ItemGroup>
 
