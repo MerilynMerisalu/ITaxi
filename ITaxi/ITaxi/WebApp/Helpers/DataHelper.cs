@@ -265,7 +265,7 @@ public static class DataHelper
                     Id = Guid.NewGuid(),
                     AppUserId = context.Users.OrderBy(u => u.LastName).First(a =>
                         a.FirstName.Equals("Katrin") && a.LastName.Equals("Salu")).Id,
-                    PersonalIdentifier = "49208202221",
+                    PersonalIdentifierCode = "49208202221",
                     
                     CreatedAt = DateTime.Now.ToUniversalTime(),
                     CreatedBy = "System",
@@ -316,7 +316,7 @@ public static class DataHelper
                     Id = Guid.NewGuid(),
                     AppUserId = context.Users.OrderBy(u => u.LastName).First(a =>
                         a.FirstName.Equals("Tiina") && a.LastName.Equals("Pilv")).Id,
-                    PersonalIdentifier = "47708222221",
+                    PersonalIdentifierCode = "47708222221",
                     CreatedBy = "System",
                     DataOrigin = DataOrigin.Manual,
                     CreatedAt = DateTime.Now.ToUniversalTime()
@@ -366,7 +366,7 @@ public static class DataHelper
                     Id = Guid.NewGuid(),
                     AppUserId = context.Users.OrderBy(u => u.LastName).First(a =>
                         a.FirstName.Equals("Toomas") && a.LastName.Equals("Paju")).Id,
-                    PersonalIdentifier = "38806237921",
+                    PersonalIdentifierCode = "38806237921",
                     DriverLicenseNumber = "AAC 123",
                     DriverLicenseExpiryDate = DateTime.Parse("2028-12-31"),
                     ServiceProviderCardIdentifier = "TK-000111",
@@ -437,7 +437,7 @@ public static class DataHelper
                     Id = Guid.NewGuid(),
                     AppUserId = context.Users.OrderBy(u => u.LastName).First(a =>
                         a.FirstName.Equals("Peep") && a.LastName.Equals("Tolmusk")).Id,
-                    PersonalIdentifier = "36605138911",
+                    PersonalIdentifierCode = "36605138911",
                     DriverLicenseNumber = "BCC 445",
                     DriverLicenseExpiryDate = DateTime.Parse("2028-09-22"),
                     ServiceProviderCardIdentifier = "TK-111000",
@@ -499,7 +499,7 @@ public static class DataHelper
                 var vehicle = new Vehicle
                 {
                     Id = Guid.NewGuid(),
-                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifier!
+                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifierCode!
                         .Equals("38806237921")).Result.Id,
                     VehicleMarkId = context.VehicleMarks.SingleOrDefaultAsync(v =>
                         v.VehicleMarkName.Equals("Toyota")).Result!.Id,
@@ -546,7 +546,7 @@ public static class DataHelper
                 vehicle = new Vehicle
                 {
                     Id = Guid.NewGuid(),
-                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifier!
+                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifierCode!
                         .Equals("36605138911")).Result.Id,
                     VehicleMarkId = context.VehicleMarks
                         .SingleOrDefaultAsync(v => v.VehicleMarkName.Equals("Ford")).Result!.Id,
@@ -568,7 +568,7 @@ public static class DataHelper
                 var schedule = new Schedule
                 {
                     Id = Guid.NewGuid(),
-                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifier!.Equals("38806237921")).Result
+                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifierCode!.Equals("38806237921")).Result
                         .Id,
                     VehicleId = context.Vehicles.SingleOrDefaultAsync(v => v.VehiclePlateNumber
                         .Equals("555 XXZ")).Result!.Id,
@@ -584,7 +584,7 @@ public static class DataHelper
                 schedule = new Schedule
                 {
                     Id = Guid.NewGuid(),
-                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifier!.Equals("36605138911")).Result
+                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifierCode!.Equals("36605138911")).Result
                         .Id,
                     VehicleId = context.Vehicles.SingleOrDefaultAsync(v => v.VehiclePlateNumber.Equals("123 AAC"))
                         .Result!.Id,
@@ -601,12 +601,12 @@ public static class DataHelper
                 var rideTime1 = new RideTime
                 {
                     DriverId = context.Drivers.SingleOrDefaultAsync(d =>
-                        d.PersonalIdentifier!.Equals("38806237921")).Result!.Id,
+                        d.PersonalIdentifierCode!.Equals("38806237921")).Result!.Id,
                     ScheduleId = context.Schedules
-                        .SingleOrDefaultAsync(s => s.Driver!.PersonalIdentifier!.Equals("38806237921"))
+                        .SingleOrDefaultAsync(s => s.Driver!.PersonalIdentifierCode!.Equals("38806237921"))
                         .Result!.Id,
                     RideDateTime = context.Schedules.FirstOrDefaultAsync(s =>
-                            s.Driver!.PersonalIdentifier!.Equals("38806237921")).Result!
+                            s.Driver!.PersonalIdentifierCode!.Equals("38806237921")).Result!
                         .StartDateAndTime
                         .AddMinutes(
                             45), //.ToUniversalTime(), CS: Suspect that the value is already UTC, so we don'ˇt need to translate against
@@ -618,12 +618,12 @@ public static class DataHelper
                 rideTime1 = new RideTime
                 {
                     DriverId = context.Drivers.SingleOrDefaultAsync(d =>
-                        d.PersonalIdentifier!.Equals("38806237921")).Result!.Id,
+                        d.PersonalIdentifierCode!.Equals("38806237921")).Result!.Id,
                     ScheduleId = context.Schedules
-                        .SingleOrDefaultAsync(s => s.Driver!.PersonalIdentifier!.Equals("38806237921"))
+                        .SingleOrDefaultAsync(s => s.Driver!.PersonalIdentifierCode!.Equals("38806237921"))
                         .Result!.Id,
                     RideDateTime = context.Schedules.FirstOrDefaultAsync(s =>
-                            s.Driver!.PersonalIdentifier!.Equals("38806237921")).Result!
+                            s.Driver!.PersonalIdentifierCode!.Equals("38806237921")).Result!
                         .StartDateAndTime, //.ToUniversalTime(), CS: Suspect that the value is already UTC, so we don'ˇt need to translate against
                     CreatedBy = "System",
                     DataOrigin = DataOrigin.Manual,
@@ -636,12 +636,12 @@ public static class DataHelper
                 var rideTime2 = new RideTime
                 {
                     DriverId = context.Drivers.SingleOrDefaultAsync(d =>
-                        d.PersonalIdentifier!.Equals("36605138911")).Result!.Id,
+                        d.PersonalIdentifierCode!.Equals("36605138911")).Result!.Id,
                     ScheduleId = context.Schedules
-                        .SingleOrDefaultAsync(s => s.Driver!.PersonalIdentifier!.Equals("36605138911"))
+                        .SingleOrDefaultAsync(s => s.Driver!.PersonalIdentifierCode!.Equals("36605138911"))
                         .Result!.Id,
                     RideDateTime = context.Schedules.FirstOrDefaultAsync(s =>
-                            s.Driver!.PersonalIdentifier!.Equals("36605138911")).Result!
+                            s.Driver!.PersonalIdentifierCode!.Equals("36605138911")).Result!
                         .StartDateAndTime
                         .AddMinutes(
                             90), //.ToUniversalTime(), CS: the value is already UTC, so we don't need to translate again
@@ -654,12 +654,12 @@ public static class DataHelper
                 rideTime2 = new RideTime
                 {
                     DriverId = context.Drivers.SingleOrDefaultAsync(d =>
-                        d.PersonalIdentifier!.Equals("36605138911")).Result!.Id,
+                        d.PersonalIdentifierCode!.Equals("36605138911")).Result!.Id,
                     ScheduleId = context.Schedules
-                        .SingleOrDefaultAsync(s => s.Driver!.PersonalIdentifier!.Equals("36605138911"))
+                        .SingleOrDefaultAsync(s => s.Driver!.PersonalIdentifierCode!.Equals("36605138911"))
                         .Result!.Id,
                     RideDateTime = context.Schedules.FirstOrDefaultAsync(s =>
-                            s.Driver!.PersonalIdentifier!.Equals("36605138911")).Result!
+                            s.Driver!.PersonalIdentifierCode!.Equals("36605138911")).Result!
                         .StartDateAndTime, //.ToUniversalTime(), CS: the value is already UTC, so we don't need to translate again
                     CreatedBy = "System",
                     DataOrigin = DataOrigin.Manual,
@@ -759,9 +759,9 @@ public static class DataHelper
                 {
                     Id = Guid.NewGuid(),
                     BookingNumber = Guid.NewGuid(),
-                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifier!.Equals("38806237921")).Result.Id,
+                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifierCode!.Equals("38806237921")).Result.Id,
                     VehicleId = context.Vehicles
-                        .FirstOrDefaultAsync(v => v.Driver!.PersonalIdentifier!.Equals("38806237921"))
+                        .FirstOrDefaultAsync(v => v.Driver!.PersonalIdentifierCode!.Equals("38806237921"))
                         .Result!.Id,
                     CustomerId = context.Customers.Include(c => c.AppUser)
                         .SingleOrDefaultAsync(c => c.AppUser!.FirstName.Equals("Maarika")
@@ -769,7 +769,7 @@ public static class DataHelper
                         .Result!.Id,
                     CityId = city.Id,
                     ScheduleId = context.Schedules.Include(s => s.Driver)
-                        .SingleOrDefaultAsync(s => s.Driver!.PersonalIdentifier!.Equals("38806237921"))
+                        .SingleOrDefaultAsync(s => s.Driver!.PersonalIdentifierCode!.Equals("38806237921"))
                         .Result!.Id,
                     VehicleTypeId = regularVehicleType.Id,
                     PickupAddress = "Suursõjamäe 15-2",
@@ -801,7 +801,7 @@ public static class DataHelper
                 var drive = new Drive
                 {
                     Id = Guid.NewGuid(),
-                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifier!.Equals("38806237921")).Result
+                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifierCode!.Equals("38806237921")).Result
                         .Id,
                     Booking = booking,
                     StatusOfDrive = StatusOfDrive.Awaiting,
@@ -817,9 +817,9 @@ public static class DataHelper
                 {
                     Id = Guid.NewGuid(),
                     BookingNumber = Guid.NewGuid(),
-                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifier!.Equals("36605138911")).Result.Id,
+                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifierCode!.Equals("36605138911")).Result.Id,
                     VehicleId = context.Vehicles
-                        .FirstOrDefaultAsync(v => v.Driver!.PersonalIdentifier!.Equals("36605138911"))
+                        .FirstOrDefaultAsync(v => v.Driver!.PersonalIdentifierCode!.Equals("36605138911"))
                         .Result!.Id,
                     CustomerId = context.Customers.Include(c => c.AppUser)
                         .SingleOrDefaultAsync(c => c.AppUser!.FirstName.Equals("Kristjan")
@@ -827,7 +827,7 @@ public static class DataHelper
                         .Result!.Id,
                     CityId = city.Id,
                     ScheduleId = context.Schedules.Include(s => s.Driver)
-                        .SingleOrDefaultAsync(s => s.Driver!.PersonalIdentifier!.Equals("36605138911"))
+                        .SingleOrDefaultAsync(s => s.Driver!.PersonalIdentifierCode!.Equals("36605138911"))
                         .Result!.Id,
                     VehicleTypeId = wheelChairVehicleType.Id,
                     PickupAddress = "Sõpruse 13-4",
@@ -855,10 +855,10 @@ public static class DataHelper
                 drive = new Drive
                 {
                     Id = Guid.NewGuid(),
-                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifier!.Equals("36605138911")).Result
+                    DriverId = context.Drivers.SingleAsync(d => d.PersonalIdentifierCode!.Equals("36605138911")).Result
                         .Id,
                     Booking = context.Bookings.Include(b => b.Driver)
-                        .SingleOrDefaultAsync(b => b.Driver!.PersonalIdentifier!.Equals("36605138911")).Result!,
+                        .SingleOrDefaultAsync(b => b.Driver!.PersonalIdentifierCode!.Equals("36605138911")).Result!,
                     StatusOfDrive = StatusOfDrive.Finished,
                     IsDriveAccepted = true,
                     DriveAcceptedDateAndTime = DateTime.Now.ToUniversalTime(),
@@ -878,7 +878,7 @@ public static class DataHelper
                     Id = Guid.NewGuid(),
                     CommentText = "Jäin teenusega rahule!",
                     Drive = await context.Drives.Include(d => d.Driver)
-                        .SingleOrDefaultAsync(d => d.Driver!.PersonalIdentifier!.Equals("38806237921")),
+                        .SingleOrDefaultAsync(d => d.Driver!.PersonalIdentifierCode!.Equals("38806237921")),
                     CreatedBy = "System",
                     CreatedAt = DateTime.Now.ToUniversalTime()
                 };
@@ -893,7 +893,7 @@ public static class DataHelper
                     CommentText = "Takso hilines",
                     StarRating = 3,
                     Drive = await context.Drives.Include(d => d.Driver)
-                         .SingleOrDefaultAsync(d => d.Driver!.PersonalIdentifier!.Equals("36605138911")),
+                         .SingleOrDefaultAsync(d => d.Driver!.PersonalIdentifierCode!.Equals("36605138911")),
                     CreatedBy = "System",
                     DataOrigin = DataOrigin.Manual,
                     CreatedAt = DateTime.Now.ToUniversalTime()

@@ -161,7 +161,7 @@ public class DriversController : Controller
     //        vm.Gender = driver.AppUser!.Gender;
     //        vm.Address = driver.Address;
     //        vm.CityId = driver.AppUser.CityId;
-    //        vm.PersonalIdentifier = driver.PersonalIdentifier;
+    //        vm.PersonalIdentifierCode = driver.PersonalIdentifierCode;
     //        vm.DateOfBirth = driver.AppUser!.DateOfBirth;
     //        vm.DriverLicenseNumber = driver.DriverLicenseNumber;
     //        vm.DriverLicenseExpiryDate = driver.DriverLicenseExpiryDate;

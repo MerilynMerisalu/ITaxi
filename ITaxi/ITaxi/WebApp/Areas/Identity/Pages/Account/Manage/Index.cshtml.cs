@@ -609,7 +609,7 @@ public class IndexModel : PageModel
         /// Personal identifier
         /// </summary>
         [StringLength(50, MinimumLength = 1)]
-        [Display(ResourceType = typeof(Index), Name = "PersonalIdentifier")]
+        [Display(ResourceType = typeof(Index), Name = "PersonalIdentifierCode")]
         public string? PersonalIdentifier { get; set; }
         /// <summary>
         /// Country id for user's profile page 

@@ -36,49 +36,80 @@
             </div>
             <div class="form-group">
                 <label asp-for="Input.Gender"></label>
-                <select asp-for="Input.Gender" class="form-control" asp-items="Html.GetEnumSelectList<Gender>()">
+                <select id="gender-select" asp-for="Input.Gender" class="form-control" asp-items="Html.GetEnumSelectList<Gender>()"
+                        data-choose-gender-error-message="@Register.ChooseGenderError" onchange="GenderValidation(this)">
                     <option>@Common.PleaseSelect</option>
                 </select>
+                <span id="gender-error-display" class="text-danger"></span>
                 <span asp-validation-for="Input.Gender" class="text-danger"></span>
+                
             </div>
             <div class="form-group">
                 <label asp-for="Input.DateOfBirth"></label>
-                <input asp-for="Input.DateOfBirth" class="form-control" alt="@CustomerRegister.EnterYourDateOfBirthHere"/>
+                <input id="date_value" type="date" asp-for="Input.DateOfBirth"
+                       class="form-control"
+                       data-invalid-dateofbirth-errormessage="@Register.EnteredInvalidDateOfBirthError"
+                       data-dateofbirthlaterthantoday-errormessage="@Register.DateOfBirthLaterThanTodayError"
+                       data-age-error-message="@Register.MinimumRegistrationAgeError"
+                       alt="@AdminRegister.EnterYourDateOfBirthHere"
+                       onblur="BirthDateValidation(this)" />
+                <span id="error-display" class="text-danger"></span>
                 <span asp-validation-for="Input.DateOfBirth" class="text-danger"></span>
             </div>
 
             <div class="form-group">
+                <label asp-for="Input.PersonalIdentifierCode"></label>
+                <input inputmode="numeric" type="text" asp-for="Input.PersonalIdentifierCode" data-error-message="@Common.RequiredAttributeErrorMessage"
+                       data-length-error-message="@Common.ErrorMessageStringLengthMinMax"
+                       data-first-digit-error-message="@Register.FirstDigitError"
+                       data-gender-mismatch-error-message="@Register.GenderError"
+                       data-only-digits-error-message="@Common.ErrorMessageOnlyDigits"
+                       data-choose-gender-first-error-message="@Register.ChooseGenderFirst"
+                       data-enter-dob-first-error-message="@Register.EnterDateOfBirth"
+                       data-invalid-dob-personal-identification-error-message="@Register.PersonalIdentifierCodeInvalidDateOfBirthError"
+                       data-selected-date-mismatch-personal-identifier-code-error-message="@Register.PersonalIdentifierDateOfBirthAndSelectedDateMismatch"
+                       data-age-error-message="@Register.MinimumRegistrationAgeError"
+                       data-invalid-personal-identication-code-error-message=@Register.PersonalIdentificationCodeControlDigitError"
+                       class="form-control alt=@Register.EnterYourPersonalIdentifierCodeHere"
+                       minlength="11" maxlength="11"
+                       onchange="ValidatePersonalIdentifierNumber(this)" />
+                
+                <span class="text-danger" id="personal-identifier-error"></span>
+                <span asp-validation-for="Input.PersonalIdentifierCode" class="text-danger"></span>
+            </div>
+            <div class="form-group">
                 <label asp-for="Input.CountryId"></label>
-                <select asp-for="Input.CountryId" id="countryId" class="form-control" asp-items="Model.Countries" onchange="CountryIdChanged(this.value)">
-                    <option>@Common.PleaseSelect</option>
+                <select asp-for="Input.CountryId" id="countryId" class="form-control" asp-items="Model.Countries"
+                        onchange="CountryIdChanged(this.value)">
+                    @if (Model.PreSelectedCountry == null)
+                    {
+                        <option value="">@Common.PleaseSelect</option>
+                    }
+                     
                 </select>
                 <span asp-validation-for="Input.CountryId" class="text-danger"></span>
             </div>
-
             <div class="form-group">
-                <label asp-for="Input.CountyId"></label>
-                <select asp-for="Input.CountyId" id="countyId" class="form-control" asp-items="Model.Counties" onchange="CountyIdChanged(this.value)">
-                    <option>@Common.PleaseSelect</option>
-                </select>
-                <span asp-validation-for="Input.CountyId" class="text-danger"></span>
+                <input type="hidden" asp-for="Input.CountyEhakCode" hidden="hidden" />
+                <span asp-validation-for="Input.CountyEhakCode" class="text-danger"></span>
             </div>
-
             <div class="form-group">
-                <label asp-for="Input.MunicipalityId"></label>
-                <select asp-for="Input.MunicipalityId" id="municipalityId" class="form-control" asp-items="Model.Municipalities">
-                    <option>@Common.PleaseSelect</option>
-                </select>
+                <input type="hidden" asp-for="Input.MunicipalityEhakCode" hidden="hidden" />
                 <span asp-validation-for="Input.MunicipalityId" class="text-danger"></span>
             </div>
-
             <div class="form-group">
                 <label asp-for="Input.Address"></label>
-                <input asp-for="Input.Address" class="form-control" alt="@DriverRegister.EnterYourAddressOfResidenceHere"
-                       placeholder="@DriverRegister.EnterYourAddressOfResidenceHere" />
+                <div id="InAadressDiv"></div>
+                <input asp-for="Input.Address" class="form-control" alt="@AdminRegister.EnterYourAddressOfResidenceHere"
+                       placeholder="@AdminRegister.EnterYourAddressOfResidenceHere" hidden="hidden" />
                 <span asp-validation-for="Input.Address" class="text-danger"></span>
             </div>
-
-            
+            <div class="form-group">
+                <label for="phone" asp-for="Input.PhoneNumber"></label>
+                <input id="phone" type="tel" asp-for="Input.PhoneNumber" class="form-control" alt="@AdminRegister.EnterYourPhoneNumberHere"
+                       placeholder="@AdminRegister.EnterYourPhoneNumberHere" data-phone-error-message="@Common.ErrorMessageNotValidPhone" />
+                <span id="error-span" asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+            </div>
             <div class="form-group">
                 <label asp-for="Input.DisabilityTypeId"></label>
                 <select asp-for="Input.DisabilityTypeId" class="form-control" asp-items="Model.DisabilityTypes">
@@ -142,5 +173,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial"/>
-    <script src="~/js/register-common.js" asp-append-version="true"></script>
+    
 }

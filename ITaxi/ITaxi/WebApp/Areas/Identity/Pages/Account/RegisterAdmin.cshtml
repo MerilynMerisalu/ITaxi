@@ -164,47 +164,6 @@
     <partial name="_ValidationScriptsPartial" />
     <script src="~/lib/intl-tel-input-29.5.12/js/intlTelInputWithUtils.min.js" asp-append-version="true"></script>
     <script src="~/js/date-of-birth-validator.js" asp-append-version="true"></script>
-    <script src="~/js/register-common.js" asp-append-version="true"></script>
-    <script type="text/javascript" src="https://aks.geoportaal.ee/inaks/inaadress/js/v1.8.5/inaadress.min.js">
-    </script>
-    <script>
-        var inAadress = new InAadress({
-            container: "InAadressDiv",
-            mode: 3,
-            ihist: "1993",
-            appartment: 1,
-            lang: "et"
-        });
-    </script>
-    <script type="text/javascript">
-        document.addEventListener('addressSelected', function (e) {
-            debugger;
-            let info = e.detail;
-            let address_value = document.getElementById("Input_Address");
-            let municipality_ehak = document.getElementById("Input_MunicipalityEhakCode");
-            let county_ehak = document.getElementById("Input_CountyEhakCode");
-            console.log("esimene element:", info[0]);
-            let address_ehakov = info[0].ehakov;
-            address_value.value = info[0].aadress;
-            let address_ehakmk = info[0].ehakmk;
-            
-            //      console.log(typeof address_ehakov)
-            if (address_ehakov.length < 4 || address_ehakov[0] !== 0) {
-                address_ehakov = "0" + address_ehakov;
-            }
-            if (address_ehakmk.length < 4) {
-                address_ehakmk = "00" + address_ehakmk;
-                
-            }
-            municipality_ehak.value = address_ehakov;
-            county_ehak.value = address_ehakmk;
-            
-            console.log(address_ehakmk);
-           
-
-        })
-        
-    </script>
     <script type="text/javascript">
     </script>
 }

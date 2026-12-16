@@ -367,7 +367,7 @@ function GetPhoneNumber() {
         showFlags: true
     })
 
-  
+
 
     input.addEventListener("blur", function () {
         ValidatePhoneNumber(input, iti);
@@ -412,8 +412,44 @@ function ValidatePhoneNumber(input, iti) {
 }
 
 
-document.addEventListener("DOMContentLoaded", function () {
-    GetPhoneNumber();
-});
+
+function getAddress() {
+    let container = document.getElementById("InAadressDiv")
+    if (!container) {
+        return;
+    }
+    var inAadress = new InAadress({
+        container: "InAadressDiv",
+        mode: 3,
+        ihist: "1993",
+        appartment: 1,
+        lang: "et"
+    });
+    document.addEventListener('addressSelected', function (e) {
+        debugger;
+        let info = e.detail;
+        let address_value = document.getElementById("Input_Address");
+        let municipality_ehak = document.getElementById("Input_MunicipalityEhakCode");
+        let county_ehak = document.getElementById("Input_CountyEhakCode");
+        console.log("esimene element:", info[0]);
+        let address_ehakov = info[0].ehakov;
+        address_value.value = info[0].aadress;
+        let address_ehakmk = info[0].ehakmk;
+
+        //      console.log(typeof address_ehakov)
+        if (address_ehakov.length < 4 || address_ehakov[0] !== 0) {
+            address_ehakov = "0" + address_ehakov;
+        }
+        if (address_ehakmk.length < 4) {
+            address_ehakmk = "00" + address_ehakmk;
+
+        }
+        municipality_ehak.value = address_ehakov;
+        county_ehak.value = address_ehakmk;
+
+        console.log(address_ehakmk);
+
+    })
+}
 
 

@@ -45,7 +45,7 @@ public class DetailsDeleteDriverViewModel : AdminAreaBaseViewModel
     /// <summary>
     /// Driver's personal identifier
     /// </summary>
-    [Display(ResourceType = typeof(Driver), Name = "PersonalIdentifier")]
+    [Display(ResourceType = typeof(Driver), Name = "PersonalIdentifierCode")]
     public string? PersonalIdentifier { get; set; }
 
     /// <summary>

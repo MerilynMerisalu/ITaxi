@@ -47,7 +47,7 @@ public class CreateAdminViewModel
     /// </summary>
     [StringLength(50, ErrorMessageResourceType = typeof(Common),
         ErrorMessageResourceName = "ErrorMessageStringLengthMax")]
-    [Display(ResourceType = typeof(Admin), Name = "PersonalIdentifier")]
+    [Display(ResourceType = typeof(Admin), Name = "PersonalIdentifierCode")]
     public string? PersonalIdentifier { get; set; }
 
     /// <summary>

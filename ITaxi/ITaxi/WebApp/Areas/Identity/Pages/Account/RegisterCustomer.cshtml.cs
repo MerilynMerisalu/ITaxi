@@ -35,7 +35,7 @@ namespace WebApp.Areas.Identity.Pages.Account;
 /// </summary>
 public class RegisterCustomerModel : PageModel
 {
-    
+
     private readonly IEmailSender _emailSender;
     private readonly IUserEmailStore<AppUser> _emailStore;
     private readonly ILogger<RegisterCustomerModel> _logger;
@@ -59,8 +59,8 @@ public class RegisterCustomerModel : PageModel
         IUserStore<AppUser> userStore,
         SignInManager<AppUser> signInManager,
         ILogger<RegisterCustomerModel> logger,
-        IEmailSender emailSender, 
-        
+        IEmailSender emailSender,
+
          IAppBLL appBLL)
     {
         _userManager = userManager;
@@ -69,15 +69,40 @@ public class RegisterCustomerModel : PageModel
         _signInManager = signInManager;
         _logger = logger;
         _emailSender = emailSender;
-       
+
         _appBLL = appBLL;
         DisabilityTypes = new SelectList(_appBLL.DisabilityTypes.GetAllOrderedDisabilityTypes(), nameof(DisabilityType.Id), nameof(DisabilityType.DisabilityTypeName));
-                
+
         Countries = new SelectList(_appBLL.Countries.GetAllCountriesOrderedByCountryName(), nameof(Country.Id), nameof(Country.CountryName));
         Counties = new SelectList(Enumerable.Empty<County>(), nameof(County.Id), nameof(County.CountyName));
-        
-        
+
+
     }
+    public SelectList? Countries { get; set; }
+    /// <summary>
+    /// Preselected country
+    /// </summary>
+    public App.BLL.DTO.AdminArea.CountryDTO? PreSelectedCountry { get; set; }
+
+
+    /// <summary>
+    /// List of counties
+    /// </summary>
+
+    public SelectList? Counties { get; set; }
+
+
+    /// <summary>
+    /// List of municipalities
+    /// </summary>
+
+    public SelectList? Municipalities { get; set; }
+
+
+    /// <summary>
+    /// List of localities
+    /// </summary>
+    public SelectList? Localities { get; set; }
 
     /// <summary>
     /// Customer disability types
@@ -86,20 +111,9 @@ public class RegisterCustomerModel : PageModel
     /// <summary>
     /// List of countries
     /// </summary>
-    public SelectList? Countries { get; set; }
-    /// <summary>
-    /// List of counties
-    /// </summary>
-    public SelectList? Counties { get; set; }
-    /// <summary>
-    /// List of municipalities
-    /// </summary>
-    public SelectList? Municipalities { get; set; }
 
-    /// <summary>
-    /// List of localities
-    /// </summary>
-    public SelectList? Localities { get; set; }
+
+
     /// <summary>
     ///  Input
     /// </summary>
@@ -115,7 +129,7 @@ public class RegisterCustomerModel : PageModel
     ///  External logins
     /// </summary>
     public IList<AuthenticationScheme>? ExternalLogins { get; set; }
-    
+
     /// <summary>
     /// On get async method
     /// </summary>
@@ -125,7 +139,7 @@ public class RegisterCustomerModel : PageModel
         ReturnUrl = returnUrl;
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
     }
-    public async Task<IActionResult> OnGetSetDropDownCountiesListAsync( Guid countryId)
+    public async Task<IActionResult> OnGetSetDropDownCountiesListAsync(Guid countryId)
     {
         // Select the Counties for the currently selected CountryId
         var counties = await _appBLL.Counties.GetAllCountiesOrderedByCountyNameByCountryIdAsync(countryId, showDeleted: false, showIgnored: false);
@@ -170,8 +184,8 @@ public class RegisterCustomerModel : PageModel
                 Gender = Input.Gender,
                 DateOfBirth = Input.DateOfBirth,
                 PhoneNumber = Input.PhoneNumber,
-                CountryId = Input.CountryId.Value,
-                CountyId = Input.CountyId.Value,
+                CountryId = Input.CountryId,
+                CountyId = Input.CountyId,
                 //MunicipalityId = Input.MunicipalityId.Value,
                 Address = Input.Address!,
                 Email = Input.Email,
@@ -197,7 +211,7 @@ public class RegisterCustomerModel : PageModel
                 var callbackUrl = Url.Page(
                     "/Account/ConfirmEmail",
                     null,
-                    new {area = "Identity", userId, code, returnUrl},
+                    new { area = "Identity", userId, code, returnUrl },
                     Request.Scheme);
 
                 await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
@@ -207,12 +221,13 @@ public class RegisterCustomerModel : PageModel
                 await _appBLL.SaveChangesAsync();
                 var customer = new App.BLL.DTO.AdminArea.CustomerDTO
                 {
-                    AppUserId = user.Id, DisabilityTypeId = Input.DisabilityTypeId.Value
+                    AppUserId = user.Id,
+                    DisabilityTypeId = Input.DisabilityTypeId
                 };
-                 _appBLL.Customers.Add(customer);
+                _appBLL.Customers.Add(customer);
                 await _appBLL.SaveChangesAsync();
                 if (_userManager.Options.SignIn.RequireConfirmedAccount)
-                    return RedirectToPage("RegisterConfirmation", new {email = Input.Email, returnUrl});
+                    return RedirectToPage("RegisterConfirmation", new { email = Input.Email, returnUrl });
 
                 await _signInManager.SignInAsync(user, false);
                 return LocalRedirect(returnUrl);
@@ -243,14 +258,15 @@ public class RegisterCustomerModel : PageModel
     {
         if (!_userManager.SupportsUserEmail)
             throw new NotSupportedException("The default UI requires a user store with email support.");
-        return (IUserEmailStore<AppUser>) _userStore;
+        return (IUserEmailStore<AppUser>)_userStore;
     }
-    
+
     /// <summary>
     ///  Input model 
     /// </summary>
     public class InputModel
     {
+
         /// <summary>
         /// Customer first name
         /// </summary>
@@ -273,12 +289,13 @@ public class RegisterCustomerModel : PageModel
         [Display(ResourceType = typeof(CustomerRegister), Name = nameof(LastName))]
         public string LastName { get; set; } = default!;
 
+
         /// <summary>
-        /// Customer gender
+        /// customer gender
         /// </summary>
         [Display(ResourceType = typeof(CustomerRegister), Name = nameof(Gender))]
-        [EnumDataType(typeof(Gender))]
-        public Gender Gender { get; set; }
+        [EnumDataType(typeof(App.Enum.Enum.Gender))]
+        public App.Enum.Enum.Gender Gender { get; set; }
 
         /// <summary>
         /// Customer date of birth
@@ -290,42 +307,67 @@ public class RegisterCustomerModel : PageModel
         public DateTime DateOfBirth { get; set; }
 
         /// <summary>
-        /// Disability id for customer
+        /// Customer personal identifier
         /// </summary>
-        [Display(ResourceType = typeof(CustomerRegister), Name = "DisabilityType")]
-        public Guid? DisabilityTypeId { get; set; }
-        
+        [StringLength(50)]
+        [Display(ResourceType = typeof(Register), Name = nameof(PersonalIdentifierCode))]
+        public string? PersonalIdentifierCode { get; set; }
         /// <summary>
-        /// Country id for costumer
+        /// Country id for customer
         /// </summary>
+        [Required(ErrorMessageResourceType = typeof(Common),
+            ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
 
         [Display(ResourceType = typeof(Register), Name = "Country")]
-        public Guid? CountryId { get; set; }
+        public Guid CountryId { get; set; }
 
         /// <summary>
         /// County id for customer
         /// </summary>
+        [Required(ErrorMessageResourceType = typeof(Common),
+            ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
 
         [Display(ResourceType = typeof(Register), Name = "County")]
-        public Guid? CountyId { get; set; }
-        
+        public Guid CountyId { get; set; }
+        /// <summary>
+        /// Selected county ehak code
+        /// </summary>
+        public string? CountyEhakCode { get; set; }
+
         /// <summary>
         /// Municipality id for customer
         /// </summary>
+        [DataType(DataType.Text)]
         [Display(ResourceType = typeof(Register), Name = "Municipality")]
-        public Guid? MunicipalityId { get; set; }
+        public Guid MunicipalityId { get; set; }
 
+        /// <summary>
+        /// Selected municipality ehak code
+        /// </summary>
+        public string? MunicipalityEhakCode { get; set; }
         /// <summary>
         /// Locality id for customer
         /// </summary>
+        [DataType(DataType.Text)]
         [Display(ResourceType = typeof(Register), Name = "Locality")]
-        public Guid? LocalityId { get; set; }
+        public Guid LocalityId { get; set; }
+
 
         /// <summary>
-        /// home address for customer
+        /// Customer address
         /// </summary>
-        [Display(ResourceType = typeof(Register), Name = "Address")]
-        public string? Address { get; set; }
+        [DataType(DataType.Text)]
+        [StringLength(72, MinimumLength = 2, ErrorMessageResourceType = typeof(Common),
+            ErrorMessageResourceName = "StringLengthAttributeErrorMessage")]
+        [Display(ResourceType = typeof(Register), Name = nameof(Address))]
+        public string Address { get; set; } = default!;
+        /// <summary>
+        /// Disability type
+        /// </summary>
+        [Required(ErrorMessageResourceType = typeof(Common),
+            ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
+        [Display(ResourceType = typeof(CustomerRegister), Name = nameof(DisabilityType))]
+        public Guid DisabilityTypeId { get; set; }
 
         /// <summary>
         /// Customer phone number
@@ -337,10 +379,11 @@ public class RegisterCustomerModel : PageModel
         [StringLength(50, MinimumLength = 1, ErrorMessageResourceType = typeof(Common),
             ErrorMessageResourceName = "StringLengthAttributeErrorMessage")]
         [Display(ResourceType = typeof(CustomerRegister), Name = nameof(PhoneNumber))]
-        public string? PhoneNumber { get; set; } 
+        public string PhoneNumber { get; set; } = default!;
 
         /// <summary>
-        /// Customer email
+        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+        ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
         [Required(ErrorMessageResourceType = typeof(Common),
             ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
@@ -349,7 +392,8 @@ public class RegisterCustomerModel : PageModel
         public string Email { get; set; } = default!;
 
         /// <summary>
-        ///  Customer password
+        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+        ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
         [Required(ErrorMessageResourceType = typeof(Common),
             ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
@@ -357,13 +401,13 @@ public class RegisterCustomerModel : PageModel
             ErrorMessageResourceName = "StringLengthAttributeErrorMessage",
             MinimumLength = 6)]
         [DataType(DataType.Password)]
-        [Display(ResourceType = typeof(CustomerRegister), Name = nameof(Password))]
+        [Display(ResourceType = typeof(AdminRegister), Name = nameof(Password))]
         public string Password { get; set; } = default!;
 
         /// <summary>
-        ///  Customer password confirm
+        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+        ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
-        
         [Required(ErrorMessageResourceType = typeof(Common),
             ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
         [DataType(DataType.Password)]

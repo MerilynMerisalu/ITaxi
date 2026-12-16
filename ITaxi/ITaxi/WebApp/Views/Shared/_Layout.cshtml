@@ -18,6 +18,12 @@
     <!-- Syncfusion ASP.NET Core controls scripts -->
     <script src="https://cdn.syncfusion.com/ej2/26.2.4/dist/ej2.min.js"></script>
     <script src="~/lib/fslightbox-pro-3.8.1/fslightbox.js" asp-append-version="true" defer="defer"></script>
+    <script type="text/javascript" src="https://aks.geoportaal.ee/inaks/inaadress/js/v1.8.5/inaadress.min.js" defer="defer">
+    </script>
+    <script src="~/js/date-of-birth-validator.js"asp-append-version="true" defer></script>
+
+    <script src="~/js/register-common.js" asp-append-version="true"defer="defer"></script>
+   
 </head>
 <body>
     <header>
@@ -356,38 +362,36 @@
 
     <script>
         @{
-                var currentCultureCode = Thread.CurrentThread.CurrentCulture.Name.Split('-')[0];
+            var currentCultureCode = Thread.CurrentThread.CurrentCulture.Name.Split('-')[0];
 
-                // map .net datetime format strings to flatpick/momentjs format
+            // map .net datetime format strings to flatpick/momentjs format
 
-                // https://flatpickr.js.org/formatting/
-                // d - day of month,2 digits
-                // j - day of month, no leading zero
-                // m - month, 2 digits
-                // n - month, no leading zero
-                // y - 2 digit year, Y - 4 digit year
+            // https://flatpickr.js.org/formatting/
+            // d - day of month,2 digits
+            // j - day of month, no leading zero
+            // m - month, 2 digits
+            // n - month, no leading zero
+            // y - 2 digit year, Y - 4 digit year
 
-                // https://docs.microsoft.com/en-us/dotnet/api/system.globalization.datetimeformatinfo?view=netcore-3.1
-                // dd.MM.yyyy or dd/MM/yyyy
+            // https://docs.microsoft.com/en-us/dotnet/api/system.globalization.datetimeformatinfo?view=netcore-3.1
+            // dd.MM.yyyy or dd/MM/yyyy
 
-                var datePattern = Thread.CurrentThread.CurrentUICulture.DateTimeFormat.ShortDatePattern;
-                datePattern = datePattern
-                        .Replace("dd", "d")
-                        .Replace("MM", "m")
-                        .Replace("yyyy", "Y");
+            var datePattern = Thread.CurrentThread.CurrentUICulture.DateTimeFormat.ShortDatePattern;
+                        datePattern = datePattern
+            .Replace("dd", "d")
+            .Replace("MM", "m")
+            .Replace("yyyy", "Y");
 
-                // LongTimePattern and ShortTimePattern HH:mm for 23:59,  h:mm tt for 11:59 PM
-                var timePattern = Thread.CurrentThread.CurrentUICulture.DateTimeFormat.ShortTimePattern;
-                var clock24H = timePattern.Contains("tt") == false;
-                timePattern = timePattern
-                        .Replace("HH", "H")
-                        .Replace("mm", "i")
-                        .Replace("ss", "S")
-                        .Replace("tt", "K");
-                var dateTimePattern = timePattern + " " + datePattern;
-        }
-
-        
+            // LongTimePattern and ShortTimePattern HH:mm for 23:59,  h:mm tt for 11:59 PM
+            var timePattern = Thread.CurrentThread.CurrentUICulture.DateTimeFormat.ShortTimePattern;
+            var clock24H = timePattern.Contains("tt") == false;
+                        timePattern = timePattern
+            .Replace("HH", "H")
+            .Replace("mm", "i")
+            .Replace("ss", "S")
+            .Replace("tt", "K");
+            var dateTimePattern = timePattern + " " + datePattern;
+            }
     </script>
 
     @await RenderSectionAsync("Scripts", false)

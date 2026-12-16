@@ -191,17 +191,17 @@ public class RegisterAdminModel : PageModel
         {
             if (validationResult.Error == EstonianPersonalCodeValidationError.InvalidLength)
             {
-                ModelState.AddModelError("Input.PersonalIdentifier",
+                ModelState.AddModelError("Input.PersonalIdentifierCode",
                     string.Format(Common.StringLengthAttributeErrorMessage, 11, 11));
             }
             else if (validationResult.Error == EstonianPersonalCodeValidationError.ContainsNonDigits)
             {
-                ModelState.AddModelError("Input.PersonalIdentifier", 
+                ModelState.AddModelError("Input.PersonalIdentifierCode", 
                     string.Format(Common.ErrorMessageOnlyDigits, AdminRegister.PersonalIdentifier));
             }
             else
             {
-                ModelState.AddModelError("Input.PersonalIdentifier", Register.PersonalIdentificationCodeControlDigitError);
+                ModelState.AddModelError("Input.PersonalIdentifierCode", Register.PersonalIdentificationCodeControlDigitError);
             }
         }
         else

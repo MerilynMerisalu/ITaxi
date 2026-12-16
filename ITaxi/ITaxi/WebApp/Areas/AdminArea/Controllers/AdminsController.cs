@@ -136,7 +136,7 @@ public class AdminsController : Controller
         vm.FirstName = admin.AppUser!.FirstName;
         vm.LastName = admin.AppUser!.LastName;
         vm.DateOfBirth = admin.AppUser.DateOfBirth;
-        vm.PersonalIdentifier = admin.PersonalIdentifier;
+        vm.PersonalIdentifierCode = admin.PersonalIdentifierCode;
         vm.Gender = admin.AppUser!.Gender;
         vm.CityId = admin.CityId;
         vm.Address = admin.Address;
@@ -182,7 +182,7 @@ public class AdminsController : Controller
                 
                 admin.Address = vm.Address;
                 admin.CityId = vm.CityId;
-                admin.PersonalIdentifier = vm.PersonalIdentifier;
+                admin.PersonalIdentifierCode = vm.PersonalIdentifierCode;
                 admin.UpdatedBy = User.Identity!.Name!;
                 admin.UpdatedAt = DateTime.Now;
                 
