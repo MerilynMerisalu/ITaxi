@@ -72,9 +72,14 @@ public class RegisterCustomerModel : PageModel
 
         _appBLL = appBLL;
         DisabilityTypes = new SelectList(_appBLL.DisabilityTypes.GetAllOrderedDisabilityTypes(), nameof(DisabilityType.Id), nameof(DisabilityType.DisabilityTypeName));
-
-        Countries = new SelectList(_appBLL.Countries.GetAllCountriesOrderedByCountryName(), nameof(Country.Id), nameof(Country.CountryName));
-        Counties = new SelectList(Enumerable.Empty<County>(), nameof(County.Id), nameof(County.CountyName));
+        PreSelectedCountry = appBLL.Countries.GetCountryByISOCodeCca2("EE");
+        Countries = new SelectList(_appBLL.Countries.GetAllCountriesWhereIsRegisterSupported(showDeleted: false, showIgnored: false),
+            nameof(App.BLL.DTO.AdminArea.CountryDTO.Id), nameof(App.BLL.DTO.AdminArea.CountryDTO.CountryName), PreSelectedCountry?.Id);
+        if (PreSelectedCountry == null)
+        {
+            Counties = new SelectList(Enumerable.Empty<App.BLL.DTO.AdminArea.CountyDTO>(),
+            nameof(App.BLL.DTO.AdminArea.CountyDTO.Id), nameof(App.BLL.DTO.AdminArea.CountyDTO.CountyName));
+        }
 
 
     }
