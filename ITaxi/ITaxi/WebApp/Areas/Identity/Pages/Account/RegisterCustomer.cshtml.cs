@@ -3,10 +3,6 @@
 
 #nullable enable
 
-using System.ComponentModel.DataAnnotations;
-using System.Security.Claims;
-using System.Text;
-using System.Text.Encodings.Web;
 using App.BLL.DTO.AdminArea;
 using App.Contracts.BLL;
 using App.DAL.DTO.AdminArea;
@@ -17,6 +13,7 @@ using App.Enum.Enum;
 using App.Resources.Areas.Identity.Pages.Account;
 using Base.Contracts.Mappers;
 using Base.Resources;
+using EstonianPersonalCode.Core;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -25,6 +22,10 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
+using System.Text;
+using System.Text.Encodings.Web;
 using WebApp.ApiControllers.Identity;
 using WebApp.Controllers;
 
@@ -171,6 +172,75 @@ public class RegisterCustomerModel : PageModel
 
         return new JsonResult(result);
     }
+    public void DateOfBirthValidation()
+    {
+        bool isDateOfBirthValid = _appBLL.AppUsers.ValidateUsersDateOfBirthIsEarlierThanToday(Input.DateOfBirth);
+        if (!isDateOfBirthValid)
+        {
+            ModelState.AddModelError(nameof(Input.DateOfBirth), Register.DateOfBirthLaterThanTodayError);
+
+        }
+
+
+    }
+
+    public void ValidatePersonalIdentifierCode()
+    {
+        var validationResult = EstonianPersonalCodeValidator.Validate(Input.PersonalIdentifierCode);
+
+        if (!validationResult.IsValid)
+        {
+            if (validationResult.Error == EstonianPersonalCodeValidationError.InvalidLength)
+            {
+                ModelState.AddModelError("Input.PersonalIdentifierCode",
+                    string.Format(Common.StringLengthAttributeErrorMessage, 11, 11));
+            }
+            else if (validationResult.Error == EstonianPersonalCodeValidationError.ContainsNonDigits)
+            {
+                ModelState.AddModelError("Input.PersonalIdentifierCode",
+                    string.Format(Common.ErrorMessageOnlyDigits, AdminRegister.PersonalIdentifier));
+            }
+            else
+            {
+                ModelState.AddModelError("Input.PersonalIdentifierCode", Register.PersonalIdentificationCodeControlDigitError);
+            }
+        }
+        else
+        {
+            ValidateSelectedDateOfBirth(validationResult.DateOfBirth);
+        }
+
+
+    }
+
+    public void ValidateSelectedDateOfBirth(DateOnly? personalIdentifierDateOfBirth)
+    {
+        var result = _appBLL.AppUsers.ValidateUsersChosenDateOfBirth(chosenDateOfBirth: DateOnly.FromDateTime(Input.DateOfBirth), dateOfBirthFromPersonalIdentifierCode: personalIdentifierDateOfBirth.Value);
+        if (!result)
+        {
+            ModelState.AddModelError("Input.DateOfBirth", Register.PersonalIdentifierDateOfBirthAndSelectedDateMismatch);
+        }
+    }
+
+    public void GenderValueValidation()
+    {
+        var genderFromPersonalIdentifierCode = int.Parse(Input.PersonalIdentifierCode[0].ToString());
+        bool isGenderValid = _appBLL.AppUsers.ValidateUsersGender(Input.Gender, genderFromPersonalIdentifierCode);
+        if (!isGenderValid)
+        {
+            ModelState.AddModelError("Input.Gender", Register.GenderError);
+        }
+    }
+    public void AgeValidation()
+    {
+        bool isAgeValid = _appBLL.AppUsers.ValidateAge(Input.DateOfBirth);
+        if (!isAgeValid)
+        {
+            ModelState.AddModelError(nameof(Input.DateOfBirth), Register.MinimumRegistrationAgeError);
+
+        }
+    }
+
     /// <summary>
     /// On post async method
     /// </summary>
@@ -180,6 +250,15 @@ public class RegisterCustomerModel : PageModel
     {
         returnUrl ??= Url.Content("~/");
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+        ValidatePersonalIdentifierCode();
+        GenderValueValidation();
+        DateOfBirthValidation();
+        AgeValidation();
+        
+        if (Input.MunicipalityEhakCode == null)
+        {
+            ModelState.AddModelError(key: nameof(Input.MunicipalityEhakCode), errorMessage: nameof(Register.ChooseAddressFromDropdownListError));
+        }
         if (ModelState.IsValid)
         {
             var user = new AppUser
