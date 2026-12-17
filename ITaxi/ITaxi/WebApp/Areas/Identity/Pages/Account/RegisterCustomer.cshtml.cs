@@ -254,11 +254,12 @@ public class RegisterCustomerModel : PageModel
         GenderValueValidation();
         DateOfBirthValidation();
         AgeValidation();
-        
+        var county = await _appBLL.Counties.GetCountyByEHAKCodeAsync(Input.CountyEhakCode);
         if (Input.MunicipalityEhakCode == null)
         {
             ModelState.AddModelError(key: nameof(Input.MunicipalityEhakCode), errorMessage: nameof(Register.ChooseAddressFromDropdownListError));
         }
+
         if (ModelState.IsValid)
         {
             var user = new AppUser
@@ -267,9 +268,10 @@ public class RegisterCustomerModel : PageModel
                 LastName = Input.LastName,
                 Gender = Input.Gender,
                 DateOfBirth = Input.DateOfBirth,
+                PersonalIdentifierCode = Input.PersonalIdentifierCode,
                 PhoneNumber = Input.PhoneNumber,
                 CountryId = Input.CountryId,
-                CountyId = Input.CountyId,
+                CountyId = county.Id,
                 //MunicipalityId = Input.MunicipalityId.Value,
                 Address = Input.Address!,
                 Email = Input.Email,

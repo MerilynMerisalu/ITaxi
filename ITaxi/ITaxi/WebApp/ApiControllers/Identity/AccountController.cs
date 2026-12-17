@@ -10,7 +10,10 @@ using App.Domain;
 using App.Domain.Identity;
 using App.Enum.Enum;
 using App.Public.DTO.v1.Identity;
+using App.Resources.Areas.Identity.Pages.Account;
 using Base.Extensions;
+using Base.Resources;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -67,7 +70,9 @@ public class AccountController : ControllerBase
     /// <param name="customerRegistrationDTO">Customer registration DTO which holds data for the registration</param>
     /// <returns>Jwt response customer register</returns>
     [HttpPost]
-    public async Task<ActionResult<JwtResponseCustomerRegister>> RegisterCustomerDTO
+    [Route("/register/customer")]
+    [AllowAnonymous]
+    public async Task<ActionResult<JwtResponseCustomerRegister>> RegisterCustomer
         (CustomerRegistrationDTO customerRegistrationDTO)
     {
          var appUser = await _userManager.FindByEmailAsync(customerRegistrationDTO.Email);
@@ -85,7 +90,7 @@ public class AccountController : ControllerBase
                 {
                     ["Email"] = new List<string>()
                     {
-                        "Email already registered!"
+                        Common.AccountExists
                     }
                 }
             };
@@ -195,7 +200,7 @@ public class AccountController : ControllerBase
     /// <param name="adminRegistrationDTO">Admin registration DTO which holds data for the registration</param>
     /// <returns>Jwt response admin register</returns>
     [HttpPost]
-    public async Task<ActionResult<JwtResponseAdminRegister>> RegisterAdminDTO(AdminRegistration adminRegistrationDTO)
+    public async Task<ActionResult<JwtResponseAdminRegister>> RegisterAdminDTO(AdminRegister adminRegistrationDTO)
     {
         var appUser = await _userManager.FindByEmailAsync(adminRegistrationDTO.Email);
         if (appUser != null)

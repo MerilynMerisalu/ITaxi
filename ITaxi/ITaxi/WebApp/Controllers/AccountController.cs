@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using App.Enum.Enum;
+using WebApp.DTO.Identity;
 
 [AllowAnonymous, Route("Account")]
 public class AccountController : Controller
@@ -74,4 +75,5 @@ public class AccountController : Controller
             return AccessDenied();
         }
     }
+    
 }

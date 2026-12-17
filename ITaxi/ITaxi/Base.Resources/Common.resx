@@ -315,4 +315,7 @@
   <data name="Address" xml:space="preserve">
     <value>Address</value>
   </data>
+  <data name="AccountExists" xml:space="preserve">
+    <value>Login failed. Please check login information or create a new account</value>
+  </data>
 </root>

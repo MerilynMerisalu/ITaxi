@@ -315,4 +315,7 @@
   <data name="Address" xml:space="preserve">
     <value>Aadress</value>
   </data>
+  <data name="AccountExists" xml:space="preserve">
+    <value>Sisselogimine ebaõnnestus. Palun kontrollige sisestatud andmeid või looge uus konto.</value>
+  </data>
 </root>

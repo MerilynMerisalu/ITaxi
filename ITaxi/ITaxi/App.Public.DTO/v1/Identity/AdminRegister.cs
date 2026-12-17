@@ -7,9 +7,7 @@ using Base.Resources.Identity.Pages.Account;
 
 namespace App.Public.DTO.v1.Identity;
 
-public class AdminRegistration : Register
+public class AdminRegister : Register
 {
-    
-
 
 }

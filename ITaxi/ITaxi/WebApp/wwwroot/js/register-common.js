@@ -426,7 +426,7 @@ function getAddress() {
         lang: "et"
     });
     document.addEventListener('addressSelected', function (e) {
-        debugger;
+        
         let info = e.detail;
         let address_value = document.getElementById("Input_Address");
         let municipality_ehak = document.getElementById("Input_MunicipalityEhakCode");
