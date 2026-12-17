@@ -14,24 +14,24 @@
     <div class="col-md-4">
         <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
             <h2>@Register.RegisterAccount</h2>
-            <hr/>
+            <hr />
             <div asp-validation-summary="All" class="text-danger"></div>
             <div class="form-group">
                 <label asp-for="Input.Email"></label>
                 <input asp-for="Input.Email" class="form-control" alt="@CustomerRegister.EnterYourEmailAddressHere"
-                       placeholder="@CustomerRegister.EnterYourEmailAddressHere"/>
+                       placeholder="@CustomerRegister.EnterYourEmailAddressHere" />
                 <span asp-validation-for="Input.Email" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Input.FirstName"></label>
                 <input asp-for="Input.FirstName" class="form-control" alt="@CustomerRegister.EnterYourFirstNameHere"
-                       placeholder="@CustomerRegister.EnterYourFirstNameHere"/>
+                       placeholder="@CustomerRegister.EnterYourFirstNameHere" />
                 <span asp-validation-for="Input.FirstName" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Input.LastName"></label>
                 <input asp-for="Input.LastName" class="form-control" alt="@CustomerRegister.EnterYourLastNameHere"
-                       placeholder="@CustomerRegister.EnterYourLastNameHere"/>
+                       placeholder="@CustomerRegister.EnterYourLastNameHere" />
                 <span asp-validation-for="Input.LastName" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -90,20 +90,13 @@
                 <span asp-validation-for="Input.CountryId" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="hidden" asp-for="Input.CountyEhakCode" hidden="hidden" />
-                <span asp-validation-for="Input.CountyEhakCode" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="hidden" asp-for="Input.MunicipalityEhakCode" hidden="hidden" />
-                <span asp-validation-for="Input.MunicipalityId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
                 <label asp-for="Input.Address"></label>
                 <div id="InAadressDiv"></div>
                 <input asp-for="Input.Address" class="form-control" alt="@AdminRegister.EnterYourAddressOfResidenceHere"
-                       placeholder="@AdminRegister.EnterYourAddressOfResidenceHere" hidden="hidden" />
+                       placeholder="@AdminRegister.EnterYourAddressOfResidenceHere" />
                 <span asp-validation-for="Input.Address" class="text-danger"></span>
             </div>
+            
             <div class="form-group">
                 <label for="phone" asp-for="Input.PhoneNumber"></label>
                 <input id="phone" type="tel" asp-for="Input.PhoneNumber" class="form-control" alt="@AdminRegister.EnterYourPhoneNumberHere"
@@ -117,22 +110,17 @@
                 </select>
                 <span asp-validation-for="Input.DisabilityTypeId" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Input.PhoneNumber"></label>
-                <input asp-for="Input.PhoneNumber" class="form-control" alt="@DriverRegister.EnterYourPhoneNumberHere"
-                       placeholder="@DriverRegister.EnterYourPhoneNumberHere"/>
-                <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
-            </div>
+            
             <div class="form-group">
                 <label asp-for="Input.Password"></label>
                 <input asp-for="Input.Password" class="form-control" alt="@CustomerRegister.EnterYourPasswordHere"
-                       placeholder="@CustomerRegister.EnterYourPasswordHere"/>
+                       placeholder="@CustomerRegister.EnterYourPasswordHere" />
                 <span asp-validation-for="Input.Password" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Input.ConfirmPassword"></label>
                 <input asp-for="Input.ConfirmPassword" class="form-control"
-                       alt="@CustomerRegister.EnterPasswordConfirmationHere" placeholder="@CustomerRegister.EnterPasswordConfirmationHere"/>
+                       alt="@CustomerRegister.EnterPasswordConfirmationHere" placeholder="@CustomerRegister.EnterPasswordConfirmationHere" />
                 <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
             </div>
 
@@ -143,7 +131,7 @@
     <div class="col-md-6 col-md-offset-2">
         <section>
             <h3>@Register.LoginThirdParty</h3>
-            <hr/>
+            <hr />
             @{
                 if ((Model.ExternalLogins?.Count ?? 0) == 0)
                 {
@@ -172,6 +160,11 @@
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial"/>
-    
+    <partial name="_ValidationScriptsPartial" />
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            getAddress();
+            GetPhoneNumber();
+        });
+    </script>
 }
