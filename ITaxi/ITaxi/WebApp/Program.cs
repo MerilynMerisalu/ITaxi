@@ -101,8 +101,7 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     // UI translated strings
     options.SupportedUICultures = supportedCultures;
     // if nothing is found, use this
-    options.DefaultRequestCulture =
-        new RequestCulture(builder.Configuration["DefaultCulture"]!, builder.Configuration["DefaultCulture"]!);
+   
     options.SetDefaultCulture(builder.Configuration["DefaultCulture"]!);
 
     options.RequestCultureProviders = new List<IRequestCultureProvider>

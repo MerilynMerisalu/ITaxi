@@ -4,7 +4,7 @@ using System.Text;
 
 namespace App.Public.DTO.v1.Identity
 {
-    public class RegisterCustomer: Register
+    public class RegisterCustomerDTO: Register
     {
         public Guid DisabilityTypeId { get; set; }
     }

@@ -1,3 +1,10 @@
 <Solution>
-  <Project Path="ITaxiBlazorClientApp/ITaxiBlazorClientApp.csproj" />
+  <Folder Name="/App/">
+    <Project Path="../ITaxi/ITaxi/App.Public.DTO/App.Public.DTO.csproj" />
+    <Project Path="../ITaxi/ITaxi/App.Resources/App.Resources.csproj" />
+    <Project Path="ITaxiBlazorClientApp/ITaxiBlazorClientApp.csproj" />
+  </Folder>
+  <Folder Name="/Base/">
+    <Project Path="../ITaxi/ITaxi/Base.Resources/Base.Resources.csproj" />
+  </Folder>
 </Solution>

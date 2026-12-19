@@ -1,6 +1,14 @@
 ﻿@page "/Register/RegisterCustomer"
-<h3>RegisterCustomer</h3>
-
+<h1>@CustomerRegister.RegisterCustomer</h1>
+<EditForm Model="Input" >
+    <DataAnnotationsValidator />
+<div class="form-group">
+        <label for="FirstName">@AdminRegister.FirstName</label>
+        <InputText @bind-Value="Input.FirstName" class="form-control" id="FirstName"></InputText>
+</div>
+<input type="submit" class="btn btn-primary" value=@Common.Save />
+   
+</EditForm>
 @code {
 
 }

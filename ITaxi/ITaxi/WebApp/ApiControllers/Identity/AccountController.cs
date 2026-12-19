@@ -200,7 +200,7 @@ public class AccountController : ControllerBase
     /// <param name="adminRegistrationDTO">Admin registration DTO which holds data for the registration</param>
     /// <returns>Jwt response admin register</returns>
     [HttpPost]
-    public async Task<ActionResult<JwtResponseAdminRegister>> RegisterAdminDTO(AdminRegister adminRegistrationDTO)
+    public async Task<ActionResult<JwtResponseAdminRegister>> RegisterAdminDTO(App.Public.DTO.v1.Identity.AdminRegister adminRegistrationDTO)
     {
         var appUser = await _userManager.FindByEmailAsync(adminRegistrationDTO.Email);
         if (appUser != null)

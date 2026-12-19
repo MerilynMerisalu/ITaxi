@@ -190,7 +190,8 @@ public class CountryService : BaseEntityService<App.BLL.DTO.AdminArea.CountryDTO
             }
             else
             {
-                Repository.Add(Mapper.Map(countryDTO));
+                var mappedCountry = Mapper.Map(countryDTO);
+                Repository.Add(mappedCountry);
             }
         }
         
