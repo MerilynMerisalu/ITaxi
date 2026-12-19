@@ -4,6 +4,9 @@
     <Project Path="../ITaxi/ITaxi/App.Resources/App.Resources.csproj" />
     <Project Path="ITaxiBlazorClientApp/ITaxiBlazorClientApp.csproj" />
   </Folder>
+  <Folder Name="/App/Services/">
+    <Project Path="App.Client.Services/App.Client.Services.csproj" Id="5dd78a87-f930-4fd0-aff9-c657bbf4e249" />
+  </Folder>
   <Folder Name="/Base/">
     <Project Path="../ITaxi/ITaxi/Base.Resources/Base.Resources.csproj" />
   </Folder>
