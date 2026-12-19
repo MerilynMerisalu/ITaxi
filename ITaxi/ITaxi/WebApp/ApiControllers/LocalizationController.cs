@@ -6,8 +6,9 @@ using App.Public.DTO.v1;
 
 namespace WebApp.ApiControllers
 {
-    [Route("api/v1/[controller]")]
+    [Route("api/v{version:apiVersion}/[controller]")]
     [AllowAnonymous]
+    [ApiVersion("1.0")]
     [ApiController]
     public class LocalizationController : ControllerBase
     {

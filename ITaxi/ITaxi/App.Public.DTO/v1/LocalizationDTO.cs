@@ -1,4 +1,4 @@
-﻿namespace WebApp.ApiControllers
+﻿namespace App.Public.DTO.v1
 {
     public class LocalizationDTO
     {
