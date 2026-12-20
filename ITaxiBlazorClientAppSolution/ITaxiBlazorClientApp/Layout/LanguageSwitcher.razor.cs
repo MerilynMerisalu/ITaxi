@@ -8,8 +8,8 @@ namespace ITaxiBlazorClientApp.Layout
 {
     public partial class LanguageSwitcher
     {
-        private readonly LocalizationDTO _localization = new();
-        private readonly string? _selectedCulture = CultureInfo.DefaultThreadCurrentUICulture.Name;
+        private  LocalizationDTO _localization = new();
+        private string _selectedCulture = CultureInfo.CurrentUICulture.Name;
 
       
 
@@ -22,8 +22,19 @@ namespace ITaxiBlazorClientApp.Layout
         [Inject]
         private NavigationManager NavigationManager { get; set; } = default!;
 
-        override 
+        protected override async Task OnInitializedAsync()
+        {
+            _localization = await LocalizationService.GetLocalizationAsync() ?? new LocalizationDTO();
+        }
 
+        private async Task ApplySelectedCultureAsync()
+        {
+            if ( CultureInfo.CurrentUICulture.NativeName != _selectedCulture)
+            {
+                await JSRuntime.InvokeVoidAsync("blazorCulture.set", _selectedCulture);
 
+                NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
+            }
+        }
     }
 }

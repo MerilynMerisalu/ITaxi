@@ -1,9 +1,10 @@
-﻿<select class="form-select">
-    <option value="et-EE">Eesti</option>
-    <option value="en-GB">English</option>
+﻿@using System.Globalization
+
+<select @bind="_selectedCulture" class="form-select w-auto" @bind:after="ApplySelectedCultureAsync">
+    @foreach (var lang in _localization.SupportedUICultures)
+        {
+            <option value="@lang">@(new CultureInfo(lang).NativeName)</option>
+        }
 </select>
 
 
-@code {
-
-}
