@@ -1,9 +1,9 @@
 ﻿@using System.Globalization
 
-<select @bind="_selectedCulture" class="form-select w-auto" @bind:after="ApplySelectedCultureAsync">
+<select @bind="_selectedCulture" class="form-select language-switcher" @bind:after="ApplySelectedCultureAsync">
     @foreach (var lang in _localization.SupportedUICultures)
         {
-            <option value="@lang">@(new CultureInfo(lang).NativeName)</option>
+            <option value="@lang">@(new CultureInfo(lang).Parent.NativeName)</option>
         }
 </select>
 

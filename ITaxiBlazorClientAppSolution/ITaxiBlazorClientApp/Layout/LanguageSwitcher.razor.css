@@ -1,0 +1,23 @@
+﻿.language-switcher {
+    width: auto;
+    min-width: 180px;
+    padding: 6px 36px 6px 16px;
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
+    border-radius: 25px;
+    color: #343a40;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .language-switcher:hover {
+        background-color: #f0f7ff;
+        border-color: #86b7fe;
+    }
+
+    .language-switcher:focus {
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
+        outline: none;
+    }
