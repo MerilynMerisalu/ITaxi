@@ -3,7 +3,9 @@
 <select @bind="_selectedCulture" class="form-select language-switcher" @bind:after="ApplySelectedCultureAsync">
     @foreach (var lang in _localization.SupportedUICultures)
         {
-            <option value="@lang">@(new CultureInfo(lang).Parent.NativeName)</option>
+        var culture = new CultureInfo(lang).Parent;
+        var languageName = culture.TextInfo.ToTitleCase(culture.NativeName);
+        <option value="@lang">@languageName</option>
         }
 </select>
 
