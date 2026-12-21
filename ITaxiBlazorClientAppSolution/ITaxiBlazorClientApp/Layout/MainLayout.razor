@@ -6,17 +6,17 @@
     </div>
 
     <main>
-        <header>
-            <div class="top-row d-flex align-items-center px-4"
-                 style="background-color: lightblue;">
-                <LanguageSwitcher />
-                <TopNavMenu />
-                
-            </div>
-        </header>
+        <header class="main-header">
+    <div>
+        <LanguageSwitcher />
+    </div>
 
+    <div class="ms-auto">
+        <TopNavMenu />
+    </div>
+</header>
         <article class="content d-flex flex-column align-items-center">
-            <div>
+            <div class="w-100">
                 @Body
                 
             </div>
