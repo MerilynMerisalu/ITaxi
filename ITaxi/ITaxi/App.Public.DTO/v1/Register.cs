@@ -66,8 +66,9 @@ public class Register
     [MaxLength(50, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "ErrorMessageStringLengthMax")]
     [StringLength(50, MinimumLength = 1, ErrorMessageResourceType = typeof(Common),
         ErrorMessageResourceName = "StringLengthAttributeErrorMessage")]
+    [EmailAddress(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.ErrorMessageEmail))]
     
-    public  string Email { get; set; } = default!;
+    public string Email { get; set; } = default!;
     public bool IsActive { get; set; }
     
     [Required(ErrorMessageResourceType = typeof(Common),

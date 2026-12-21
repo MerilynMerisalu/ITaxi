@@ -12,7 +12,7 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 builder.Services.AddLocalization();
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.Configuration["ApiBaseUrl"]) });
 builder.Services.AddScoped<LocalizationService>();
-
+builder.Services.AddBlazorBootstrap();
 var host = builder.Build();
 
 //const string DefaultLanguage = "et-EE";

@@ -1,14 +1,34 @@
 ﻿@page "/Register/RegisterCustomer"
+@using BlazorBootstrap
 <h1>@CustomerRegister.RegisterCustomer</h1>
-<EditForm Model="Input" >
-    <DataAnnotationsValidator />
+<EditForm Model="Input" OnSubmit="TestValidation" >
+    <DataAnnotationsValidator  />
+    <ValidationSummary />
+    
+    <div></div>
     <div class="mb-3 col-md-4">
-     <label for="FirstName">@AdminRegister.FirstName</label>
-     <InputText @bind-Value="Input.FirstName" class="form-control" id="FirstName"></InputText>
+     <label for="Email">@AdminRegister.Email</label>
+     <InputText  @bind-Value="Input.Email" class="form-control" id="Email"></InputText>
+       <ValidationMessage For="@(() => Input.Email)" />
 </div>
-<input type="submit" class="btn btn-primary" value=@Common.Save />
+    <button type="submit" class="btn btn-primary">
+        @Common.Save
+    </button>
+@* <Button Color="ButtonColor.Primary" Type="ButtonType.Submit">@Common.Save</Button> *@
    
 </EditForm>
 @code {
+    private void TestValidation(EditContext context)
+    {
+        Console.WriteLine("Submit käivitus");
 
+        var isValid = context.Validate();
+
+        Console.WriteLine($"Valid: {isValid}");
+
+        foreach (var error in context.GetValidationMessages())
+        {
+            Console.WriteLine(error);
+        }
+    }
 }
