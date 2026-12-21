@@ -14,11 +14,21 @@ builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.
 builder.Services.AddScoped<LocalizationService>();
 
 var host = builder.Build();
-const string DefaultLanguage = "et-EE";
+
+//const string DefaultLanguage = "et-EE";
 
 var js = host.Services.GetRequiredService<IJSRuntime>();
+
+var localization = host.Services.GetRequiredService<LocalizationService>();
+var defaultLanguage = await localization.GetLocalizationAsync();
 var result =  await js.InvokeAsync<string?>("blazorCulture.get");
-var cultureName = string.IsNullOrWhiteSpace(result) ? DefaultLanguage : result;
+
+var isSupported = !string.IsNullOrWhiteSpace(result) && defaultLanguage?.SupportedUICultures.Contains(result) == true;
+var cultureName = (isSupported
+    ? result
+    : defaultLanguage?.DefaultCulture)
+    ?? CultureInfo.CurrentUICulture.Name;
+
 var culture = new CultureInfo(cultureName);
 CultureInfo.DefaultThreadCurrentCulture = culture;
 CultureInfo.DefaultThreadCurrentUICulture = culture;

@@ -1,12 +1,15 @@
 ﻿@using System.Globalization
-
-<select @bind="_selectedCulture" class="form-select language-switcher" @bind:after="ApplySelectedCultureAsync">
-    @foreach (var lang in _localization.SupportedUICultures)
+@if (_localization.SupportedUICultures.Any())
+{
+    <select @bind="_selectedCulture" class="form-select language-switcher" @bind:after="ApplySelectedCultureAsync">
+        @foreach (var lang in _localization.SupportedUICultures)
         {
-        var culture = new CultureInfo(lang).Parent;
-        var languageName = culture.TextInfo.ToTitleCase(culture.NativeName);
-        <option value="@lang">@languageName</option>
+            var culture = new CultureInfo(lang).Parent;
+            var languageName = culture.TextInfo.ToTitleCase(culture.NativeName);
+            <option value="@lang">@languageName</option>
         }
-</select>
+    </select>
+}
+
 
 

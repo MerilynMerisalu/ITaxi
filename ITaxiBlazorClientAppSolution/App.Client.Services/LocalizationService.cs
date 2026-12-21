@@ -13,8 +13,20 @@ namespace App.Client.Services
         
         public async Task<LocalizationDTO?>GetLocalizationAsync()
         {
-            var result = await _httpClient.GetFromJsonAsync<LocalizationDTO>("api/v1.0/Localization");
-            return result;
+            
+            try
+            {
+              return  await _httpClient.GetFromJsonAsync<LocalizationDTO>("api/v1.0/Localization");
+                
+            }
+            catch (HttpRequestException e)
+            {
+
+                return null;
+            }
+
+            
         }
+
     }
 }
