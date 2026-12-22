@@ -9,18 +9,24 @@
     <DataAnnotationsValidator  />
     <ValidationSummary />
     
-    <div></div>
     <div class="mb-3 col-md-4">
-     <label for="Email">@AdminRegister.Email</label>
-     <InputText  @bind-Value="Input.Email" class="form-control" id="Email"></InputText>
-       <ValidationMessage For="@(() => Input.Email)" />
-       <InputSelect @bind-Value="Input.DisabilityTypeId">
-           @foreach (var disabilityType in DisabilityTypes)
-                       {
-                         <option value="@disabilityType!.Id">@disabilityType.DisabilityTypeName</option>  
-                       }
-       </InputSelect> 
-</div>
+        <label for="Email">@AdminRegister.Email</label>
+        <InputText @bind-Value="Input.Email" class="form-control" id="Email" />
+        <ValidationMessage For="@(() => Input.Email)" />
+    </div>
+
+    <div class="mb-3 col-md-4">
+        <Label For="() => Input.DisabilityTypeId" />
+        <InputSelect class="form-select" @bind-Value="Input.DisabilityTypeId">
+            <option value="">@Common.PleaseSelect</option>
+            @foreach (var disabilityType in DisabilityTypes)
+            {
+                <option value="@disabilityType!.Id">@disabilityType.DisabilityTypeName</option>
+            }
+        </InputSelect>
+        <ValidationMessage For="@(() => Input.DisabilityTypeId)" />
+    </div>
+
     @* <button type="submit" class="btn btn-primary">
         @Common.Save
     </button> *@

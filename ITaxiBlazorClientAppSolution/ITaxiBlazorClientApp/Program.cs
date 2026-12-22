@@ -29,6 +29,9 @@ var cultureName = (isSupported
     ? result
     : defaultLanguage?.DefaultCulture)
     ?? CultureInfo.CurrentUICulture.Name;
+var client = host.Services.GetRequiredService<HttpClient>();
+client.DefaultRequestHeaders.AcceptLanguage.Clear();
+client.DefaultRequestHeaders.AcceptLanguage.ParseAdd(cultureName);
 
 var culture = new CultureInfo(cultureName);
 CultureInfo.DefaultThreadCurrentCulture = culture;
