@@ -36,7 +36,7 @@ public class DisabilityTypesController : ControllerBase
         _mapper = mapper;
     }
 
-    // GET: api/counties
+    // GET: api/disabilities
     /// <summary>
     /// Gets all the disability types 
     /// </summary>

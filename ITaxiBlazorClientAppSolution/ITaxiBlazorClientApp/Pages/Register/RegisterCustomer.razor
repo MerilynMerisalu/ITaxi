@@ -1,7 +1,11 @@
 ﻿@page "/Register/RegisterCustomer"
 @using BlazorBootstrap
+@using BlazorBootstrap.Components.Form.SelectInput;
+@using global::App.Client.Services
+@inject DisabilityTypeService DisabilityTypeService
 <h1>@CustomerRegister.RegisterCustomer</h1>
-<EditForm Model="Input" OnSubmit="TestValidation" >
+
+<EditForm Model="Input">
     <DataAnnotationsValidator  />
     <ValidationSummary />
     
@@ -10,25 +14,25 @@
      <label for="Email">@AdminRegister.Email</label>
      <InputText  @bind-Value="Input.Email" class="form-control" id="Email"></InputText>
        <ValidationMessage For="@(() => Input.Email)" />
+       <InputSelect @bind-Value="Input.DisabilityTypeId">
+           @foreach (var disabilityType in DisabilityTypes)
+                       {
+                         <option value="@disabilityType!.Id">@disabilityType.DisabilityTypeName</option>  
+                       }
+       </InputSelect> 
 </div>
-    <button type="submit" class="btn btn-primary">
+    @* <button type="submit" class="btn btn-primary">
         @Common.Save
-    </button>
-@* <Button Color="ButtonColor.Primary" Type="ButtonType.Submit">@Common.Save</Button> *@
-   
+    </button> *@
+ <Button Color="ButtonColor.Primary" Type="ButtonType.Submit">@Common.Save</Button> 
+    @code {
+        protected override async Task OnInitializedAsync()
+           {
+             DisabilityTypes = await DisabilityTypeService.GetDisabilityTypesAsync();
+        
+           }
+       }
 </EditForm>
-@code {
-    private void TestValidation(EditContext context)
-    {
-        Console.WriteLine("Submit käivitus");
 
-        var isValid = context.Validate();
 
-        Console.WriteLine($"Valid: {isValid}");
 
-        foreach (var error in context.GetValidationMessages())
-        {
-            Console.WriteLine(error);
-        }
-    }
-}

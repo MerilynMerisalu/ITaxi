@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\ITaxi\ITaxi\App.Public.DTO\App.Public.DTO.csproj" />
+    <ProjectReference Include="..\App.Contracts.Service\App.Client.Contracts.Service.csproj" />
   </ItemGroup>
 
 </Project>
