@@ -10,11 +10,15 @@
     <ValidationSummary />
     
     <div class="mb-3 col-md-4">
-        <label for="Email">@AdminRegister.Email</label>
+        <Label For="() => Input.Email"></Label>
         <InputText @bind-Value="Input.Email" class="form-control" id="Email" />
         <ValidationMessage For="@(() => Input.Email)" />
     </div>
-
+    <div class="mb-3 col-md-4">
+        <Label For="() => Input.FirstName"></Label>
+        <InputText @bind-Value="Input.FirstName" class="form-control" id="FirstName"/>
+        <ValidationMessage For="@(() => Input.FirstName)"/>
+    </div>
     <div class="mb-3 col-md-4">
         <Label For="() => Input.DisabilityTypeId" />
         <InputSelect class="form-select" @bind-Value="Input.DisabilityTypeId">

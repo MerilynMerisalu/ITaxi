@@ -47,8 +47,6 @@ public class DisabilityTypesController : ControllerBase
     [ProducesResponseType( typeof( IEnumerable<DisabilityType>), StatusCodes.Status200OK )] 
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [AllowAnonymous]
-    
-    
     public async Task<ActionResult<IEnumerable<DisabilityType>>> GetDisabilityTypes()
     {
         var res =await _appBLL.DisabilityTypes.GetAllDisabilityTypeDtoAsync();
