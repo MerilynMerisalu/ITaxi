@@ -23,7 +23,8 @@ public class Register
     public string LastName { get; set; } = default!;
     
     [EnumDataType(typeof(Gender))]
-    public Gender Gender { get; set; }
+    [Display(ResourceType = typeof(Common), Name = nameof(Gender))]
+    public Gender? Gender { get; set; }
 
     [Display(ResourceType = typeof(App.Resources.Areas.Identity.Pages.Account.Register), Name = nameof(Register.PersonalIdentifierCode))]
     public string? PersonalIdentifierCode { get; set; }

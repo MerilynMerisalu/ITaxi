@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\ITaxi\ITaxi\App.Enum\App.Enum.csproj" />
     <ProjectReference Include="..\..\ITaxi\ITaxi\App.Public.DTO\App.Public.DTO.csproj" />
     <ProjectReference Include="..\..\ITaxi\ITaxi\App.Resources\App.Resources.csproj" />
     <ProjectReference Include="..\App.Client.Services\App.Client.Services.csproj" />

@@ -1,0 +1,36 @@
+﻿@using System.Reflection;
+@using System.ComponentModel.DataAnnotations
+@using System.Linq.Expressions
+@typeparam TEnum where TEnum : struct, Enum
+
+<InputSelect TValue="TEnum?" 
+    Value="Value" 
+    ValueChanged="ValueChanged" 
+    ValueExpression="ValueExpression"
+    class="form-select">
+    <option value="">@Common.PleaseSelect</option>
+    @foreach (var value in Enum.GetValues<TEnum>())
+    {
+        <option value="@value">@GetDisplayName(value)</option>
+    }
+    </InputSelect>
+
+@code {
+    [Parameter]
+    public TEnum? Value { get; set; }
+
+    [Parameter]
+    public Expression<Func<TEnum?>>? ValueExpression { get; set; }
+
+    [Parameter]
+    public EventCallback<TEnum?> ValueChanged { get; set; }
+
+    public static string GetDisplayName(TEnum value)
+    {
+        var type = typeof(TEnum);
+        var field = type.GetField(value.ToString());
+        var display = field.GetCustomAttribute<DisplayAttribute>();
+        return display?.GetName() ?? value.ToString();
+    }
+
+}

@@ -1,7 +1,9 @@
 ﻿@page "/Register/RegisterCustomer"
 @using BlazorBootstrap
 @using BlazorBootstrap.Components.Form.SelectInput;
+@using ITaxiBlazorClientApp.Components.Forms
 @using global::App.Client.Services
+@using global::App.Enum.Enum
 @inject DisabilityTypeService DisabilityTypeService
 <h1>@CustomerRegister.RegisterCustomer</h1>
 
@@ -18,6 +20,20 @@
         <Label For="() => Input.FirstName"></Label>
         <InputText @bind-Value="Input.FirstName" class="form-control" id="FirstName"/>
         <ValidationMessage For="@(() => Input.FirstName)"/>
+    </div>
+    <div class="mb-3 col-md-4">
+        <Label For="() => Input.FirstName"></Label>
+        <InputText @bind-Value="Input.FirstName" class="form-control" id="FirstName" />
+        <ValidationMessage For="@(() => Input.FirstName)" />
+    </div>
+    <div class="mb-3 col-md-4">
+        <Label For="() => Input.LastName"></Label>
+        <InputText @bind-Value="Input.LastName" class="form-control" id="LastName" />
+        <ValidationMessage For="@(() => Input.LastName)" />
+    </div>
+    <div class="mb-3 col-md-4">
+        <Label For="() => Input.Gender"></Label>
+       <LocalizedEnumSelect TEnum="Gender" @bind-Value="Input.Gender" />
     </div>
     <div class="mb-3 col-md-4">
         <Label For="() => Input.DisabilityTypeId" />
