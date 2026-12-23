@@ -129,9 +129,6 @@
   <data name="Gender" xml:space="preserve">
     <value>Sugu</value>
   </data>
-  <data name="DateOfBirth" xml:space="preserve">
-    <value>Sünniaeg</value>
-  </data>
   <data name="PhoneNumber" xml:space="preserve">
     <value>Telefoninumber</value>
   </data>

@@ -192,4 +192,7 @@
   <data name="ChooseAddressFromDropdownListError" xml:space="preserve">
     <value>Palun valige aadresside nimekirjast kehtiv aadress.</value>
   </data>
+  <data name="DateOfBirth" xml:space="preserve">
+    <value>Sünniaeg</value>
+  </data>
 </root>

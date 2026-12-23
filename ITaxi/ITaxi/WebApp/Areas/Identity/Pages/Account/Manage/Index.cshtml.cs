@@ -129,7 +129,7 @@ public class IndexModel : PageModel
         var firstname = user.FirstName;
         var lastName = user.LastName;
         var gender = user.Gender;
-        var dateOfBirth = user.DateOfBirth.Date;
+        var dateOfBirth = user.DateOfBirth.Value.Date;
         var personalIdentifierCode = user.PersonalIdentifierCode;                                                                                                                                                                                                                                               
         var countryId = user.CountryId;
         var countyId = user.CountyId;

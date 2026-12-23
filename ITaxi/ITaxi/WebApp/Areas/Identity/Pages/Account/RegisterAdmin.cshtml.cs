@@ -400,7 +400,7 @@ public class RegisterAdminModel : PageModel
         [Required(ErrorMessageResourceType = typeof(Common),
             ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
         [DataType(DataType.Date)]
-        [Display(ResourceType = typeof(AdminRegister), Name = nameof(DateOfBirth))]
+        [Display(ResourceType = typeof(Register), Name = nameof(DateOfBirth))]
         public DateTime DateOfBirth { get; set; }
 
         /// <summary>

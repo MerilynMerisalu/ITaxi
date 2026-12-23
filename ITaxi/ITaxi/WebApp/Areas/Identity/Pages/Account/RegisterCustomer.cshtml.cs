@@ -174,7 +174,7 @@ public class RegisterCustomerModel : PageModel
     }
     public void DateOfBirthValidation()
     {
-        bool isDateOfBirthValid = _appBLL.AppUsers.ValidateUsersDateOfBirthIsEarlierThanToday(Input.DateOfBirth);
+        bool isDateOfBirthValid = _appBLL.AppUsers.ValidateUsersDateOfBirthIsEarlierThanToday(Input.DateOfBirth.Value);
         if (!isDateOfBirthValid)
         {
             ModelState.AddModelError(nameof(Input.DateOfBirth), Register.DateOfBirthLaterThanTodayError);
@@ -215,7 +215,7 @@ public class RegisterCustomerModel : PageModel
 
     public void ValidateSelectedDateOfBirth(DateOnly? personalIdentifierDateOfBirth)
     {
-        var result = _appBLL.AppUsers.ValidateUsersChosenDateOfBirth(chosenDateOfBirth: DateOnly.FromDateTime(Input.DateOfBirth), dateOfBirthFromPersonalIdentifierCode: personalIdentifierDateOfBirth.Value);
+        var result = _appBLL.AppUsers.ValidateUsersChosenDateOfBirth(chosenDateOfBirth: DateOnly.FromDateTime(Input.DateOfBirth.Value), dateOfBirthFromPersonalIdentifierCode: personalIdentifierDateOfBirth.Value);
         if (!result)
         {
             ModelState.AddModelError("Input.DateOfBirth", Register.PersonalIdentifierDateOfBirthAndSelectedDateMismatch);
@@ -233,7 +233,7 @@ public class RegisterCustomerModel : PageModel
     }
     public void AgeValidation()
     {
-        bool isAgeValid = _appBLL.AppUsers.ValidateAge(Input.DateOfBirth);
+        bool isAgeValid = _appBLL.AppUsers.ValidateAge(Input.DateOfBirth.Value);
         if (!isAgeValid)
         {
             ModelState.AddModelError(nameof(Input.DateOfBirth), Register.MinimumRegistrationAgeError);
@@ -389,8 +389,8 @@ public class RegisterCustomerModel : PageModel
         [Required(ErrorMessageResourceType = typeof(Common),
             ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
         [DataType(DataType.Date)]
-        [Display(ResourceType = typeof(CustomerRegister), Name = nameof(DateOfBirth))]
-        public DateTime DateOfBirth { get; set; }
+        [Display(ResourceType = typeof(Register), Name = nameof(DateOfBirth))]
+        public DateTime? DateOfBirth { get; set; }
 
         /// <summary>
         /// Customer personal identifier

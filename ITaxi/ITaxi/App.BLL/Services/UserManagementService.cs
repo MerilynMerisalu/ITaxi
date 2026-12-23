@@ -42,7 +42,7 @@ namespace App.BLL.Services
                     FirstName = user.FirstName,
                     LastName = user.LastName,
                     Gender = user.Gender!.Value,
-                    DateOfBirth = user.DateOfBirth.ToShortDateString(),
+                    DateOfBirth = user.DateOfBirth!.Value.ToShortDateString(),
                     Role = roles.Any() ? string.Join(", ", displayNames) : "-",
                     Country = user.Country?.CountryName,
                     County = user.County?.CountyName!,

@@ -28,10 +28,10 @@ public class Register
 
     [Display(ResourceType = typeof(App.Resources.Areas.Identity.Pages.Account.Register), Name = nameof(Register.PersonalIdentifierCode))]
     public string? PersonalIdentifierCode { get; set; }
-
+    [Display(ResourceType = typeof(App.Resources.Areas.Identity.Pages.Account.Register), Name = nameof(Register.DateOfBirth))]
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
-    [DataType(DataType.DateTime)]
-    public DateTime DateOfBirth { get; set; }
+    [DataType(DataType.Date)]
+    public DateTime? DateOfBirth { get; set; }
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
     [Display(ResourceType = typeof(App.Resources.Areas.Identity.Pages.Account.Register), Name = "Country")]
     public Guid CountryId { get; set; }

@@ -235,7 +235,7 @@ public class AccountController : ControllerBase
             FirstName = adminRegistrationDTO.FirstName,
             LastName = adminRegistrationDTO.LastName,
             Gender = Enum.Parse<Gender>(adminRegistrationDTO.Gender.ToString()),
-            DateOfBirth = adminRegistrationDTO.DateOfBirth.ToUniversalTime(),
+            DateOfBirth = adminRegistrationDTO.DateOfBirth.Value.ToUniversalTime(),
             PersonalIdentifierCode = adminRegistrationDTO.PersonalIdentifierCode!,
             CountryId = adminRegistrationDTO.CountryId,
             CountyId = adminRegistrationDTO.CountyId,

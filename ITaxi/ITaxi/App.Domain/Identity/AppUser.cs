@@ -34,7 +34,7 @@ public class AppUser : BaseUser
 
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
     [DataType(DataType.DateTime)]
-    public DateTime DateOfBirth { get; set; }
+    public DateTime? DateOfBirth { get; set; }
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
     [Display(ResourceType = typeof(Register), Name = nameof(Register.PersonalIdentifierCode))]
     public string PersonalIdentifierCode { get; set; } = default!;
