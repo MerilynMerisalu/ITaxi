@@ -36,9 +36,10 @@ namespace WebApp.ApiControllers.AdminArea
         [ProducesResponseType( typeof( IEnumerable<Country>), StatusCodes.Status200OK )] 
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [AllowAnonymous]
         public async Task<IEnumerable<Country>>GetCountries()
         {
-          var res = await _appBLL.Countries.GetAllCountriesOrderedByCountryNameAsync();
+          var res = await _appBLL.Countries.GetAllCountriesWhereIsRegisterSupportedAsync();
           return res.Select(c => _mapper.Map<Country>(c));
         }
 
