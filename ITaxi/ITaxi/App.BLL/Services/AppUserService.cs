@@ -1,5 +1,6 @@
 ﻿
 using App.BLL.DTO.Identity;
+using App.Contracts.BLL;
 using App.Contracts.BLL.Services;
 using App.Contracts.DAL.IAppRepositories;
 using App.Enum.Enum;
@@ -39,27 +40,7 @@ public class AppUserService : BaseEntityService<App.BLL.DTO.Identity.AppUser, Ap
         return result;
     }
 
-    public bool ValidateAge(DateTime dateOfBirth)
-    {
-        var dateOfToday = DateTime.Today;
-        int age = 0;
-        const int MINIMUMREGISTRATIONAGE = 18;
-        if ((dateOfBirth.Month > dateOfToday.Month) || (dateOfBirth.Month == dateOfToday.Month && 
-            (dateOfBirth.Day > dateOfToday.Day)))
-        {
-            age = dateOfToday.Year - dateOfBirth.Year - 1;
-        }
-        else
-        {
-            age = dateOfToday.Year - dateOfBirth.Year;
-        }
-
-        if (age < MINIMUMREGISTRATIONAGE)
-            return false;
-        return true;
-      
-
-    }
+   
 
     public bool ValidateUsersGender(Gender chosenGender, int genderFromPersonalIdentifierCode)
     {
@@ -87,6 +68,19 @@ public class AppUserService : BaseEntityService<App.BLL.DTO.Identity.AppUser, Ap
             return true;
         else
             return false;
+    }
+
+    public  bool ValidateChosenDateOfBirth(DateOnly personalIdentifierDateOfBirth, DateOnly selectedDateOfBirth)
+    {
+        var result = _appBLL.AppUsers.ValidateUsersChosenDateOfBirth(
+         chosenDateOfBirth: selectedDateOfBirth, dateOfBirthFromPersonalIdentifierCode: personalIdentifierDateOfBirth);
+        return result;
+    }
+    public static bool ValidateChosenGender(int personalIdentifierCodeGender, Gender selectedGender)
+    {
+
+        var result = _appBLL.AppUsers.ValidateUsersGender(genderFromPersonalIdentifierCode: personalIdentifierCodeGender, chosenGender: selectedGender);
+        return result;
     }
 
     public bool ValidateUsersChosenDateOfBirth(DateOnly dateOfBirthFromPersonalIdentifierCode, DateOnly chosenDateOfBirth)

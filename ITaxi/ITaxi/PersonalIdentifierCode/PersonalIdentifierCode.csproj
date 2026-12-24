@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\App.BLL\App.BLL.csproj" />
+    <ProjectReference Include="..\EstonianPersonalCode.Core\EstonianPersonalCode.Core.csproj" />
   </ItemGroup>
 
 </Project>

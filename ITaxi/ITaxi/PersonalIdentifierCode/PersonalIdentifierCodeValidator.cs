@@ -1,6 +1,7 @@
 ﻿using App.BLL.Services;
 using App.Contracts.BLL;
 using App.Enum.Enum;
+using EstonianPersonalCode.Core;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -16,7 +17,7 @@ namespace PersonalIdentifierCode
             _appBLL = appBLL;
         }
 
-        public PersonalIdentifierCodeValidatorResult Validate(DateOnly personalIdentifierDateOfBirth, DateOnly selectedDateOfBirth, int personalIdentifierCodeGender,
+        public PersonalIdentifierCodeValidatorResult Validate(DateOnly personalIdentifierDateOfBirth, DateOnly selectedDateOfBirth, EncodedSex personalIdentifierCodeGender,
             Gender selectedGender)
         {
             var result = ValidateChosenDateOfBirth(personalIdentifierDateOfBirth: personalIdentifierDateOfBirth, selectedDateOfBirth: selectedDateOfBirth);
@@ -44,20 +45,21 @@ namespace PersonalIdentifierCode
 
         }
 
-        public bool ValidateChosenDateOfBirth(DateOnly personalIdentifierDateOfBirth, DateOnly selectedDateOfBirth) 
+        private static bool ValidateChosenGender(EncodedSex personalIdentifierCodeGender, Gender selectedGender)
         {
-            var result = _appBLL.AppUsers.ValidateUsersChosenDateOfBirth(
-             chosenDateOfBirth: selectedDateOfBirth, dateOfBirthFromPersonalIdentifierCode: personalIdentifierDateOfBirth);
-            return result;
+            if (personalIdentifierCodeGender == EncodedSex.Male && selectedGender == Gender.Male)
+                return true;
+            else if (personalIdentifierCodeGender == EncodedSex.Female && selectedGender == Gender.Female)
+                return true;
+            else if(selectedGender == Gender.Custom)
+                return true;
+            else return false;
+
         }
-        public bool ValidateChosenGender(int personalIdentifierCodeGender, Gender selectedGender)
+
+        private static bool ValidateChosenDateOfBirth(DateOnly personalIdentifierDateOfBirth, DateOnly selectedDateOfBirth)
         {
-           
-            var result = _appBLL.AppUsers.ValidateUsersGender(genderFromPersonalIdentifierCode: personalIdentifierCodeGender, chosenGender: selectedGender);
-            return result;
+            return personalIdentifierDateOfBirth == selectedDateOfBirth;
         }
-
-
-
     }
 }
