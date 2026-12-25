@@ -13,6 +13,7 @@ builder.Services.AddLocalization();
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.Configuration["ApiBaseUrl"]) });
 builder.Services.AddScoped<LocalizationService>();
 builder.Services.AddScoped<DisabilityTypeService>();
+builder.Services.AddScoped<CountryService>();
 builder.Services.AddBlazorBootstrap();
 var host = builder.Build();
 

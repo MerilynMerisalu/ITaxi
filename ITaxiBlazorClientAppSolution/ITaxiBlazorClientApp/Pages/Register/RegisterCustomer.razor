@@ -5,6 +5,7 @@
 @using global::App.Client.Services
 @using global::App.Enum.Enum
 @inject DisabilityTypeService DisabilityTypeService
+@inject CountryService CountryService
 <h1>@CustomerRegister.RegisterCustomer</h1>
 
 <EditForm Model="Input">
@@ -39,6 +40,17 @@
         <ValidationMessage For="() => Input.DateOfBirth" />
     </div>
     <div class="mb-3 col-md-4">
+        <Label For="() => Input.CountryId" />
+        <InputSelect class="form-select" @bind-Value="Input.CountryId">
+            <option value="">@Common.PleaseSelect</option>
+            @foreach (var country in Countries)
+            {
+                <option value="@country!.Id">@country.CountryName</option>
+            }
+        </InputSelect>
+        <ValidationMessage For="@(() => Input.CountryId)" />
+    </div>
+    <div class="mb-3 col-md-4">
         <Label For="() => Input.DisabilityTypeId" />
         <InputSelect class="form-select" @bind-Value="Input.DisabilityTypeId">
             <option value="">@Common.PleaseSelect</option>
@@ -57,8 +69,8 @@
     @code {
         protected override async Task OnInitializedAsync()
            {
-             DisabilityTypes = await DisabilityTypeService.GetDisabilityTypesAsync();
-        
+        DisabilityTypes = await DisabilityTypeService.GetDisabilityTypesAsync();
+             Countries = await CountryService.GetCountriesAsync();
            }
        }
 </EditForm>
