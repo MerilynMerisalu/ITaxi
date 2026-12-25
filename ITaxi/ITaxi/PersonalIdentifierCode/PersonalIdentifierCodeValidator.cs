@@ -1,5 +1,4 @@
-﻿using App.BLL.Services;
-using App.Contracts.BLL;
+﻿
 using App.Enum.Enum;
 using EstonianPersonalCode.Core;
 using System;
@@ -8,16 +7,12 @@ using System.Text;
 
 namespace PersonalIdentifierCode
 {
-    public class PersonalIdentifierCodeValidator
+    public static class PersonalIdentifierCodeValidator
     {
-        private readonly IAppBLL _appBLL;
+       
 
-        public PersonalIdentifierCodeValidator(IAppBLL appBLL)
-        {
-            _appBLL = appBLL;
-        }
-
-        public PersonalIdentifierCodeValidatorResult Validate(DateOnly personalIdentifierDateOfBirth, DateOnly selectedDateOfBirth, EncodedSex personalIdentifierCodeGender,
+        
+        public static PersonalIdentifierCodeValidatorResult Validate(DateOnly personalIdentifierDateOfBirth, DateOnly selectedDateOfBirth, EncodedSex personalIdentifierCodeGender,
             Gender selectedGender)
         {
             var result = ValidateChosenDateOfBirth(personalIdentifierDateOfBirth: personalIdentifierDateOfBirth, selectedDateOfBirth: selectedDateOfBirth);

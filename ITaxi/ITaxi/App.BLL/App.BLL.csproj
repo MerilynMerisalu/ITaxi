@@ -13,6 +13,8 @@
       <ProjectReference Include="..\App.DAL.EF\App.DAL.EF.csproj" />
       
       <ProjectReference Include="..\Base.BLL\Base.BLL.csproj" />
+      
+      <ProjectReference Include="..\PersonalIdentifierCode\PersonalIdentifierCode.csproj" />
     </ItemGroup>
 
     <ItemGroup>
