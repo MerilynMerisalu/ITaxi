@@ -10,7 +10,7 @@ namespace App.Client.Services
     public class CountryService : ICountryService
     {
         private readonly HttpClient _client;
-        private const string _ADDRESS = "api/v1.0/adminarea/disabilitytypes";
+        private const string _ADDRESS = "api/v1.0/adminarea/countries";
         public CountryService(HttpClient client)
         {
             _client = client;
@@ -19,7 +19,8 @@ namespace App.Client.Services
 
         public async Task<List<Country?>> GetCountriesAsync()
         {
-            return (await _client.GetFromJsonAsAsyncEnumerable<Country>(_client.BaseAddress + _ADDRESS).ToListAsync());
+            var result = await _client.GetFromJsonAsAsyncEnumerable<Country>(_client.BaseAddress + _ADDRESS).ToListAsync();
+            return (result ?? new List<Country?>());
         }
     }
 }
