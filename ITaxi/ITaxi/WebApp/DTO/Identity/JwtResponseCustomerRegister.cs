@@ -1,4 +1,5 @@
-﻿using App.BLL.DTO.AdminArea;
+﻿
+using App.Public.DTO.v1.AdminArea;
 
 namespace WebApp.DTO.Identity;
 
@@ -45,5 +46,5 @@ public class JwtResponseCustomerRegister
     /// <summary>
     /// Customer object
     /// </summary>
-    public CustomerDTO? CustomerDTO { get; set; }
+    public Customer? CustomerDTO { get; set; }
 }

@@ -14,8 +14,6 @@ public class RegisterDTO
     /// User's first name
     /// </summary>
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.RequiredAttributeErrorMessage))]
-    [MinLength(1, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.ErrorMessageMinLength))]
-    [MaxLength(50, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.ErrorMessageMaxLength))]
     [StringLength(50, MinimumLength = 1, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.StringLengthAttributeErrorMessage))]
 
     public string FirstName { get; set; } = default!;
@@ -24,27 +22,21 @@ public class RegisterDTO
     /// User's last name
     /// </summary>
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.RequiredAttributeErrorMessage))]
-    [MinLength(1, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.ErrorMessageMinLength))]
-    [MaxLength(50, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.ErrorMessageMaxLength))]
     [StringLength(50, MinimumLength = 1, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.StringLengthAttributeErrorMessage))]
     public string LastName { get; set; } = default!;
-    
+
     /// <summary>
     /// User's gender
     /// </summary>
+    [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.RequiredAttributeErrorMessage))]
     [EnumDataType(typeof(Gender))]
     public Gender Gender { get; set; }
-    /// <summary>
-    /// User's locality
-    /// </summary>
-    [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.RequiredAttributeErrorMessage))]
-    public Guid LocalityId { get; set; }
+   
+    
     /// <summary>
     /// User's address
     /// </summary>
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.RequiredAttributeErrorMessage))]
-    [MinLength(1, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.ErrorMessageMinLength))]
-    [MaxLength(72, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.ErrorMessageMaxLength))]
     [StringLength(72, MinimumLength = 1, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.StringLengthAttributeErrorMessage))]
     public string Address { get; set; } = default!;
 
@@ -70,18 +62,11 @@ public class RegisterDTO
     /// </summary>
     [Display(ResourceType = typeof(Register), Name = "County")]
     public Guid CountyId { get; set; }
-    /// <summary>
-    /// Municipality id
-    /// </summary>
-    public Guid MunicipalityId { get; set; }
-
-   
+    
     /// <summary>
     /// User's phone number
     /// </summary>
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.RequiredAttributeErrorMessage))]
-    [MinLength(1, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.ErrorMessageMinLength))]
-    [MaxLength(50, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.ErrorMessageMaxLength))]
     [StringLength(50, MinimumLength = 1, ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.StringLengthAttributeErrorMessage))]
     public  string PhoneNumber { get; set; } = default!;
 

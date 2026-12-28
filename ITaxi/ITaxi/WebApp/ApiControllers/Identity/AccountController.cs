@@ -11,6 +11,8 @@ using App.Domain.Identity;
 using App.Enum.Enum;
 using App.Public.DTO.v1.Identity;
 using App.Resources.Areas.Identity.Pages.Account;
+using AutoMapper;
+using Base.Contracts.Mappers;
 using Base.Extensions;
 using Base.Resources;
 using Microsoft.AspNetCore.Authorization;
@@ -32,6 +34,7 @@ namespace WebApp.ApiControllers.Identity;
 
 public class AccountController : ControllerBase
 {
+    private readonly IMapper<App.Public.DTO.v1.AdminArea.Customer, CustomerDTO> _mapper;
     private readonly SignInManager<AppUser> _signInManager;
     private readonly UserManager<AppUser> _userManager;
     private readonly IConfiguration _configuration;
@@ -40,7 +43,7 @@ public class AccountController : ControllerBase
     private readonly AppDbContext _context;
     private readonly IAppBLL _appBLL;
 
-    
+
     /// <summary>
     /// Account controller constructor
     /// </summary>
@@ -50,11 +53,16 @@ public class AccountController : ControllerBase
     /// <param name="logger">Logger</param>
     /// <param name="context">Context</param>
     /// <param name="appBLL">AppBLL</param>
+    /// <param name="mapper">Mapper</param>
+
+
     public AccountController(SignInManager<AppUser> signInManager,
         UserManager<AppUser> userManager,
         IConfiguration configuration,
-        ILogger<AccountController> logger, AppDbContext context, IAppBLL appBLL
-        )
+        ILogger<AccountController> logger,
+        AppDbContext context,
+        IAppBLL appBLL,
+        IMapper<App.Public.DTO.v1.AdminArea.Customer, CustomerDTO> mapper)
     {
         _signInManager = signInManager;
         _userManager = userManager;
@@ -62,6 +70,7 @@ public class AccountController : ControllerBase
         _logger = logger;
         _context = context;
         _appBLL = appBLL;
+        _mapper = mapper;
     }
 
     /// <summary>
@@ -73,7 +82,7 @@ public class AccountController : ControllerBase
     [Route("/register/customer")]
     [AllowAnonymous]
     public async Task<ActionResult<JwtResponseCustomerRegister>> RegisterCustomer
-        (CustomerRegistrationDTO customerRegistrationDTO)
+        (RegisterCustomer customerRegistrationDTO)
     {
          var appUser = await _userManager.FindByEmailAsync(customerRegistrationDTO.Email);
         if (appUser != null)
@@ -101,16 +110,17 @@ public class AccountController : ControllerBase
         {
             TokenExpirationDateAndTime = DateTime.Now.AddMinutes(_configuration.GetValue<int>("JWT:ExpireInMinutes")).ToUniversalTime()
         };
+        
         appUser = new AppUser()
         {
             Id = Guid.NewGuid(),
             FirstName = customerRegistrationDTO.FirstName,
             LastName = customerRegistrationDTO.LastName,
             Gender = Enum.Parse<Gender>(customerRegistrationDTO.Gender.ToString()),
-            DateOfBirth = DateTime.Parse(customerRegistrationDTO.DateOfBirth).ToUniversalTime(),
+            DateOfBirth = customerRegistrationDTO.DateOfBirth.Value.ToUniversalTime(),
             PersonalIdentifierCode = customerRegistrationDTO.PersonalIdentifierCode!,
             CountryId = customerRegistrationDTO.CountryId,
-            CountyId = customerRegistrationDTO.CountyId,
+            //CountyId = customerRegistrationDTO.CountyId,
             //MunicipalityId = customerRegistrationDTO.MunicipalityId,
             Address = customerRegistrationDTO.Address,
             PhoneNumber = customerRegistrationDTO.PhoneNumber,
@@ -160,24 +170,24 @@ public class AccountController : ControllerBase
             expirationDateTime: refreshToken.TokenExpirationDateAndTime
         );
 
-        var customer = new Customer()
+        var customer = new App.BLL.DTO.AdminArea.CustomerDTO()
         {
             AppUserId = appUser.Id,
-            DisabilityTypeId = customerRegistrationDTO.DisabilityTypeId,
+            DisabilityTypeId = customerRegistrationDTO.DisabilityTypeId.Value,
             CreatedBy = User.Identity!.Name! ?? "",
             CreatedAt = DateTime.Now.ToUniversalTime(),
             UpdatedAt = DateTime.Now.ToUniversalTime(),
             UpdatedBy = User.Identity!.Name ?? ""
         };
          
-        _context.Customers.Add(customer);
-        await _context.SaveChangesAsync();
+        _appBLL.Customers.Add(customer);
+        await _appBLL.SaveChangesAsync();
 
         var customerDto = new CustomerDTO()
         {
             Id = customer.Id,
             
-            DisabilityTypeId = customerRegistrationDTO.DisabilityTypeId
+            DisabilityTypeId = customerRegistrationDTO.DisabilityTypeId.Value
         };
         
         var roles =  await _userManager.GetRolesAsync(appUser);
@@ -185,7 +195,7 @@ public class AccountController : ControllerBase
         {
             Token = jwt,
             RefreshToken = refreshToken.Token,
-            CustomerDTO = customerDto,
+            CustomerDTO = _mapper.Map(customerDto),
             FirstName = appUser.FirstName,
             LastName = appUser.LastName,
             RoleNames = roles.ToArray()
@@ -238,7 +248,7 @@ public class AccountController : ControllerBase
             DateOfBirth = adminRegistrationDTO.DateOfBirth.Value.ToUniversalTime(),
             PersonalIdentifierCode = adminRegistrationDTO.PersonalIdentifierCode!,
             CountryId = adminRegistrationDTO.CountryId,
-            CountyId = adminRegistrationDTO.CountyId,
+            
             //MunicipalityId = adminRegistrationDTO.MunicipalityId,
             Address = adminRegistrationDTO.Address,
             PhoneNumber = adminRegistrationDTO.PhoneNumber,
