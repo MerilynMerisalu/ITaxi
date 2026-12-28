@@ -8,11 +8,11 @@ namespace EstonianPersonalCode.DataAnnotations
 {
     public class PersonalIdentifierCodeAttribute : ValidationAttribute
     {
-      
+
         protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
         {
             string? personalIdentifierCode = value?.ToString();
-            
+
             if (string.IsNullOrWhiteSpace(personalIdentifierCode))
             {
                 return ValidationResult.Success;
@@ -21,10 +21,14 @@ namespace EstonianPersonalCode.DataAnnotations
             if (result.IsValid)
                 return ValidationResult.Success;
 
-           var messageProvider = validationContext.GetService(typeof(IPersonalCodeErrorMessageProvider)) 
-                as IPersonalCodeErrorMessageProvider ?? new DefaultPersonalCodeErrorMessageProvider();
+            var messageProvider = validationContext.GetService(typeof(IPersonalCodeErrorMessageProvider))
+                 as IPersonalCodeErrorMessageProvider ?? new DefaultPersonalCodeErrorMessageProvider();
             var error = messageProvider.GetErrorMessage(result.Error);
-            return new ValidationResult(error);
+            return new ValidationResult(
+     error,
+     validationContext.MemberName is not null
+         ? [validationContext.MemberName]
+         : []);
         }
     }
 }
