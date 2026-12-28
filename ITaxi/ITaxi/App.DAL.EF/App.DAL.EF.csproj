@@ -13,7 +13,7 @@
         <PackageReference Include="Microsoft.Build" Version="18.13.1" />
         <PackageReference Include="Microsoft.CodeAnalysis.Scripting.Common" Version="5.13.0" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
-        <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.25.0" />
+        <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.26.0" />
     </ItemGroup>
 
     <ItemGroup>

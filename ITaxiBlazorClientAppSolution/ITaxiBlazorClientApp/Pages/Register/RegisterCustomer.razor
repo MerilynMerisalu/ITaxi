@@ -28,6 +28,7 @@
         <InputText @bind-Value="Input.LastName" class="form-control" id="LastName" />
         <ValidationMessage For="@(() => Input.LastName)" />
     </div>
+
     <div class="mb-3 col-md-4">
         <Label For="() => Input.Gender"></Label>
        <LocalizedEnumSelect TEnum="Gender" @bind-Value="Input.Gender" />
@@ -39,7 +40,11 @@
             @bind-Value="Input.DateOfBirth" />
         <ValidationMessage For="() => Input.DateOfBirth" />
     </div>
-
+    <div class="mb-3 col-md-4">
+        <Label For="() => Input.PersonalIdentifierCode"></Label>
+        <InputText @bind-Value="Input.PersonalIdentifierCode" class="form-control" id="PersonalIdentifierCode" />
+        <ValidationMessage For="@(() => Input.PersonalIdentifierCode)" />
+    </div>
     <div class="mb-3 col-md-4">
         <Label For="() => Input.CountryId" />
         <InputSelect class="form-select" @bind-Value="Input.CountryId">
@@ -72,6 +77,7 @@
            {
                 DisabilityTypes = await DisabilityTypeService.GetDisabilityTypesAsync();
                 Countries = await CountryService.GetCountriesAsync();
+                
            }
        }
 </EditForm>
