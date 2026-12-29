@@ -14,4 +14,10 @@ public class Country: DomainEntityMetaId
         Name = nameof(CountryName))]
     
     public string CountryName { get; set; } = default!;
+
+    [Required(ErrorMessageResourceType = typeof(Base.Resources.Common),
+        ErrorMessageResourceName = nameof(Common.RequiredAttributeErrorMessage))]
+    [Display(ResourceType = typeof(App.Resources.Areas.App.Domain.AdminArea.Country),
+        Name = nameof(ISOCodeAlpha2))]
+    public string ISOCodeAlpha2 { get; set; } = default!;
 }

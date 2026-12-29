@@ -48,7 +48,8 @@
     <div class="mb-3 col-md-4">
         <Label For="() => Input.CountryId" />
         <InputSelect class="form-select" @bind-Value="Input.CountryId">
-            <option value="">@Common.PleaseSelect</option>
+            <option value="@Guid.Empty">@Common.PleaseSelect</option>
+
             @foreach (var country in Countries)
             {
                 <option value="@country!.Id">@country.CountryName</option>
@@ -75,9 +76,10 @@
     @code {
         protected override async Task OnInitializedAsync()
            {
-                DisabilityTypes = await DisabilityTypeService.GetDisabilityTypesAsync();
-                Countries = await CountryService.GetCountriesAsync();
-                
+
+        DisabilityTypes = await DisabilityTypeService.GetDisabilityTypesAsync();
+        Countries = await CountryService.GetCountriesAsync();
+        Input.CountryId = Countries.FirstOrDefault(c => c.ISOCodeAlpha2.Equals("EE"))?.Id ?? Guid.Empty;
            }
        }
 </EditForm>
