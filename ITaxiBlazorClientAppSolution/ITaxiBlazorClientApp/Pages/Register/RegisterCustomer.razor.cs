@@ -11,7 +11,6 @@ namespace ITaxiBlazorClientApp.Pages.Register
     {
         
         private RegisterCustomerDTO  Input { get; } = new();
-        private Country? PreselectedCountry { get; set; }
         private List<DisabilityType?> DisabilityTypes { get; set; } = new();
         private List<Country?> Countries { get; set; } = new();
     }

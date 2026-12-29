@@ -10,6 +10,7 @@
     <ItemGroup>
       <ProjectReference Include="..\App.Contracts.BLL\App.Contracts.BLL.csproj" />
       <ProjectReference Include="..\App.Contracts.DAL\App.Contracts.DAL.csproj" />
+      <ProjectReference Include="..\App.Contracts.Shared\App.Contracts.Shared.csproj" />
       <ProjectReference Include="..\App.DAL.EF\App.DAL.EF.csproj" />
       
       <ProjectReference Include="..\Base.BLL\Base.BLL.csproj" />

@@ -1,4 +1,5 @@
 ﻿using App.Client.Contracts.Service;
+using App.Contracts.Shared;
 using App.Public.DTO.v1.AdminArea;
 using System;
 using System.Collections.Generic;
@@ -7,8 +8,9 @@ using System.Text;
 
 namespace App.Client.Services
 {
-    public class CountryService : ICountryService
+    public class CountryService : ICountryService, ICountryIsoCodeProvider
     {
+        private List<Country?>? _countries;
         private readonly HttpClient _client;
         private const string _ADDRESS = "api/v1.0/adminarea/countries";
         public CountryService(HttpClient client)
@@ -19,8 +21,21 @@ namespace App.Client.Services
 
         public async Task<List<Country?>> GetCountriesAsync()
         {
-            var result = await _client.GetFromJsonAsAsyncEnumerable<Country>(_client.BaseAddress + _ADDRESS).ToListAsync();
-            return (result ?? new List<Country?>());
+            if (_countries != null)
+            {
+                return _countries;
+            }
+            _countries = await _client.GetFromJsonAsAsyncEnumerable<Country>(_client.BaseAddress + _ADDRESS).ToListAsync();
+            return _countries;
+        }
+
+        public async Task<string?> FindIsoCodeByCountryIdAsync(Guid countryId)
+        {
+            return (await GetCountriesAsync())
+         .FirstOrDefault(c => c != null && c.Id.Equals(countryId))
+            ?.ISOCodeAlpha2;
+
+
         }
     }
 }

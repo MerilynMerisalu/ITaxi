@@ -1,20 +1,21 @@
 ﻿using App.BLL.DTO.AdminArea;
 using App.Contracts.BLL.Services;
 using App.Contracts.DAL.IAppRepositories;
+using App.Contracts.Shared;
+using App.Enum.Enum;
 using Base.BLL;
+using Base.Contracts.Mappers;
+using Base.Domain;
 using Microsoft.IdentityModel.Tokens;
 using RESTCountries.NET.Models;
 using RESTCountries.NET.Services;
 using System.Globalization;
 using System.Linq;
-using App.Enum.Enum;
-using Base.Domain;
-using Base.Contracts.Mappers;
 
 namespace App.BLL.Services;
 
 public class CountryService : BaseEntityService<App.BLL.DTO.AdminArea.CountryDTO, DAL.DTO.AdminArea.CountryDTO,
-    ICountryRepository>, ICountryService
+    ICountryRepository>, ICountryService, ICountryIsoCodeProvider
 {
     public CountryService(ICountryRepository repository, IMapper<CountryDTO, DAL.DTO.AdminArea.CountryDTO> mapper) :
         base(repository, mapper)
@@ -297,5 +298,10 @@ public class CountryService : BaseEntityService<App.BLL.DTO.AdminArea.CountryDTO
     public Guid? GetCountryIdByISOCca2Code(string iso2Code, string? userId = null, string? roleName = null)
     {
         return Repository.GetCountryIdByISOCca2Code(iso2Code, userId, roleName);
+    }
+
+    public Task<string?> FindIsoCodeByCountryIdAsync(Guid countryId)
+    {
+        throw new NotImplementedException();
     }
 }

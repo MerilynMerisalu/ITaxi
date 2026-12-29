@@ -3,12 +3,14 @@ using App.Enum.Enum;
 using App.Resources.Areas.Identity.Pages.Account;
 using Base.Resources;
 using Base.Resources.Identity.Pages.Account;
+using Contracts.EstonianPersonalIdentifierCode;
 using EstonianPersonalCode.DataAnnotations;
 
 namespace App.Public.DTO.v1;
 
-public class Register
+public class Register: IValidatableObject
 {
+
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
   
     [StringLength(50, MinimumLength = 1, ErrorMessageResourceType = typeof(Common),
@@ -25,6 +27,7 @@ public class Register
     [EnumDataType(typeof(Gender))]
     [Display(ResourceType = typeof(Common), Name = nameof(Gender))]
     public Gender? Gender { get; set; }
+    [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
     [PersonalIdentifierCode]
     [Display(ResourceType = typeof(App.Resources.Areas.Identity.Pages.Account.Register), Name = nameof(Register.PersonalIdentifierCode))]
     public string? PersonalIdentifierCode { get; set; }
@@ -78,4 +81,8 @@ public class Register
     [Display(ResourceType = typeof(AdminRegister), Name = nameof(Password))]
     public string Password { get; set; } = default!;
 
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -1,10 +1,12 @@
+using App.Client.Contracts.Service;
+using App.Client.Services;
+using App.Contracts.Shared;
 using ITaxiBlazorClientApp;
-using BlazorApp = ITaxiBlazorClientApp.App;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using System.Globalization;
 using Microsoft.JSInterop;
-using App.Client.Services;
+using System.Globalization;
+using BlazorApp = ITaxiBlazorClientApp.App;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<BlazorApp>("#app");
@@ -14,6 +16,11 @@ builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.
 builder.Services.AddScoped<LocalizationService>();
 builder.Services.AddScoped<DisabilityTypeService>();
 builder.Services.AddScoped<CountryService>();
+builder.Services.AddScoped<ICountryIsoCodeProvider>(
+    sp => sp.GetRequiredService<CountryService>());
+
+builder.Services.AddScoped<ICountryService>(
+    sp => sp.GetRequiredService<CountryService>());
 builder.Services.AddBlazorBootstrap();
 var host = builder.Build();
 
