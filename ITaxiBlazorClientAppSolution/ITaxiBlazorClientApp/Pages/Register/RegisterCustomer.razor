@@ -8,55 +8,11 @@
 @inject CountryService CountryService
 <h1>@CustomerRegister.RegisterCustomer</h1>
 
-<EditForm Model="Input">
+<EditForm Model="Input" Context="formContext" >
     <DataAnnotationsValidator  />
     <ValidationSummary />
     
-    <div class="mb-3 col-md-4">
-        <Label For="() => Input.Email"></Label>
-        <InputText @bind-Value="Input.Email" class="form-control" id="Email" />
-        <ValidationMessage For="@(() => Input.Email)" />
-    </div>
     
-    <div class="mb-3 col-md-4">
-        <Label For="() => Input.FirstName"></Label>
-        <InputText @bind-Value="Input.FirstName" class="form-control" id="FirstName" />
-        <ValidationMessage For="@(() => Input.FirstName)" />
-    </div>
-    <div class="mb-3 col-md-4">
-        <Label For="() => Input.LastName"></Label>
-        <InputText @bind-Value="Input.LastName" class="form-control" id="LastName" />
-        <ValidationMessage For="@(() => Input.LastName)" />
-    </div>
-
-    <div class="mb-3 col-md-4">
-        <Label For="() => Input.Gender"></Label>
-       <LocalizedEnumSelect TEnum="Gender" @bind-Value="Input.Gender" />
-       <ValidationMessage For="@(() => Input.Gender)" />
-    </div>
-    <div class="mb-3 col-md-4">
-        <Label For="() => Input.DateOfBirth"/>
-        <DateInput TValue="DateTime?" EnableMinMax="true" Max="DateTime.Today.AddYears(-18)"
-            @bind-Value="Input.DateOfBirth" />
-        <ValidationMessage For="() => Input.DateOfBirth" />
-    </div>
-    <div class="mb-3 col-md-4">
-        <Label For="() => Input.PersonalIdentifierCode"></Label>
-        <InputText @bind-Value="Input.PersonalIdentifierCode" class="form-control" id="PersonalIdentifierCode" />
-        <ValidationMessage For="@(() => Input.PersonalIdentifierCode)" />
-    </div>
-    <div class="mb-3 col-md-4">
-        <Label For="() => Input.CountryId" />
-        <InputSelect class="form-select" @bind-Value="Input.CountryId">
-            <option value="@Guid.Empty">@Common.PleaseSelect</option>
-
-            @foreach (var country in Countries)
-            {
-                <option value="@country!.Id">@country.CountryName</option>
-            }
-        </InputSelect>
-        <ValidationMessage For="@(() => Input.CountryId)" />
-    </div>
     <div class="mb-3 col-md-4">
         <Label For="() => Input.DisabilityTypeId" />
         <InputSelect class="form-select" @bind-Value="Input.DisabilityTypeId">

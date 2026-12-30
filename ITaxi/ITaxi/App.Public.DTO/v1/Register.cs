@@ -8,15 +8,14 @@ using EstonianPersonalCode.DataAnnotations;
 
 namespace App.Public.DTO.v1;
 
-public class Register: IValidatableObject
+public class Register
 {
 
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
-  
     [StringLength(50, MinimumLength = 1, ErrorMessageResourceType = typeof(Common),
         ErrorMessageResourceName = "StringLengthAttributeErrorMessage")]
     [Display(ResourceType = typeof(CustomerRegister), Name = nameof(FirstName))]
-     public string FirstName { get; set; } = default!;
+    public string FirstName { get; set; } = default!;
 
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
     [StringLength(50, MinimumLength = 1, ErrorMessageResourceType = typeof(Common),
@@ -27,6 +26,7 @@ public class Register: IValidatableObject
     [EnumDataType(typeof(Gender))]
     [Display(ResourceType = typeof(Common), Name = nameof(Gender))]
     public Gender? Gender { get; set; }
+
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
     [PersonalIdentifierCode]
     [Display(ResourceType = typeof(App.Resources.Areas.Identity.Pages.Account.Register), Name = nameof(Register.PersonalIdentifierCode))]
@@ -61,17 +61,17 @@ public class Register: IValidatableObject
     [DataType(DataType.PhoneNumber)]
     [StringLength(50, MinimumLength = 1, ErrorMessageResourceType = typeof(Common),
         ErrorMessageResourceName = "StringLengthAttributeErrorMessage")]
-   public  string PhoneNumber { get; set; } = default!;
+    public string PhoneNumber { get; set; } = default!;
 
     [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
     [DataType(DataType.EmailAddress)]
     [StringLength(50, MinimumLength = 1, ErrorMessageResourceType = typeof(Common),
         ErrorMessageResourceName = "StringLengthAttributeErrorMessage")]
     [EmailAddress(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = nameof(Common.ErrorMessageEmail))]
-    
+
     public string Email { get; set; } = default!;
-    
-    
+
+
     [Required(ErrorMessageResourceType = typeof(Common),
         ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
     [StringLength(100, ErrorMessageResourceType = typeof(Common),
@@ -81,8 +81,4 @@ public class Register: IValidatableObject
     [Display(ResourceType = typeof(AdminRegister), Name = nameof(Password))]
     public string Password { get; set; } = default!;
 
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        throw new NotImplementedException();
-    }
 }
