@@ -1,0 +1,41 @@
+﻿@page "/Register/RegisterCustomer"
+@using BlazorBootstrap
+@using BlazorBootstrap.Components.Form.SelectInput
+@using ITaxiBlazorClientApp.Components.Forms
+@using global::App.Enum.Enum
+
+<h3>@CustomerRegister.RegisterCustomer</h3>
+
+<EditForm Model="@this">
+    <DataAnnotationsValidator />
+    <div class="row">
+        <div class="mb-3 col-md-4 form-control">
+            <Label For="() => Email"></Label>
+            <InputText @bind-Value="Email" />
+            <ValidationMessage For="() => Email"></ValidationMessage>
+        </div>
+        <div class="mb-3 col-md-4 form-control" >
+            <Label For="() => FirstName"></Label>
+            <InputText @bind-Value="FirstName" />
+            <ValidationMessage For="() => FirstName" />
+        </div>
+        <div class="mb-3 col-md-4 form-control">
+            <Label For="() => LastName"></Label>
+            <InputText @bind-Value="LastName"></InputText>
+            <ValidationMessage For="() => LastName"></ValidationMessage>
+        </div>
+        <div class="mb-3 col-md-4 form-control">
+            <Label For="() => Gender"></Label>
+            <LocalizedEnumSelect TEnum="Gender" @bind-Value="Gender" />
+            <ValidationMessage For="() => Gender" />
+        </div>
+        <div class="mb-3 col-md-4 form-control">
+            <Label For="() => DateOfBirth"></Label>
+            <DateInput TValue="DateTime" EnableMinMax="true" 
+                Max="DateTime.Today.AddYears(-18)" @bind-Value="DateOfBirth"/> 
+            <ValidationMessage For="() => DateOfBirth" />
+        </div>
+        
+    </div>
+    
+</EditForm>

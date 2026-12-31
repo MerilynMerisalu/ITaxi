@@ -195,4 +195,10 @@
   <data name="DateOfBirth" xml:space="preserve">
     <value>Sünniaeg</value>
   </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>Eesnimi</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>Perekonnanimi</value>
+  </data>
 </root>
