@@ -28,24 +28,22 @@
             <Label For="() => LastName"></Label>
             <InputText class="form-control" @bind-Value="LastName"
             @onblur="() => formContext.NotifyFieldChanged(
-                 FieldIdentifier.Create(
-                () => LastName))"/>
-            <ValidationMessage For="() => LastName"/>
-        </div>
-        <div class="mb-3 col-md-4">
-            <Label For="() => Gender"></Label>
-            <LocalizedEnumSelect TEnum="Gender" @bind-Value="Gender" />
+                 FieldIdentifier.Create(() => Gender))"/>
             <ValidationMessage For="() => Gender" />
         </div>
         <div class="mb-3 col-md-4">
             <Label For="() => DateOfBirth"></Label>
             <DateInput TValue="DateTime?" EnableMinMax="true" 
-                Max="DateTime.Today.AddYears(-18)" @bind-Value="DateOfBirth"/> 
+                Max="DateTime.Today.AddYears(-18)" @bind-Value="DateOfBirth"
+                @onblur="() => formContext.NotifyFieldChanged(
+                FieldIdentifier.Create(() => DateOfBirth))"/> 
             <ValidationMessage For="() => DateOfBirth" />
         </div>
         <div class="mb-3 col-md-4">
         <Label For="() => PersonalIdentifierCode"></Label>
-        <InputText class="form-control" @bind-Value="PersonalIdentifierCode" />
+        <InputText class="form-control" @bind-Value="PersonalIdentifierCode" 
+        @onblur="() => formContext.NotifyFieldChanged(
+            FieldIdentifier.Create(() => PersonalIdentifierCode))"/>
         <ValidationMessage For="() => PersonalIdentifierCode"/>
     </div>
     <hr />
