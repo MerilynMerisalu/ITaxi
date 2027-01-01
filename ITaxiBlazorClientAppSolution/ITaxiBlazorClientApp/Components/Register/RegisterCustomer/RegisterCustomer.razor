@@ -6,24 +6,31 @@
 
 <h3>@CustomerRegister.RegisterCustomer</h3>
 
-<EditForm Model="@this" >
-    <DataAnnotationsValidator  />
+<EditForm Model="@this" Context="formContext" >
+    <DataAnnotationsValidator />
     <ValidationSummary />
     <div class="row flex-column">
         <div class="mb-3 col-md-4">
             <Label For="() => Email"></Label>
-            <InputText class="form-control" @bind-Value="Email" />
+            <InputText class="form-control" @bind-Value="Email"
+            @onblur="() => formContext.NotifyFieldChanged(
+                FieldIdentifier.Create(() => Email))"/>
             <ValidationMessage For="() => Email"></ValidationMessage>
         </div>
         <div class="mb-3 col-md-4" >
             <Label For="() => FirstName"></Label>
-            <InputText class="form-control" @bind-Value="FirstName" />
+            <InputText class="form-control" @bind-Value="FirstName"
+            @onblur="() => formContext.NotifyFieldChanged(
+                FieldIdentifier.Create(() => FirstName))"/>
             <ValidationMessage For="() => FirstName" />
         </div>
         <div class="mb-3 col-md-4">
             <Label For="() => LastName"></Label>
-            <InputText class="form-control" @bind-Value="LastName"></InputText>
-            <ValidationMessage For="() => LastName"></ValidationMessage>
+            <InputText class="form-control" @bind-Value="LastName"
+            @onblur="() => formContext.NotifyFieldChanged(
+                 FieldIdentifier.Create(
+                () => LastName))"/>
+            <ValidationMessage For="() => LastName"/>
         </div>
         <div class="mb-3 col-md-4">
             <Label For="() => Gender"></Label>
@@ -39,7 +46,7 @@
         <div class="mb-3 col-md-4">
         <Label For="() => PersonalIdentifierCode"></Label>
         <InputText class="form-control" @bind-Value="PersonalIdentifierCode" />
-        <ValidationMessage For="() => PersonalIdentifierCode"></ValidationMessage>
+        <ValidationMessage For="() => PersonalIdentifierCode"/>
     </div>
     <hr />
     <div class="mb-3 col-md-4">
