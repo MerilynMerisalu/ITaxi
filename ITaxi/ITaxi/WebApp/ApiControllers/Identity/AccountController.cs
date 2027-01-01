@@ -209,285 +209,285 @@ public class AccountController : ControllerBase
     /// </summary>
     /// <param name="adminRegistrationDTO">Admin registration DTO which holds data for the registration</param>
     /// <returns>Jwt response admin register</returns>
-    [HttpPost]
-    public async Task<ActionResult<JwtResponseAdminRegister>> RegisterAdminDTO(App.Public.DTO.v1.Identity.AdminRegister adminRegistrationDTO)
-    {
-        var appUser = await _userManager.FindByEmailAsync(adminRegistrationDTO.Email);
-        if (appUser != null)
-        {
-            _logger.LogWarning("Webapi user registration failed! User with an email {} already exist!",
-                adminRegistrationDTO.Email);
-            var errorResponse = new RestErrorResponse
-            {
-                Type = "https://datatracker.ietf.org/doc/html/rfc7231#section-6.5.1",
-                Title = "App error",
-                Status = HttpStatusCode.BadRequest,
-                TraceId = Activity.Current?.Id ?? HttpContext.TraceIdentifier,
-                Errors =
-                {
-                    ["Email"] = new List<string>()
-                    {
-                        "Email already registered!"
-                    }
-                }
-            };
-            return BadRequest(errorResponse);
-        }
+//    [HttpPost]
+//    public async Task<ActionResult<JwtResponseAdminRegister>> RegisterAdminDTO(App.Public.DTO.v1.Identity.AdminRegister adminRegistrationDTO)
+//    {
+//        var appUser = await _userManager.FindByEmailAsync(adminRegistrationDTO.Email);
+//        if (appUser != null)
+//        {
+//            _logger.LogWarning("Webapi user registration failed! User with an email {} already exist!",
+//                adminRegistrationDTO.Email);
+//            var errorResponse = new RestErrorResponse
+//            {
+//                Type = "https://datatracker.ietf.org/doc/html/rfc7231#section-6.5.1",
+//                Title = "App error",
+//                Status = HttpStatusCode.BadRequest,
+//                TraceId = Activity.Current?.Id ?? HttpContext.TraceIdentifier,
+//                Errors =
+//                {
+//                    ["Email"] = new List<string>()
+//                    {
+//                        "Email already registered!"
+//                    }
+//                }
+//            };
+//            return BadRequest(errorResponse);
+//        }
 
-        var refreshToken = new RefreshToken
-        {
-            TokenExpirationDateAndTime = DateTime.Now.AddMinutes(_configuration.GetValue<int>("JWT:ExpireInMinutes")).ToUniversalTime()
-        };
+//        var refreshToken = new RefreshToken
+//        {
+//            TokenExpirationDateAndTime = DateTime.Now.AddMinutes(_configuration.GetValue<int>("JWT:ExpireInMinutes")).ToUniversalTime()
+//        };
 
-        appUser = new AppUser()
-        {
-            Id = Guid.NewGuid(),
-            FirstName = adminRegistrationDTO.FirstName,
-            LastName = adminRegistrationDTO.LastName,
-            Gender = Enum.Parse<Gender>(adminRegistrationDTO.Gender.ToString()),
-            DateOfBirth = adminRegistrationDTO.DateOfBirth.Value.ToUniversalTime(),
-            PersonalIdentifierCode = adminRegistrationDTO.PersonalIdentifierCode!,
-            CountryId = adminRegistrationDTO.CountryId,
+//        appUser = new AppUser()
+//        {
+//            Id = Guid.NewGuid(),
+//            FirstName = adminRegistrationDTO.FirstName,
+//            LastName = adminRegistrationDTO.LastName,
+//            Gender = Enum.Parse<Gender>(adminRegistrationDTO.Gender.ToString()),
+//            DateOfBirth = adminRegistrationDTO.DateOfBirth.Value.ToUniversalTime(),
+//            PersonalIdentifierCode = adminRegistrationDTO.PersonalIdentifierCode!,
+//            CountryId = adminRegistrationDTO.CountryId,
             
-            //MunicipalityId = adminRegistrationDTO.MunicipalityId,
-            Address = adminRegistrationDTO.Address,
-            PhoneNumber = adminRegistrationDTO.PhoneNumber,
-            Email = adminRegistrationDTO.Email,
-            UserName = adminRegistrationDTO.Email,
-            RefreshTokens = new Collection<RefreshToken>()
-            {
-                refreshToken
-            }
-        };
+//            //MunicipalityId = adminRegistrationDTO.MunicipalityId,
+//            Address = adminRegistrationDTO.Address,
+//            PhoneNumber = adminRegistrationDTO.PhoneNumber,
+//            Email = adminRegistrationDTO.Email,
+//            UserName = adminRegistrationDTO.Email,
+//            RefreshTokens = new Collection<RefreshToken>()
+//            {
+//                refreshToken
+//            }
+//        };
 
-        var result = await _userManager.CreateAsync(appUser, adminRegistrationDTO.Password);
-        if (!result.Succeeded)
-        {
-            return BadRequest(result);
-        }
+//        var result = await _userManager.CreateAsync(appUser, adminRegistrationDTO.Password);
+//        if (!result.Succeeded)
+//        {
+//            return BadRequest(result);
+//        }
 
-        result = await _userManager.AddClaimAsync(appUser, new Claim("aspnet.firstname",
-            appUser.FirstName));
-        result = await _userManager.AddClaimAsync(appUser, new Claim("aspnet.lastname", appUser.LastName));
+//        result = await _userManager.AddClaimAsync(appUser, new Claim("aspnet.firstname",
+//            appUser.FirstName));
+//        result = await _userManager.AddClaimAsync(appUser, new Claim("aspnet.lastname", appUser.LastName));
 
-        appUser = await _userManager.FindByEmailAsync(appUser.Email);
+//        appUser = await _userManager.FindByEmailAsync(appUser.Email);
 
-        if (appUser == null)
-        {
-            _logger.LogWarning("User with email {} is not found after registration", adminRegistrationDTO.Email);
-            return BadRequest($"User with email {adminRegistrationDTO.Email} is not found after registration");
+//        if (appUser == null)
+//        {
+//            _logger.LogWarning("User with email {} is not found after registration", adminRegistrationDTO.Email);
+//            return BadRequest($"User with email {adminRegistrationDTO.Email} is not found after registration");
 
-        }
+//        }
 
-        var claimsPrincipal = await _signInManager.CreateUserPrincipalAsync(appUser);
-        if (claimsPrincipal == null)
-        {
-            _logger.LogWarning("Could not get claims for user {}!", adminRegistrationDTO.Email);
-            await Task.Delay(_rand.Next(100, 1000));
-            return NotFound("Username / password problem!");
-        }
+//        var claimsPrincipal = await _signInManager.CreateUserPrincipalAsync(appUser);
+//        if (claimsPrincipal == null)
+//        {
+//            _logger.LogWarning("Could not get claims for user {}!", adminRegistrationDTO.Email);
+//            await Task.Delay(_rand.Next(100, 1000));
+//            return NotFound("Username / password problem!");
+//        }
 
-        var jwt = IdentityExtension.GenerateJwt(
-            claimsPrincipal.Claims,
-            key: _configuration["JWT:Key"]!,
-            issuer: _configuration["JWT:Issuer"]!,
-            audience: _configuration["JWT:Issuer"]!,
-            expirationDateTime: refreshToken.TokenExpirationDateAndTime
-        );
+//        var jwt = IdentityExtension.GenerateJwt(
+//            claimsPrincipal.Claims,
+//            key: _configuration["JWT:Key"]!,
+//            issuer: _configuration["JWT:Issuer"]!,
+//            audience: _configuration["JWT:Issuer"]!,
+//            expirationDateTime: refreshToken.TokenExpirationDateAndTime
+//        );
         
-        await _userManager.AddToRoleAsync(appUser, "Admin");
+//        await _userManager.AddToRoleAsync(appUser, "Admin");
 
-        var admin = new AdminDTO()
-        {
-            Id = new Guid(),
-            AppUserId = appUser.Id,
-            CreatedAt = DateTime.Now.ToUniversalTime(),
-            UpdatedAt = DateTime.Now.ToUniversalTime()
-        };
+//        var admin = new AdminDTO()
+//        {
+//            Id = new Guid(),
+//            AppUserId = appUser.Id,
+//            CreatedAt = DateTime.Now.ToUniversalTime(),
+//            UpdatedAt = DateTime.Now.ToUniversalTime()
+//        };
         
-        _appBLL.Admins.Add(admin);
-        await _appBLL.SaveChangesAsync();
+//        _appBLL.Admins.Add(admin);
+//        await _appBLL.SaveChangesAsync();
 
-        var adminDto = new AdminDTO()
-        {
-            Id = admin.Id,
-            AppUserId = admin.AppUserId,
-            CreatedAt = admin.CreatedAt,
-            CreatedBy = admin.CreatedBy,
-            UpdatedAt = admin.UpdatedAt,
-            UpdatedBy = admin.UpdatedBy
-        };
+//        var adminDto = new AdminDTO()
+//        {
+//            Id = admin.Id,
+//            AppUserId = admin.AppUserId,
+//            CreatedAt = admin.CreatedAt,
+//            CreatedBy = admin.CreatedBy,
+//            UpdatedAt = admin.UpdatedAt,
+//            UpdatedBy = admin.UpdatedBy
+//        };
         
-        var res = new JwtResponseAdminRegister()
-        {
-            Token = jwt,
-            AdminDto = adminDto,
+//        var res = new JwtResponseAdminRegister()
+//        {
+//            Token = jwt,
+//            AdminDto = adminDto,
             
-            RefreshToken = refreshToken.Token,
-        };
+//            RefreshToken = refreshToken.Token,
+//        };
             
-        return Ok(res);
-    }
+//        return Ok(res);
+//    }
     
-/// <summary>
-/// Driver registration api endpoint
-/// </summary>
-/// <param name="driverRegistrationDto">Admin registration DTO which holds data for the registration</param>
-/// <returns>Jwt response admin register</returns>
-    [HttpPost]
-    public async Task<ActionResult<JwtResponseDriverRegister>> RegisterDriverDTO(DriverRegistrationDTO driverRegistrationDto)
-    {
-        var appUser = await _userManager.FindByEmailAsync(driverRegistrationDto.Email);
-        if (appUser != null)
-        {
-            _logger.LogWarning("Webapi user registration failed! User with an email {} already exist!",
-                driverRegistrationDto.Email);
-            var errorResponse = new RestErrorResponse
-            {
-                Type = "https://datatracker.ietf.org/doc/html/rfc7231#section-6.5.1",
-                Title = "App error",
-                Status = HttpStatusCode.BadRequest,
-                TraceId = Activity.Current?.Id ?? HttpContext.TraceIdentifier,
-                Errors =
-                {
-                    ["Email"] = new List<string>()
-                    {
-                        "Email already registered!"
-                    }
-                }
-            };
-            return BadRequest(errorResponse);
-        }
+///// <summary>
+///// Driver registration api endpoint
+///// </summary>
+///// <param name="driverRegistrationDto">Admin registration DTO which holds data for the registration</param>
+///// <returns>Jwt response admin register</returns>
+//    [HttpPost]
+//    public async Task<ActionResult<JwtResponseDriverRegister>> RegisterDriverDTO(DriverRegistrationDTO driverRegistrationDto)
+//    {
+//        var appUser = await _userManager.FindByEmailAsync(driverRegistrationDto.Email);
+//        if (appUser != null)
+//        {
+//            _logger.LogWarning("Webapi user registration failed! User with an email {} already exist!",
+//                driverRegistrationDto.Email);
+//            var errorResponse = new RestErrorResponse
+//            {
+//                Type = "https://datatracker.ietf.org/doc/html/rfc7231#section-6.5.1",
+//                Title = "App error",
+//                Status = HttpStatusCode.BadRequest,
+//                TraceId = Activity.Current?.Id ?? HttpContext.TraceIdentifier,
+//                Errors =
+//                {
+//                    ["Email"] = new List<string>()
+//                    {
+//                        "Email already registered!"
+//                    }
+//                }
+//            };
+//            return BadRequest(errorResponse);
+//        }
 
-        var refreshToken = new RefreshToken
-        {
-            TokenExpirationDateAndTime = DateTime.Now.AddMinutes(_configuration.GetValue<int>("JWT:ExpireInMinutes")).ToUniversalTime()
-        };
-        appUser = new AppUser()
-        {
-            Id = Guid.NewGuid(),
-            FirstName = driverRegistrationDto.FirstName,
-            LastName = driverRegistrationDto.LastName,
-            Gender = Enum.Parse<Gender>(driverRegistrationDto.Gender.ToString()),
-            DateOfBirth = DateTime.Parse(driverRegistrationDto.DateOfBirth).ToUniversalTime(),
-            PersonalIdentifierCode = driverRegistrationDto.PersonalIdentifierCode!,
-            CountryId = driverRegistrationDto.CountryId,
-            CountyId = driverRegistrationDto.CountyId,
-            //MunicipalityId = driverRegistrationDto.MunicipalityId,
-            Address = driverRegistrationDto.Address,
-            PhoneNumber = driverRegistrationDto.PhoneNumber,
-            Email = driverRegistrationDto.Email,
-            UserName = driverRegistrationDto.Email,
-            EmailConfirmed = true,
-            RefreshTokens = new Collection<RefreshToken>()
-            {
-                refreshToken
-            }
-        };
+//        var refreshToken = new RefreshToken
+//        {
+//            TokenExpirationDateAndTime = DateTime.Now.AddMinutes(_configuration.GetValue<int>("JWT:ExpireInMinutes")).ToUniversalTime()
+//        };
+//        appUser = new AppUser()
+//        {
+//            Id = Guid.NewGuid(),
+//            FirstName = driverRegistrationDto.FirstName,
+//            LastName = driverRegistrationDto.LastName,
+//            Gender = Enum.Parse<Gender>(driverRegistrationDto.Gender.ToString()),
+//            DateOfBirth = DateTime.Parse(driverRegistrationDto.DateOfBirth).ToUniversalTime(),
+//            PersonalIdentifierCode = driverRegistrationDto.PersonalIdentifierCode!,
+//            CountryId = driverRegistrationDto.CountryId,
+//            CountyId = driverRegistrationDto.CountyId,
+//            //MunicipalityId = driverRegistrationDto.MunicipalityId,
+//            Address = driverRegistrationDto.Address,
+//            PhoneNumber = driverRegistrationDto.PhoneNumber,
+//            Email = driverRegistrationDto.Email,
+//            UserName = driverRegistrationDto.Email,
+//            EmailConfirmed = true,
+//            RefreshTokens = new Collection<RefreshToken>()
+//            {
+//                refreshToken
+//            }
+//        };
 
-        var result = await _userManager.CreateAsync(appUser, driverRegistrationDto.Password);
-        if (!result.Succeeded)
-        {
-            return BadRequest(result);
-        }
+//        var result = await _userManager.CreateAsync(appUser, driverRegistrationDto.Password);
+//        if (!result.Succeeded)
+//        {
+//            return BadRequest(result);
+//        }
 
-        result = await _userManager.AddClaimAsync(appUser, new Claim("aspnet.firstname",
-            appUser.FirstName));
-        result = await _userManager.AddClaimAsync(appUser, new Claim("aspnet.lastname", appUser.LastName));
+//        result = await _userManager.AddClaimAsync(appUser, new Claim("aspnet.firstname",
+//            appUser.FirstName));
+//        result = await _userManager.AddClaimAsync(appUser, new Claim("aspnet.lastname", appUser.LastName));
 
-        appUser = await _userManager.FindByEmailAsync(appUser.Email);
+//        appUser = await _userManager.FindByEmailAsync(appUser.Email);
 
-        if (appUser == null)
-        {
-            _logger.LogWarning("User with email {} is not found after registration", driverRegistrationDto.Email);
-            return BadRequest($"User with email {driverRegistrationDto.Email} is not found after registration");
+//        if (appUser == null)
+//        {
+//            _logger.LogWarning("User with email {} is not found after registration", driverRegistrationDto.Email);
+//            return BadRequest($"User with email {driverRegistrationDto.Email} is not found after registration");
 
-        }
-        await _userManager.AddToRoleAsync(appUser, "Driver");
+//        }
+//        await _userManager.AddToRoleAsync(appUser, "Driver");
 
-        var claimsPrincipal = await _signInManager.CreateUserPrincipalAsync(appUser);
-        if (claimsPrincipal == null)
-        {
-            _logger.LogWarning("Could not get claims for user {}!", driverRegistrationDto.Email);
-            await Task.Delay(_rand.Next(100, 1000));
-            return NotFound("Username / password problem!");
-        }
-        await _userManager.AddToRoleAsync(appUser, "Driver");
+//        var claimsPrincipal = await _signInManager.CreateUserPrincipalAsync(appUser);
+//        if (claimsPrincipal == null)
+//        {
+//            _logger.LogWarning("Could not get claims for user {}!", driverRegistrationDto.Email);
+//            await Task.Delay(_rand.Next(100, 1000));
+//            return NotFound("Username / password problem!");
+//        }
+//        await _userManager.AddToRoleAsync(appUser, "Driver");
 
-        var jwt = IdentityExtension.GenerateJwt(
-            claimsPrincipal.Claims,
-            key: _configuration["JWT:Key"]!,
-            issuer: _configuration["JWT:Issuer"]!,
-            audience: _configuration["JWT:Issuer"]!,
-            expirationDateTime: refreshToken.TokenExpirationDateAndTime
-        );
+//        var jwt = IdentityExtension.GenerateJwt(
+//            claimsPrincipal.Claims,
+//            key: _configuration["JWT:Key"]!,
+//            issuer: _configuration["JWT:Issuer"]!,
+//            audience: _configuration["JWT:Issuer"]!,
+//            expirationDateTime: refreshToken.TokenExpirationDateAndTime
+//        );
         
-        var driver = new DriverDTO()
-        {
-            Id = new Guid(),
-            AppUserId = appUser.Id,
-            DriverLicenseNumber = driverRegistrationDto.DriverLicenseNumber,
-            DriverLicenseExpiryDate = DateTime.Parse(driverRegistrationDto.DriverLicenseExpiryDate)
-                .ToUniversalTime(),
-            CreatedAt = DateTime.Now.ToUniversalTime(),
-            UpdatedAt = DateTime.Now.ToUniversalTime()
-        };
-        _appBLL.Drivers.Add(driver);
-        await _appBLL.SaveChangesAsync();
+//        var driver = new DriverDTO()
+//        {
+//            Id = new Guid(),
+//            AppUserId = appUser.Id,
+//            DriverLicenseNumber = driverRegistrationDto.DriverLicenseNumber,
+//            DriverLicenseExpiryDate = DateTime.Parse(driverRegistrationDto.DriverLicenseExpiryDate)
+//                .ToUniversalTime(),
+//            CreatedAt = DateTime.Now.ToUniversalTime(),
+//            UpdatedAt = DateTime.Now.ToUniversalTime()
+//        };
+//        _appBLL.Drivers.Add(driver);
+//        await _appBLL.SaveChangesAsync();
         
-        var driverFromDb = await _appBLL.Drivers.GettingDriverByAppUserIdAsync(driver.AppUserId);
-        driver.Id = driverFromDb.Id;
+//        var driverFromDb = await _appBLL.Drivers.GettingDriverByAppUserIdAsync(driver.AppUserId);
+//        driver.Id = driverFromDb.Id;
         
-        if (driverRegistrationDto.DriverLicenseCategoryIds != null)
-            foreach (var driverLicenseCategoryId in driverRegistrationDto.DriverLicenseCategoryIds)
-            {
-                var driverAndDriverLicenseCategory = new DriverAndDriverLicenseCategoryDTO()
-                {
-                    Id = new Guid(),
-                    DriverLicenseCategoryId = driverLicenseCategoryId,
-                    DriverId = driver.Id,
-                };
+//        if (driverRegistrationDto.DriverLicenseCategoryIds != null)
+//            foreach (var driverLicenseCategoryId in driverRegistrationDto.DriverLicenseCategoryIds)
+//            {
+//                var driverAndDriverLicenseCategory = new DriverAndDriverLicenseCategoryDTO()
+//                {
+//                    Id = new Guid(),
+//                    DriverLicenseCategoryId = driverLicenseCategoryId,
+//                    DriverId = driver.Id,
+//                };
 
-                 _appBLL.DriverAndDriverLicenseCategories.Add(driverAndDriverLicenseCategory);
-            }
+//                 _appBLL.DriverAndDriverLicenseCategories.Add(driverAndDriverLicenseCategory);
+//            }
 
-        await _appBLL.SaveChangesAsync();
+//        await _appBLL.SaveChangesAsync();
 
-        var driverLicenseCategoryNames =
-            await _appBLL.DriverAndDriverLicenseCategories
-                .GetAllDriverLicenseCategoriesBelongingToTheDriverAsync(driver.Id);
+//        var driverLicenseCategoryNames =
+//            await _appBLL.DriverAndDriverLicenseCategories
+//                .GetAllDriverLicenseCategoriesBelongingToTheDriverAsync(driver.Id);
         
-        var driverDto = new DriverDTO()
-        {
-            Id = driver.Id,
-            AppUserId = driver.AppUserId,
-            NumberOfDriverLicenseCategories = driverRegistrationDto.DriverLicenseCategoryIds!.Length,
-            DriverLicenseNumber = driver.DriverLicenseNumber,
-            DriverLicenseExpiryDate = driver.DriverLicenseExpiryDate,
-            CreatedAt = driver.CreatedAt,
-            CreatedBy = driver.CreatedBy,
-            UpdatedAt = driver.UpdatedAt,
-            UpdatedBy = driver.UpdatedBy
-        };
+//        var driverDto = new DriverDTO()
+//        {
+//            Id = driver.Id,
+//            AppUserId = driver.AppUserId,
+//            NumberOfDriverLicenseCategories = driverRegistrationDto.DriverLicenseCategoryIds!.Length,
+//            DriverLicenseNumber = driver.DriverLicenseNumber,
+//            DriverLicenseExpiryDate = driver.DriverLicenseExpiryDate,
+//            CreatedAt = driver.CreatedAt,
+//            CreatedBy = driver.CreatedBy,
+//            UpdatedAt = driver.UpdatedAt,
+//            UpdatedBy = driver.UpdatedBy
+//        };
         
-        var roles =  await _userManager.GetRolesAsync(appUser);
-        var res = new JwtResponseDriverRegister()
-        {
-            Token = jwt,
-            RefreshToken = refreshToken.Token,
-            DriverDTO = driverDto,
-            FirstName = appUser.FirstName,
-            LastName = appUser.LastName,
-            RoleNames = roles.ToArray(),
+//        var roles =  await _userManager.GetRolesAsync(appUser);
+//        var res = new JwtResponseDriverRegister()
+//        {
+//            Token = jwt,
+//            RefreshToken = refreshToken.Token,
+//            DriverDTO = driverDto,
+//            FirstName = appUser.FirstName,
+//            LastName = appUser.LastName,
+//            RoleNames = roles.ToArray(),
             
-            DriverAndDriverLicenseCategoryDTO = new DriverAndDriverLicenseCategoryDTO()
-            {
-                DriverLicenseCategoryNames = driverLicenseCategoryNames!
-            }
-        };
+//            DriverAndDriverLicenseCategoryDTO = new DriverAndDriverLicenseCategoryDTO()
+//            {
+//                DriverLicenseCategoryNames = driverLicenseCategoryNames!
+//            }
+//        };
             
-        return Ok(res);
-    }
+//        return Ok(res);
+//    }
 
 /// <summary>
 /// Log in api endpoint

@@ -17,4 +17,7 @@
   <Folder Name="/Base/">
     <Project Path="../ITaxi/ITaxi/Base.Resources/Base.Resources.csproj" />
   </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+  </Folder>
 </Solution>

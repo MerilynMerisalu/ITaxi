@@ -65,9 +65,9 @@ public class AutoMapperConfig: Profile
         CreateMap<App.Public.DTO.v1.AdminArea.DriverLicenseCategory,
                 App.BLL.DTO.AdminArea.DriverLicenseCategoryDTO>().ReverseMap();
         
-        CreateMap<App.Public.DTO.v1.Identity.AdminRegister,
+       /* CreateMap<App.Public.DTO.v1.Identity.AdminRegister,
                 DTO.AdminRegistrationDTO>().ReverseMap();
-        
+        */
         CreateMap<App.Public.DTO.v1.AdminArea.Driver, App.BLL.DTO.AdminArea.DriverDTO>().ReverseMap();
        
         CreateMap<App.Public.DTO.v1.AdminArea.DisabilityType, App.BLL.DTO.AdminArea.DisabilityTypeDTO>().ReverseMap();

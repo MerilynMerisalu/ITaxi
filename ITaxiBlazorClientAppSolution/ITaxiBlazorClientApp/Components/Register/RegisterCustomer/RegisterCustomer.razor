@@ -8,30 +8,30 @@
 
 <EditForm Model="@this">
     <DataAnnotationsValidator />
-    <div class="row">
-        <div class="mb-3 col-md-4 form-control">
+    <div class="row flex-column">
+        <div class="mb-3 col-md-4">
             <Label For="() => Email"></Label>
-            <InputText @bind-Value="Email" />
+            <InputText class="form-control" @bind-Value="Email" />
             <ValidationMessage For="() => Email"></ValidationMessage>
         </div>
-        <div class="mb-3 col-md-4 form-control" >
+        <div class="mb-3 col-md-4" >
             <Label For="() => FirstName"></Label>
-            <InputText @bind-Value="FirstName" />
+            <InputText class="form-control" @bind-Value="FirstName" />
             <ValidationMessage For="() => FirstName" />
         </div>
-        <div class="mb-3 col-md-4 form-control">
+        <div class="mb-3 col-md-4">
             <Label For="() => LastName"></Label>
-            <InputText @bind-Value="LastName"></InputText>
+            <InputText class="form-control" @bind-Value="LastName"></InputText>
             <ValidationMessage For="() => LastName"></ValidationMessage>
         </div>
-        <div class="mb-3 col-md-4 form-control">
+        <div class="mb-3 col-md-4">
             <Label For="() => Gender"></Label>
             <LocalizedEnumSelect TEnum="Gender" @bind-Value="Gender" />
             <ValidationMessage For="() => Gender" />
         </div>
-        <div class="mb-3 col-md-4 form-control">
+        <div class="mb-3 col-md-4">
             <Label For="() => DateOfBirth"></Label>
-            <DateInput TValue="DateTime" EnableMinMax="true" 
+            <DateInput TValue="DateTime?" EnableMinMax="true" 
                 Max="DateTime.Today.AddYears(-18)" @bind-Value="DateOfBirth"/> 
             <ValidationMessage For="() => DateOfBirth" />
         </div>
