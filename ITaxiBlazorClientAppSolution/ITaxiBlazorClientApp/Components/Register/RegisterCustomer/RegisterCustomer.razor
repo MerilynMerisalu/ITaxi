@@ -6,8 +6,9 @@
 
 <h3>@CustomerRegister.RegisterCustomer</h3>
 
-<EditForm Model="@this">
-    <DataAnnotationsValidator />
+<EditForm Model="@this" >
+    <DataAnnotationsValidator  />
+    <ValidationSummary />
     <div class="row flex-column">
         <div class="mb-3 col-md-4">
             <Label For="() => Email"></Label>
@@ -35,7 +36,14 @@
                 Max="DateTime.Today.AddYears(-18)" @bind-Value="DateOfBirth"/> 
             <ValidationMessage For="() => DateOfBirth" />
         </div>
-        
+        <div class="mb-3 col-md-4">
+        <Label For="() => PersonalIdentifierCode"></Label>
+        <InputText class="form-control" @bind-Value="PersonalIdentifierCode" />
+        <ValidationMessage For="() => PersonalIdentifierCode"></ValidationMessage>
     </div>
-    
-</EditForm>
+    <hr />
+    <div class="mb-3 col-md-4">
+        <Button Class="w-100" Color="ButtonColor.Primary" Type="ButtonType.Submit" >@Register.RegisterAccount</Button>
+    </div>
+  </div>
+</EditForm> 

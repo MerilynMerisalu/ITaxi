@@ -5,6 +5,7 @@ using App.Enum.Enum;
 using Base.Resources;
 using EstonianPersonalCode.DataAnnotations;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
 using AppResources = App.Resources.Areas.Identity.Pages.Account;
 namespace ITaxiBlazorClientApp.Components.Register.RegisterCustomer
 {
@@ -48,5 +49,7 @@ namespace ITaxiBlazorClientApp.Components.Register.RegisterCustomer
         [Required(ErrorMessageResourceType = typeof(Common), ErrorMessageResourceName = "RequiredAttributeErrorMessage")]
         [Display(ResourceType = typeof(AppResources.Register), Name = "Country")]
         public Guid CountryId { get; set; }
+
+       
     }
 }
